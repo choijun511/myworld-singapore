@@ -3,89 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MyWorld · 新加坡探索卡册</title>
+  <title>MyWorld 新加坡</title>
   <meta name="description" content="在新加坡走一走，走近地标、历史现场、地名和馆藏，把它们收集成卡牌。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
-  <main class="stage">
-    <div id="map" aria-label="Map"></div>
-    <details class="legend">
-      <summary data-i18n="legend"></summary>
-      <div class="legend-body">
-        <p><span class="lg-pins" aria-hidden="true"><span class="pin pin--locked imp-1 r1"></span><span class="pin pin--locked imp-5 r1"></span></span><span data-i18n="legend_size"></span></p>
-        <p><span class="lg-pins" aria-hidden="true"><span class="pin pin--locked imp-3 r1"></span><span class="pin pin--locked imp-3 r3"></span><span class="pin pin--locked imp-3 r4"></span><span class="pin pin--locked imp-3 r5"></span></span><span data-i18n="legend_ring"></span></p>
-      </div>
-    </details>
-  </main>
+  <div id="map" aria-label="Map"></div>
 
-  <aside class="panel" id="sidebar" aria-label="MyWorld">
-    <button type="button" class="grip" id="grip" data-i18n-label="sheet"><span aria-hidden="true"></span></button>
-    <header class="panel-head">
-      <p class="wordmark">MyWorld <span class="wordmark-place" data-i18n="place"></span></p>
-      <div class="head-actions">
-        <button type="button" class="account" id="account" hidden></button>
-        <div class="langswitch" role="group" aria-label="Language">
+  <!-- status bar -->
+  <header class="hud">
+    <button type="button" class="hud-me" id="open-me" aria-haspopup="dialog">
+      <span class="lv-badge" id="lv-badge">1</span>
+      <span class="hud-me-text">
+        <span class="hud-name" id="hud-name"></span>
+        <span class="xpbar"><span id="xp-fill"></span></span>
+        <span class="hud-xp" id="hud-xp"></span>
+      </span>
+    </button>
+    <button type="button" class="hud-count" id="hud-count" data-go="book"><span class="hud-count-num" id="count-num">0</span><span class="hud-count-of" id="count-of">/113</span></button>
+  </header>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="coach" id="coach" hidden>
+    <p data-i18n="coach"></p>
+    <button type="button" class="btn btn--small" id="coach-ok" data-i18n="got_it"></button>
+  </div>
+
+  <button type="button" class="fab" id="locate" data-i18n-label="locate">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2"/><circle cx="12" cy="12" r="7.6" fill="none"/></svg>
+  </button>
+
+  <nav class="tabbar" aria-label="Main">
+    <button type="button" data-go="map" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+      <span data-i18n="tab_map"></span>
+    </button>
+    <button type="button" data-go="nearby">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg>
+      <span data-i18n="tab_nearby"></span>
+    </button>
+    <button type="button" data-go="book">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M10 3.5h8.5a2 2 0 0 1 2 2V17"/></svg>
+      <span data-i18n="tab_book"></span>
+    </button>
+  </nav>
+
+  <!-- nearby sheet -->
+  <section class="sheet" id="nearby" hidden aria-labelledby="nearby-title">
+    <header class="sheet-head">
+      <h2 id="nearby-title" data-i18n="nearby_title"></h2>
+      <button type="button" class="close" data-close data-i18n-label="close">×</button>
+    </header>
+    <div class="sheet-body" id="nearby-list"></div>
+  </section>
+
+  <!-- card book -->
+  <section class="book" id="book" hidden aria-labelledby="book-title">
+    <header class="book-head">
+      <div>
+        <h2 id="book-title" data-i18n="book_title"></h2>
+        <p class="book-progress" id="book-progress"></p>
+      </div>
+      <button type="button" class="close" data-close data-i18n-label="close">×</button>
+    </header>
+    <div class="chips" id="rarity-chips" role="group"></div>
+    <div class="chips" id="type-chips" role="group"></div>
+    <div class="book-grid" id="book-grid"></div>
+  </section>
+
+  <!-- profile -->
+  <section class="sheet" id="me" hidden aria-labelledby="me-title">
+    <header class="sheet-head">
+      <h2 id="me-title" data-i18n="me_title"></h2>
+      <button type="button" class="close" data-close data-i18n-label="close">×</button>
+    </header>
+    <div class="sheet-body me-body">
+      <div class="me-level">
+        <span class="lv-badge lv-badge--big" id="me-lv">1</span>
+        <div>
+          <p class="me-name" id="me-name"></p>
+          <p class="me-xp" id="me-xp"></p>
+        </div>
+      </div>
+      <h3 data-i18n="by_rarity"></h3>
+      <ul class="rarity-tally" id="rarity-tally"></ul>
+      <div class="me-account">
+        <button type="button" class="btn" id="account" hidden></button>
+        <p class="muted" id="sync-note"></p>
+      </div>
+      <div class="me-row">
+        <span data-i18n="lang"></span>
+        <div class="seg" role="group" aria-label="Language">
           <button type="button" data-lang="zh">中文</button>
           <button type="button" data-lang="en">EN</button>
         </div>
       </div>
-    </header>
-
-    <section class="score" aria-labelledby="score-head">
-      <h1 id="score-head" data-i18n="headline"></h1>
-      <div class="score-row">
-        <p class="score-level figure" id="level"></p>
-        <div class="score-meta">
-          <p id="xp-line"></p>
-          <p id="cards-line"></p>
-        </div>
-      </div>
-      <div class="xpbar" aria-hidden="true"><span id="xp-fill"></span></div>
-    </section>
-
-    <section class="where">
-      <button type="button" class="btn btn--primary" id="locate" data-i18n="locate"></button>
-      <p class="hint" data-i18n="place_hint"></p>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <div class="found-now" id="found-now" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <div class="tabs" role="tablist" aria-label="List">
-      <button type="button" role="tab" id="tab-nearby" aria-controls="list" aria-selected="true" data-tab="nearby" data-i18n="tab_nearby"></button>
-      <button type="button" role="tab" id="tab-cards" aria-controls="list" aria-selected="false" tabindex="-1" data-tab="cards" data-i18n="tab_cards"></button>
+      <label class="me-row check"><span data-i18n="more_toggle"></span><input type="checkbox" id="more" /></label>
+      <div class="me-row" id="reset-row"></div>
+      <p class="muted small" data-i18n="credits"></p>
     </div>
-    <div class="list" id="list" role="tabpanel" aria-labelledby="tab-nearby" tabindex="0"></div>
+  </section>
 
-    <footer class="panel-foot">
-      <p class="sync-note" id="sync-note"></p>
-      <label class="check"><input type="checkbox" id="more" /> <span data-i18n="more_toggle"></span></label>
-      <div class="reset-row" id="reset-row">
-        <button type="button" class="btn btn--quiet" id="reset" data-i18n="reset"></button>
-      </div>
-      <p class="credits" data-i18n="credits"></p>
-    </footer>
-  </aside>
+  <!-- card viewer -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true">
+    <button type="button" class="close close--float" id="viewer-close" data-i18n-label="close">×</button>
+    <div class="viewer-scroll">
+      <div class="viewer-card" id="viewer-card"></div>
+      <article class="viewer-story" id="viewer-story"></article>
+    </div>
+  </div>
 
-  <article class="detail" id="detail" hidden aria-live="polite">
-    <button type="button" class="detail-close" id="detail-close" data-i18n-label="close">×</button>
-    <div id="detail-body"></div>
-  </article>
+  <!-- reveal ceremony -->
+  <div class="reveal" id="reveal" hidden role="dialog" aria-modal="true">
+    <div class="reveal-rays" aria-hidden="true"></div>
+    <p class="reveal-title" id="reveal-title"></p>
+    <div class="reveal-stage" id="reveal-stage"></div>
+    <p class="reveal-sub" id="reveal-sub"></p>
+    <button type="button" class="btn btn--big" id="reveal-btn"></button>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="firebase-config.js?v=5"></script>
-  <script src="auth.js?v=5"></script>
-  <script src="events.js?v=5"></script>
-  <script src="i18n.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="firebase-config.js?v=7"></script>
+  <script src="auth.js?v=7"></script>
+  <script src="events.js?v=7"></script>
+  <script src="i18n.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

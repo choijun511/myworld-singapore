@@ -1,7 +1,7 @@
-// MyWorld · Singapore, a walk-to-collect card book.
-// Every story is a card (data/cards.json: rarity, significance, xp). It starts fogged on the map;
-// walking (or placing yourself) within DISCOVER_RADIUS collects it. Progress lives in this browser
-// and, once signed in with Google (auth.js), in Firestore.
+// MyWorld · Singapore, a walk-to-collect card game.
+// Every story is a card (data/cards.json: rarity 1–5, significance 1–5, xp). Cards wait on the map as
+// face-down card backs; walking (or placing yourself) within DISCOVER_RADIUS collects them through a reveal.
+// Progress lives in this browser and, once Firebase is configured (auth.js), in the player's account.
 
 const SG_BOUNDS = L.latLngBounds([1.15, 103.59], [1.48, 104.1]);
 const ISLAND_VIEW = L.latLngBounds([1.205, 103.6], [1.475, 104.045]);
@@ -9,11 +9,12 @@ const DEFAULT_POS = L.latLng(1.2903, 103.8520); // the Padang
 const DISCOVER_RADIUS = 200; // metres
 const STORY_FILES = ['landmark', 'name', 'hidden', 'collection'];
 const TYPES = ['landmark', 'history', 'name', 'hidden', 'collection'];
-const PIN_SIZE = { 1: 18, 2: 21, 3: 24, 4: 28, 5: 32 };
-const NEARBY_ROWS = 40;
+const MARKER_W = { 1: 18, 2: 21, 3: 24, 4: 28, 5: 32 }; // card-back marker width by significance
+const NEARBY_ROWS = 30;
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const FOUND_KEY = 'myworld.found';
-const phone = window.matchMedia('(max-width: 60rem)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion.matches ? 0 : ms));
 
 // ---------- i18n ----------
 let lang = 'zh';
@@ -24,18 +25,21 @@ const tierName = (r) => t('r' + r);
 
 function applyI18n() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('title');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
-  document.querySelectorAll('.langswitch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 }
 
 // ---------- state ----------
 let me = null;
-let tab = 'nearby';
+let view = 'map';
 let showMore = false;
 let stories = [];
 let cards = {};
+let total = 0;
 let watchId = null;
+let filter = { rarity: 0, type: 'all' };
 let found = readLocal(); // { cardKey: ms collected }
 
 function readLocal() {
@@ -48,24 +52,31 @@ function readLocal() {
 function saveLocal() { try { localStorage.setItem(FOUND_KEY, JSON.stringify(found)); } catch (e) { /* storage blocked */ } }
 
 const $ = (s) => document.querySelector(s);
-const status = (s) => { $('#status').textContent = s || ''; };
 const fmtDist = (d) => (d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`);
 const fmtNum = (n) => Number(n).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const isFound = (s) => Object.prototype.hasOwnProperty.call(found, s.key);
 const cardOf = (s) => cards[s.key] || { no: 0, rarity: 1, importance: 1, xp: 20, stats: null };
+const byKey = (k) => stories.find((s) => s.key === k);
+
+let toastTimer = null;
+function toast(msg, ms = 2800) {
+  const el = $('#toast');
+  if (!msg) { el.hidden = true; return; }
+  el.textContent = msg;
+  el.hidden = false;
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
 
 // ---------- level ----------
-const xpFor = (level) => Math.round(60 * Math.pow(level - 1, 1.5)); // xp needed to reach a level
-function levelOf(xp) {
-  let L = 1;
-  while (xpFor(L + 1) <= xp) L++;
-  return L;
-}
+const xpFor = (level) => Math.round(60 * Math.pow(level - 1, 1.5)); // total xp needed to reach a level
+function levelOf(xp) { let L = 1; while (xpFor(L + 1) <= xp) L++; return L; }
 const totalXP = () => stories.filter(isFound).reduce((n, s) => n + cardOf(s).xp, 0);
 
 // ---------- map ----------
-const map = L.map('map', { zoomControl: true, minZoom: 10, maxZoom: 19, maxBounds: SG_BOUNDS.pad(0.25) });
+const map = L.map('map', { zoomControl: false, minZoom: 10, maxZoom: 19, maxBounds: SG_BOUNDS.pad(0.25) });
 map.fitBounds(ISLAND_VIEW);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 const base = L.maplibreGL({
@@ -74,28 +85,12 @@ const base = L.maplibreGL({
 }).addTo(map);
 const gl = base.getMaplibreMap();
 
-// Resolve a CSS token (OKLCH) to an rgb() string MapLibre can parse.
-const probe = document.createElement('canvas').getContext('2d');
-function tokenRGB(name, fallback = '--color-paper-2') {
-  const css = getComputedStyle(document.documentElement);
-  const v = css.getPropertyValue(name).trim() || css.getPropertyValue(fallback).trim();
-  const el = document.createElement('i');
-  el.style.color = v;
-  document.body.appendChild(el);
-  probe.fillStyle = getComputedStyle(el).color;
-  el.remove();
-  probe.fillRect(0, 0, 1, 1);
-  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-  return `rgb(${r},${g},${b})`;
-}
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-// Repaint the Liberty style in the field-guide greens; labels follow the UI language.
+// Repaint the Liberty style in the game's bright palette; labels follow the UI language.
 function themeMap() {
   if (!gl.isStyleLoaded()) return;
-  const c = {
-    land: tokenRGB('--color-paper'), water: tokenRGB('--color-map-water'), green: tokenRGB('--color-paper-3'),
-    rule: tokenRGB('--color-rule'), muted: tokenRGB('--color-muted'), ink: tokenRGB('--color-ink-2'),
-  };
+  const c = { land: cssVar('--m-land'), water: cssVar('--m-water'), green: cssVar('--m-green'), road: cssVar('--m-road'), building: cssVar('--m-building'), label: cssVar('--m-label'), halo: cssVar('--m-halo') };
   const set = (id, prop, val) => { try { gl.setPaintProperty(id, prop, val); } catch (e) { /* layer lacks prop */ } };
   const field = lang === 'zh'
     ? ['coalesce', ['get', 'name:zh-Hans'], ['get', 'name:zh'], ['get', 'name']]
@@ -108,17 +103,15 @@ function themeMap() {
       const p = layer.type === 'fill' ? 'fill' : 'fill-extrusion';
       if (/water/.test(id)) set(id, `${p}-color`, c.water);
       else if (/park|wood|grass|landcover|forest|wetland|garden|cemetery/.test(id)) { set(id, `${p}-color`, c.green); set(id, 'fill-pattern', undefined); }
-      else if (/building/.test(id)) { set(id, `${p}-color`, c.green); set(id, `${p}-opacity`, 0.6); }
+      else if (/building/.test(id)) set(id, `${p}-color`, c.building);
       else set(id, `${p}-color`, c.land);
     } else if (layer.type === 'line') {
       if (/water|river|stream/.test(id)) set(id, 'line-color', c.water);
-      else if (/boundary|admin/.test(id)) set(id, 'line-color', c.muted);
-      else { set(id, 'line-color', c.rule); set(id, 'line-pattern', undefined); }
+      else if (/road|highway|bridge|tunnel|street|path|motorway|primary|secondary|minor/.test(id) && !/casing/.test(id)) set(id, 'line-color', c.road);
     } else if (layer.type === 'symbol') {
       if (/poi|transit|airport|shield/.test(id)) { gl.setLayoutProperty(id, 'visibility', 'none'); continue; }
-      set(id, 'text-color', /water/.test(id) ? c.muted : c.ink);
-      set(id, 'text-halo-color', c.land);
-      set(id, 'icon-opacity', 0);
+      set(id, 'text-color', c.label);
+      set(id, 'text-halo-color', c.halo);
       const tf = gl.getLayoutProperty(id, 'text-field');
       if (tf && JSON.stringify(tf).includes('name')) gl.setLayoutProperty(id, 'text-field', field);
     }
@@ -127,23 +120,23 @@ function themeMap() {
 document.body.classList.add('map-raw');
 gl.on('load', () => { themeMap(); document.body.classList.remove('map-raw'); });
 
-const meMarker = L.marker(DEFAULT_POS, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18] }), zIndexOffset: 3000, keyboard: false });
-const ring = L.circle(DEFAULT_POS, { radius: DISCOVER_RADIUS, color: 'currentColor', weight: 1.2, fill: false, className: 'ring', interactive: false });
+const meMarker = L.marker(DEFAULT_POS, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [22, 22] }), zIndexOffset: 3000, keyboard: false });
+const ring = L.circle(DEFAULT_POS, { radius: DISCOVER_RADIUS, color: 'currentColor', weight: 2, dashArray: '6 8', fillColor: 'currentColor', fillOpacity: 0.08, className: 'ring', interactive: false });
 
-// A cluster shows the rarest locked card inside it, so rare finds pull you in from afar.
+// A cluster takes the colour of the rarest face-down card inside it, so rare finds pull you in.
 const storyCluster = L.markerClusterGroup({
-  maxClusterRadius: 38, disableClusteringAtZoom: 15, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
+  maxClusterRadius: 44, disableClusteringAtZoom: 15, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
   iconCreateFunction: (cl) => {
     const kids = cl.getAllChildMarkers();
+    const top = Math.max(1, ...kids.filter((m) => !m.options.found).map((m) => m.options.rarity || 1));
     const n = kids.length;
-    const top = Math.max(0, ...kids.filter((m) => !m.options.found).map((m) => m.options.rarity || 0));
-    const size = n < 10 ? 30 : n < 50 ? 36 : 42;
-    return L.divIcon({ className: '', html: `<div class="cluster${top >= 3 ? ' r' + top : ''}">${n}</div>`, iconSize: [size, size] });
+    const size = n < 10 ? 38 : n < 40 ? 44 : 52;
+    return L.divIcon({ className: '', html: `<div class="cl r${top}">${n}</div>`, iconSize: [size, size] });
   },
 }).addTo(map);
 const moreCluster = L.markerClusterGroup({
   maxClusterRadius: 40, disableClusteringAtZoom: 17, showCoverageOnHover: false, chunkedLoading: true,
-  iconCreateFunction: (cl) => L.divIcon({ className: '', html: `<div class="cluster cluster--more">${cl.getChildCount()}</div>`, iconSize: [30, 30] }),
+  iconCreateFunction: (cl) => L.divIcon({ className: '', html: `<div class="cl cl--more">${cl.getChildCount()}</div>`, iconSize: [32, 32] }),
 });
 
 // ---------- Wikipedia API ----------
@@ -173,10 +166,11 @@ async function loadStories() {
     .filter((s) => TYPES.includes(s.type) && Number.isFinite(s.lat) && Number.isFinite(s.lon))
     .map((s) => ({ ...s, key: `story:${s.type}:${s.id}`, ll: L.latLng(s.lat, s.lon) }))
     .sort((a, b) => cardOf(a).no - cardOf(b).no);
+  total = stories.length;
   loadStoryMeta().then(renderAll);
 }
 
-// Thumbnails + zh article titles, 50 English titles per request.
+// Card art and zh article titles, 50 English titles per request.
 async function loadStoryMeta() {
   const titles = [...new Set(stories.map((s) => s.wiki_en).filter(Boolean))];
   const meta = new Map();
@@ -184,7 +178,7 @@ async function loadStoryMeta() {
     try {
       const data = await api({
         action: 'query', titles: titles.slice(i, i + 50).join('|'), redirects: 1,
-        prop: 'pageimages|langlinks', piprop: 'thumbnail', pithumbsize: 320, pilimit: 'max', lllang: 'zh', lllimit: 'max',
+        prop: 'pageimages|langlinks', piprop: 'thumbnail', pithumbsize: 400, pilimit: 'max', lllang: 'zh', lllimit: 'max',
       }, 'en');
       const back = new Map();
       (data.query.normalized || []).forEach((r) => back.set(r.to, r.from));
@@ -205,44 +199,161 @@ const L10N = (s) => ({
   story: lang === 'zh' ? s.story_zh : s.story_en,
   where: lang === 'zh' ? s.where_zh : s.where_en,
 });
-const glyph = (s) => (s.type === 'history' ? String(s.year).slice(-2) : t('glyph_' + s.type));
-const stars = (n) => `<span class="stars" role="img" aria-label="${esc(t('importance'))} ${n}/5">${'<span class="on">★</span>'.repeat(n)}${'★'.repeat(5 - n)}</span>`;
-const cardNo = (c) => `No.${String(c.no).padStart(3, '0')}`;
+const glyph = (s) => (s.type === 'history' ? String(s.year) : ({ landmark: '★', name: lang === 'zh' ? '名' : 'Aa', hidden: '!', collection: '◆' })[s.type]);
+const starRow = (n, cls = 'tc-stars') => `<span class="${cls}" role="img" aria-label="${esc(t('importance'))} ${n}/5">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
+const gems = (r) => `<span class="tc-gems" aria-hidden="true">${'◆'.repeat(r)}<span class="off">${'◆'.repeat(5 - r)}</span></span>`;
 
-// One card, small (grid) or big (detail). Locked cards keep their rarity and stars but hide the subject.
-function cardHTML(s, { big = false, tag = 'button' } = {}) {
+// A trading card: a front and a back in one flipping element. `back` shows it face down.
+function cardHTML(s, { mini = false, back = !isFound(s), rarity } = {}) {
   const c = cardOf(s);
-  const open = isFound(s);
+  const r = rarity || c.rarity;
   const { title, hook } = L10N(s);
-  const art = open && s.thumb ? `<img src="${esc(s.thumb)}" alt="" loading="lazy" width="320" height="240">` : `<span class="glyph" aria-hidden="true">${open ? esc(glyph(s)) : '?'}</span>`;
-  const name = open ? esc(title) : esc(t('locked_title'));
-  const attrs = tag === 'button' ? ` type="button" data-key="${esc(s.key)}"` : '';
-  return `<${tag} class="card r${c.rarity}${open ? '' : ' is-locked'}${big ? ' card--big' : ''}"${attrs}>
-    <span class="card-top"><span>${cardNo(c)}</span><span class="card-tier">${esc(tierName(c.rarity))}</span></span>
-    <span class="card-art">${art}</span>
-    <span class="card-name">${name}</span>
-    ${big ? `<span class="card-kind">${esc(typeName(s.type))}${s.year ? ' ' + s.year : ''}</span>` : ''}
-    ${big && open && hook ? `<span class="card-flavor">${esc(hook)}</span>` : ''}
-    <span class="card-foot">${stars(c.importance)}<span>+${c.xp} XP</span></span>
-  </${tag}>`;
+  const art = s.thumb ? `<img src="${esc(s.thumb)}" alt="" loading="lazy" width="400" height="300">` : `<span class="tc-glyph" aria-hidden="true">${esc(glyph(s))}</span>`;
+  return `<div class="tcard r${r}${mini ? ' tcard--mini' : ''}${back ? ' is-back' : ''}">
+    <div class="tcard-inner">
+      <div class="tcard-face tcard-front">
+        <div class="tc-top"><span class="tc-type">${esc(typeName(s.type))}</span>${starRow(c.importance)}</div>
+        <div class="tc-art">${art}</div>
+        <div class="tc-name">${esc(title)}</div>
+        <div class="tc-rar">${gems(c.rarity)}<span>${esc(tierName(c.rarity))}</span></div>
+        <div class="tc-flavor">${esc(hook || '')}</div>
+        <div class="tc-foot"><span>No.${String(c.no).padStart(3, '0')}/${total}</span><span>+${c.xp} XP</span></div>
+      </div>
+      <div class="tcard-face tcard-back">
+        <div class="tc-emblem">?</div>
+        <div class="tc-back-foot"><span class="tc-tier">${esc(tierName(r))}</span>${starRow(c.importance)}</div>
+      </div>
+    </div>
+  </div>`;
 }
 
-// ---------- discovery ----------
+// Pointer tilt and holo shine for a big card.
+function tiltable(el) {
+  const card = el.querySelector('.tcard');
+  if (!card || reduceMotion.matches) return;
+  const move = (e) => {
+    const r = card.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    card.classList.add('is-tilting');
+    card.style.setProperty('--ry', `${(x - 0.5) * 26}deg`);
+    card.style.setProperty('--rx', `${(0.5 - y) * 22}deg`);
+    card.style.setProperty('--mx', `${x * 100}%`);
+    card.style.setProperty('--my', `${y * 100}%`);
+  };
+  const leave = () => {
+    card.classList.remove('is-tilting');
+    ['--rx', '--ry'].forEach((p) => card.style.removeProperty(p));
+  };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerleave', leave);
+  el.addEventListener('pointerup', leave);
+}
+
+// ---------- discovery and the reveal ----------
+const queue = [];
+let revealing = false;
+
 function discover() {
   if (!me) return [];
   const fresh = stories.filter((s) => !isFound(s) && me.distanceTo(s.ll) <= DISCOVER_RADIUS);
   const now = Date.now();
+  const before = levelOf(totalXP());
   fresh.forEach((s) => { found[s.key] = now; });
-  if (fresh.length) persist();
+  if (fresh.length) {
+    persist();
+    // Save the best for last: commons first, the legendary at the end.
+    queue.push(...fresh.sort((a, b) => cardOf(a).rarity - cardOf(b).rarity));
+    queue.levelFrom = queue.levelFrom ?? before;
+    if (!revealing) runReveal();
+  }
   return fresh;
 }
 
-function showFresh(fresh) {
-  const box = $('#found-now');
-  if (!fresh.length) { box.hidden = true; return; }
-  const xp = fresh.reduce((n, s) => n + cardOf(s).xp, 0);
-  box.innerHTML = `<p>${esc(t('new_found', { n: fresh.length, xp }))}</p><div class="cardrow">${fresh.map((s) => cardHTML(s)).join('')}</div>`;
+function setRevealRarity(r) {
+  const box = $('#reveal');
+  box.className = `reveal r${r}${box.classList.contains('is-in') ? ' is-in' : ''}`;
+}
+
+async function runReveal() {
+  revealing = true;
+  const box = $('#reveal');
+  const stage = $('#reveal-stage');
+  const btn = $('#reveal-btn');
+  const totalCount = queue.length;
+  let index = 0;
   box.hidden = false;
+  while (queue.length) {
+    const s = queue.shift();
+    index++;
+    const c = cardOf(s);
+    // 1. a plain card back drops in
+    setRevealRarity(1);
+    box.classList.remove('is-open', 'is-in');
+    stage.innerHTML = cardHTML(s, { back: true, rarity: 1 });
+    $('#reveal-title').textContent = t('new_card');
+    $('#reveal-sub').textContent = '';
+    btn.hidden = true;
+    void box.offsetWidth;
+    box.classList.add('is-in');
+    await sleep(700);
+    // 2. the back climbs tier by tier up to its real rarity
+    const card = stage.querySelector('.tcard');
+    for (let r = 2; r <= c.rarity; r++) {
+      box.classList.remove('is-charge');
+      void box.offsetWidth;
+      setRevealRarity(r);
+      box.classList.add('is-charge');
+      card.className = `tcard r${r} is-back`;
+      card.querySelector('.tc-tier').textContent = tierName(r);
+      $('#reveal-title').textContent = r >= 3 ? t('new_rare', { r: tierName(r) }) : t('new_card');
+      await sleep(r >= 4 ? 620 : 480);
+    }
+    // 3. wait for a tap to flip
+    $('#reveal-sub').textContent = t('tap_flip');
+    btn.hidden = false;
+    btn.textContent = t('tap_flip');
+    await new Promise((resolve) => {
+      const go = () => { stage.removeEventListener('click', go); btn.removeEventListener('click', go); resolve(); };
+      stage.addEventListener('click', go);
+      btn.addEventListener('click', go);
+      btn.focus({ preventScroll: true });
+    });
+    // 4. flip, flash and burst
+    card.classList.remove('is-back');
+    box.classList.add('is-open');
+    burst(box, 10 + c.rarity * 6);
+    $('#reveal-title').textContent = c.rarity >= 3 ? t('new_rare', { r: tierName(c.rarity) }) : L10N(s).title;
+    $('#reveal-sub').textContent = t('xp_gain', { xp: c.xp });
+    tiltable(stage);
+    await sleep(400);
+    btn.textContent = queue.length ? t('next_card', { i: index + 1, n: totalCount }) : t('collect');
+    await new Promise((resolve) => btn.addEventListener('click', resolve, { once: true }));
+  }
+  box.hidden = true;
+  box.classList.remove('is-in', 'is-open');
+  revealing = false;
+  const after = levelOf(totalXP());
+  if (queue.levelFrom != null && after > queue.levelFrom) toast(t('level_up', { n: after }), 3600);
+  queue.levelFrom = null;
+  renderAll();
+}
+
+function burst(box, n) {
+  if (reduceMotion.matches) return;
+  const flash = document.createElement('div');
+  flash.className = 'reveal-flash';
+  box.appendChild(flash);
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'spark';
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+    const d = 140 + Math.random() * 160;
+    p.style.setProperty('--dx', `${Math.cos(a) * d}px`);
+    p.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+    box.appendChild(p);
+  }
+  setTimeout(() => box.querySelectorAll('.spark, .reveal-flash').forEach((el) => el.remove()), 1000);
 }
 
 // ---------- persistence ----------
@@ -252,7 +363,7 @@ function persist() {
   if (!window.Cloud?.user) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    Cloud.save(found).then(() => syncNote()).catch((e) => { $('#sync-note').textContent = t('sync_failed', { e: e.message }); });
+    Cloud.save(found).then(syncNote).catch((e) => { $('#sync-note').textContent = t('sync_failed', { e: e.message }); });
   }, 800);
 }
 
@@ -265,18 +376,17 @@ function renderAccount() {
   const btn = $('#account');
   if (!window.Cloud?.enabled) { btn.hidden = true; return; }
   btn.hidden = false;
-  const u = Cloud.user;
-  btn.textContent = u ? (u.displayName || u.email || t('sign_out')) : t('sign_in');
-  btn.title = u ? t('sign_out') : t('sign_in');
+  btn.textContent = Cloud.user ? t('sign_out') : t('sign_in');
+  btn.className = Cloud.user ? 'btn btn--ghost' : 'btn';
 }
 
 async function onAuth(u) {
   renderAccount();
+  renderHud();
   if (!u) { syncNote(); return; }
   $('#sync-note').textContent = t('syncing');
   try {
     const remote = await Cloud.load();
-    // Union of both sides; the earlier collection time wins.
     for (const [k, v] of Object.entries(remote)) found[k] = found[k] ? Math.min(found[k], v) : v;
     saveLocal();
     await Cloud.save(found);
@@ -308,30 +418,34 @@ async function renderMore() {
     const pages = await loadDataset(lang);
     const taken = new Set(stories.flatMap((s) => [s.wiki_en, s.wiki_zh]).filter(Boolean));
     moreCluster.addLayers(pages.filter((p) => !taken.has(p.title)).map((p) =>
-      L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="pin pin--more"></div>', iconSize: [10, 10] }) })
+      L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="mk-more"></div>', iconSize: [12, 12] }) })
         .bindTooltip(esc(p.title), { className: 'tip', direction: 'top' })
         .on('click', () => openMore(p))));
     moreCluster.addTo(map);
   } catch (e) {
-    status(t('load_failed', { e: e.message }));
+    toast(t('load_failed', { e: e.message }));
   }
 }
 
 // ---------- render ----------
 function renderAll() {
-  renderScore();
+  renderHud();
   renderMarkers();
-  renderList();
+  if (view === 'nearby') renderNearby();
+  if (view === 'book') renderBook();
+  if (view === 'me') renderMe();
 }
 
-function renderScore() {
+function renderHud() {
   const xp = totalXP();
   const L = levelOf(xp);
   const from = xpFor(L), to = xpFor(L + 1);
-  $('#level').textContent = t('level', { n: L });
-  $('#xp-line').textContent = t('xp_line', { xp: fmtNum(xp), left: fmtNum(to - xp) });
-  $('#cards-line').textContent = t('cards_line', { f: stories.filter(isFound).length, n: stories.length });
+  $('#lv-badge').textContent = L;
+  $('#hud-name').textContent = window.Cloud?.user?.displayName || t('explorer');
+  $('#hud-xp').textContent = t('xp_of', { xp: fmtNum(xp), next: fmtNum(to) });
   $('#xp-fill').style.transform = `scaleX(${Math.min(1, (xp - from) / (to - from))})`;
+  $('#count-num').textContent = stories.filter(isFound).length;
+  $('#count-of').textContent = `/${total}`;
 }
 
 function renderMarkers() {
@@ -339,57 +453,104 @@ function renderMarkers() {
   storyCluster.addLayers(stories.map((s) => {
     const f = isFound(s);
     const c = cardOf(s);
-    const size = PIN_SIZE[c.importance] + (f ? 2 : 0);
-    const html = f ? `<div class="pin pin--found">${esc(glyph(s))}</div>` : `<div class="pin pin--locked r${c.rarity}">?</div>`;
-    const tip = f
-      ? `<b>${esc(L10N(s).title)}</b><br>${esc(L10N(s).hook || '')}`
-      : `<b>${esc(tierName(c.rarity))}</b> ${stars(c.importance)}<br>${esc(t('locked_row', { c: typeName(s.type) }))}`;
-    return L.marker(s.ll, { icon: L.divIcon({ className: '', html, iconSize: [size, size] }), found: f, rarity: c.rarity, zIndexOffset: f ? 500 : c.rarity * 100 })
-      .bindTooltip(tip, { className: 'tip', direction: 'top', offset: [0, -size / 2] })
-      .on('click', () => openStory(s));
+    let html, size;
+    if (f) {
+      size = [32, 32];
+      html = `<div class="mk r${c.rarity}"><div class="mk-found">${s.thumb ? `<img src="${esc(s.thumb)}" alt="">` : esc(glyph(s)).slice(0, 2)}</div></div>`;
+    } else {
+      const w = MARKER_W[c.importance];
+      size = [w, Math.round(w * 1.36)];
+      html = `<div class="mk r${c.rarity}"><div class="mk-back">?</div></div>`;
+    }
+    const tip = f ? esc(L10N(s).title) : `${esc(tierName(c.rarity))} ${'★'.repeat(c.importance)}`;
+    return L.marker(s.ll, { icon: L.divIcon({ className: '', html, iconSize: size }), found: f, rarity: c.rarity, zIndexOffset: f ? 0 : c.rarity * 100 })
+      .bindTooltip(tip, { className: 'tip', direction: 'top', offset: [0, -size[1] / 2] })
+      .on('click', () => openCard(s));
   }));
 }
 
-function renderList() {
-  const list = $('#list');
-  list.innerHTML = '';
-  if (tab === 'nearby') {
-    if (!me) { list.innerHTML = `<p class="empty">${esc(t('need_pos'))}</p>`; return; }
-    const locked = stories.filter((s) => !isFound(s)).map((s) => ({ s, d: me.distanceTo(s.ll) })).sort((a, b) => a.d - b.d);
-    if (!locked.length) { list.innerHTML = `<p class="empty">${esc(t('nearby_empty'))}</p>`; return; }
-    const ol = document.createElement('ol');
-    ol.innerHTML = locked.slice(0, NEARBY_ROWS).map(({ s, d }) => {
-      const c = cardOf(s);
-      return `<li><button type="button" class="row" data-key="${esc(s.key)}"><span class="row-dist">${esc(fmtDist(d))}</span>
-        <span><span class="row-title"><span class="row-tier r${c.rarity}">${esc(tierName(c.rarity))}</span> ${stars(c.importance)}</span>
-        <span class="row-sub">${esc(t('locked_row', { c: typeName(s.type) }))}</span>
-        <span class="row-sub">${esc(t('locked_left', { d: fmtDist(Math.max(0, d - DISCOVER_RADIUS)) }))}</span></span></button></li>`;
-    }).join('');
-    list.appendChild(ol);
-    return;
-  }
-  // card book: every card, collected ones face up, grouped by type
-  for (const ty of TYPES) {
-    const group = stories.filter((s) => s.type === ty);
-    if (!group.length) continue;
-    const sec = document.createElement('section');
-    sec.innerHTML = `<div class="group-head"><h2>${esc(typeName(ty))}</h2><span class="num">${group.filter(isFound).length} / ${group.length}</span></div>
-      <div class="cardgrid">${group.map((s) => cardHTML(s)).join('')}</div>`;
-    list.appendChild(sec);
-  }
+function renderNearby() {
+  const list = $('#nearby-list');
+  if (!me) { list.innerHTML = `<p class="empty">${esc(t('need_pos'))}</p>`; return; }
+  const locked = stories.filter((s) => !isFound(s)).map((s) => ({ s, d: me.distanceTo(s.ll) })).sort((a, b) => a.d - b.d);
+  if (!locked.length) { list.innerHTML = `<p class="empty">${esc(t('nearby_empty'))}</p>`; return; }
+  list.innerHTML = locked.slice(0, NEARBY_ROWS).map(({ s, d }) => {
+    const c = cardOf(s);
+    const near = Math.max(0.04, Math.min(1, DISCOVER_RADIUS / d));
+    return `<button type="button" class="nrow r${c.rarity}" data-key="${esc(s.key)}">
+      ${cardHTML(s, { mini: true, back: true })}
+      <span>
+        <span class="nrow-title">${esc(t('nearby_row', { r: tierName(c.rarity), c: typeName(s.type) }))}</span>
+        <span class="nrow-sub">${starRow(c.importance, 'stars')} ${esc(t('meters_left', { d: fmtDist(Math.max(0, d - DISCOVER_RADIUS)) }))}</span>
+        <span class="nrow-bar"><span style="transform: scaleX(${near.toFixed(3)})"></span></span>
+      </span>
+      <span class="nrow-dist">${esc(fmtDist(d))}</span>
+    </button>`;
+  }).join('');
 }
 
-// One delegated handler for every card and row in the panel.
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-key]');
-  if (!el || !el.closest('.panel')) return;
-  const s = stories.find((x) => x.key === el.dataset.key);
-  if (!s) return;
-  map.flyTo(s.ll, 16);
-  openStory(s);
-});
+function renderBook() {
+  $('#book-progress').textContent = t('book_progress', { f: stories.filter(isFound).length, n: total });
+  const rc = $('#rarity-chips');
+  rc.innerHTML = [0, 1, 2, 3, 4, 5].map((r) => {
+    const all = stories.filter((s) => !r || cardOf(s).rarity === r);
+    const label = r ? `<span class="dot"></span>${esc(tierName(r))} ${all.filter(isFound).length}/${all.length}` : esc(t('r_all'));
+    return `<button type="button" class="${r ? 'r' + r : ''}" data-rarity="${r}" aria-pressed="${filter.rarity === r}">${label}</button>`;
+  }).join('');
+  const tc = $('#type-chips');
+  tc.innerHTML = ['all', ...TYPES].map((ty) =>
+    `<button type="button" data-type="${ty}" aria-pressed="${filter.type === ty}">${esc(ty === 'all' ? t('t_all') : typeName(ty))}</button>`).join('');
+  const shown = stories.filter((s) => (!filter.rarity || cardOf(s).rarity === filter.rarity) && (filter.type === 'all' || s.type === filter.type));
+  $('#book-grid').innerHTML = shown.length
+    ? shown.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-label="${esc(isFound(s) ? L10N(s).title : t('unknown'))}">${cardHTML(s, { mini: true })}</button>`).join('')
+    : `<p class="empty">${esc(t('book_empty'))}</p>`;
+}
 
-// ---------- detail ----------
+function renderMe() {
+  const xp = totalXP();
+  const L = levelOf(xp);
+  $('#me-lv').textContent = L;
+  $('#me-name').textContent = window.Cloud?.user?.displayName || t('explorer');
+  $('#me-xp').textContent = t('xp_of', { xp: fmtNum(xp), next: fmtNum(xpFor(L + 1)) });
+  $('#rarity-tally').innerHTML = [1, 2, 3, 4, 5].map((r) => {
+    const all = stories.filter((s) => cardOf(s).rarity === r);
+    return `<li class="r${r}"><b>${all.filter(isFound).length}/${all.length}</b>${esc(tierName(r))}</li>`;
+  }).join('');
+  syncNote();
+  renderAccount();
+  renderReset(false);
+}
+
+// ---------- views ----------
+function go(name) {
+  view = name;
+  ['nearby', 'book', 'me'].forEach((v) => { $('#' + v).hidden = v !== name; });
+  document.querySelectorAll('.tabbar [data-go]').forEach((b) => {
+    if (b.dataset.go === name || (name === 'me' && b.dataset.go === 'map')) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  if (name === 'nearby') renderNearby();
+  if (name === 'book') renderBook();
+  if (name === 'me') renderMe();
+}
+
+document.addEventListener('click', (e) => {
+  const goBtn = e.target.closest('[data-go]');
+  if (goBtn) { go(goBtn.dataset.go); return; }
+  if (e.target.closest('[data-close]')) { go('map'); return; }
+  const chipR = e.target.closest('[data-rarity]');
+  if (chipR) { filter.rarity = +chipR.dataset.rarity; renderBook(); return; }
+  const chipT = e.target.closest('[data-type]');
+  if (chipT) { filter.type = chipT.dataset.type; renderBook(); return; }
+  const keyed = e.target.closest('[data-key]');
+  if (keyed && !keyed.closest('#reveal')) {
+    const s = byKey(keyed.dataset.key);
+    if (s) openCard(s);
+  }
+});
+$('#open-me').addEventListener('click', () => go('me'));
+
+// ---------- the card viewer ----------
 const HISTORY_HEADING = /^(history|background|events|the (riots?|incident|attack|battle)|aftermath|历史|沿革|背景|经过|事件经过|歷史)/i;
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const YEAR_RE = new RegExp(
@@ -405,7 +566,6 @@ function parseSections(text) {
   }
   return out;
 }
-
 function historyParas(sections) {
   const i = sections.findIndex((s) => s.level === 2 && HISTORY_HEADING.test(s.heading));
   if (i < 0) return [];
@@ -413,7 +573,6 @@ function historyParas(sections) {
   for (let j = i + 1; j < sections.length && sections[j].level > 2; j++) paras.push(...sections[j].body);
   return paras;
 }
-
 function timeline(text, wikiLang) {
   const lines = text.split('\n');
   const cut = lines.findIndex((l) => { const m = l.match(/^=+\s*(.+?)\s*=+$/); return m && END_SECTIONS.test(m[1]); });
@@ -435,82 +594,84 @@ function timeline(text, wikiLang) {
   const step = rows.length / 8;
   return Array.from({ length: 8 }, (_, k) => rows[Math.floor(k * step)]);
 }
-
 const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
 let detailToken = 0;
 
-function openPanel(html) {
-  const box = $('#detail');
-  $('#detail-body').innerHTML = html;
-  box.hidden = false;
-  box.scrollTop = 0;
-  $('#detail-close').focus({ preventScroll: true });
-}
-
-function valueSection(c) {
+function valueBlock(c) {
   if (!c.stats) return '';
   const st = c.stats;
-  return `<section class="d-section"><h3>${esc(t('why_value'))}</h3>
+  return `<section class="vs-block"><h3>${esc(t('why_value'))}</h3>
     <ul class="statlist">
       <li>${esc(t('stat_langs', { n: st.langs }))}</li>
       <li>${esc(t('stat_views', { n: fmtNum(st.views) }))}</li>
       <li>${esc(t('stat_km', { n: st.km }))}</li>
       <li>${esc(t('stat_nearby', { n: st.nearby }))}</li>
-    </ul>
-    <p>${esc(t('value_note'))}</p></section>`;
+    </ul><p>${esc(t('value_note'))}</p></section>`;
 }
 
-function openStory(s) {
-  if (!isFound(s)) return openLocked(s);
+function showViewer(cardMarkup, storyMarkup, flipIn) {
+  const v = $('#viewer');
+  $('#viewer-card').innerHTML = cardMarkup;
+  $('#viewer-story').innerHTML = storyMarkup;
+  v.hidden = false;
+  v.querySelector('.viewer-scroll').scrollTop = 0;
+  tiltable($('#viewer-card'));
+  if (flipIn) {
+    const card = $('#viewer-card .tcard');
+    card.classList.add('is-back');
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('is-back')));
+  }
+  $('#viewer-close').focus({ preventScroll: true });
+}
+
+function openCard(s) {
   const c = cardOf(s);
-  const { hook, story, where } = L10N(s);
+  if (!isFound(s)) {
+    ++detailToken;
+    const d = me ? me.distanceTo(s.ll) : null;
+    showViewer(cardHTML(s, { back: true }), `
+      <div class="vs-meta r${c.rarity}"><span class="pill">${esc(tierName(c.rarity))}</span><span class="pill">${esc(typeName(s.type))}</span></div>
+      <h2>${esc(t('unknown'))}</h2>
+      ${d != null ? `<p class="locked-big r${c.rarity}">${esc(fmtDist(d))}</p>` : ''}
+      <p>${esc(t('locked_hint'))}${d != null ? '，' + esc(t('locked_dist', { d: fmtDist(d) })) : ''}</p>
+      ${valueBlock(c)}`, false);
+    return;
+  }
+  const { title, hook, story, where } = L10N(s);
   const highlights = (s.highlights || []).map((h) => {
     const name = (lang === 'zh' ? h.name_zh : h.name_en) || h.name_en;
     const why = lang === 'zh' ? h.why_zh : h.why_en;
-    const link = h.wiki_en ? `<a class="d-link" href="https://en.wikipedia.org/wiki/${encodeURIComponent(h.wiki_en.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia</a>` : '';
-    return `<li><b>${esc(name)}</b>${why ? `<p>${esc(why)}</p>` : ''}${link}</li>`;
+    const link = h.wiki_en ? ` <a class="vs-link" href="https://en.wikipedia.org/wiki/${encodeURIComponent(h.wiki_en.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia</a>` : '';
+    return `<li><b>${esc(name)}</b>${why ? `<p>${esc(why)}${link}</p>` : link}</li>`;
   }).join('');
   const when = new Date(found[s.key]).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en');
-  openPanel(`<div class="d-body">
-      ${cardHTML(s, { big: true, tag: 'div' })}
-      ${hook ? `<section class="why"><h3>${esc(t('why'))}</h3>${story ? `<p class="why-story">${esc(story)}</p>` : `<p class="why-story">${esc(hook)}</p>`}</section>` : ''}
-      ${where ? `<p class="d-where">${esc(t('where', { w: where }))}</p>` : ''}
-      ${highlights ? `<section class="d-section"><h3>${esc(t('highlights'))}</h3><ol class="hl">${highlights}</ol></section>` : ''}
-      ${valueSection(c)}
-      <section class="d-section wiki"><h3>${esc(t('further'))}</h3><div class="skel"></div><div class="skel"></div><div class="skel"></div></section>
-      <p class="d-foot">${esc(t('found_on', { d: when }))}${me ? '<br>' + esc(t('distance', { d: fmtDist(me.distanceTo(s.ll)) })) : ''}${s.source ? `<br>${esc(t('source', { s: s.source }))}` : ''}</p>
-    </div>`);
+  showViewer(cardHTML(s, { back: false }), `
+    <div class="vs-meta r${c.rarity}"><span class="pill">${esc(tierName(c.rarity))}</span><span class="pill">${esc(typeName(s.type))}${s.year ? ' ' + s.year : ''}</span><span class="pill">+${c.xp} XP</span></div>
+    <h2>${esc(title)}</h2>
+    ${hook ? `<section class="vs-why"><h3>${esc(t('why'))}</h3><p>${esc(story || hook)}</p></section>` : ''}
+    ${where ? `<p>${esc(t('where', { w: where }))}</p>` : ''}
+    ${highlights ? `<section class="vs-block"><h3>${esc(t('highlights'))}</h3><ol class="hl">${highlights}</ol></section>` : ''}
+    ${valueBlock(c)}
+    <section class="vs-block wiki"><h3>${esc(t('further'))}</h3><div class="skel"></div><div class="skel"></div></section>
+    <p class="vs-foot">${esc(t('found_on', { d: when }))}${s.source ? '<br>' + esc(t('source', { s: s.source })) : ''}</p>`, true);
   const wiki = lang === 'zh' && s.wiki_zh ? { l: 'zh', title: s.wiki_zh } : s.wiki_en ? { l: 'en', title: s.wiki_en } : null;
   loadWiki(wiki, 2);
 }
 
-function openLocked(s) {
-  ++detailToken;
-  const c = cardOf(s);
-  const d = me ? me.distanceTo(s.ll) : null;
-  openPanel(`<div class="d-body">
-      ${cardHTML(s, { big: true, tag: 'div' })}
-      <h2>${esc(t('locked_head', { r: tierName(c.rarity), c: typeName(s.type) }))}</h2>
-      ${d != null ? `<p class="locked-figure">${esc(fmtDist(d))}</p>` : ''}
-      <section class="why"><p class="why-story">${esc(t('locked_body', { r: fmtDist(DISCOVER_RADIUS) }))}${d != null ? ' ' + esc(t('locked_now', { d: fmtDist(d) })) : ''}</p></section>
-      ${valueSection(c)}
-    </div>`);
-}
-
 function openMore(p) {
-  openPanel(`<div class="d-body"><h2>${esc(p.title)}</h2>${p.hook ? `<p class="d-kind">${esc(p.hook)}</p>` : ''}
-    <section class="d-section wiki"><h3>${esc(t('further'))}</h3><div class="skel"></div><div class="skel"></div><div class="skel"></div></section></div>`);
+  $('#viewer-card').innerHTML = '';
+  showViewer('', `<h2>${esc(p.title)}</h2>${p.hook ? `<p>${esc(p.hook)}</p>` : ''}<section class="vs-block wiki"><h3>${esc(t('further'))}</h3><div class="skel"></div><div class="skel"></div></section>`, false);
   loadWiki({ l: p.wikiLang, title: p.title }, 3);
 }
 
 async function loadWiki(wiki, introParas) {
   const token = ++detailToken;
-  const el = $('#detail-body .wiki');
+  const el = $('#viewer-story .wiki');
   if (!wiki) { el?.remove(); return; }
   try {
     const data = await api({
       action: 'query', prop: 'extracts|pageimages|info', titles: wiki.title, redirects: 1,
-      explaintext: 1, exsectionformat: 'wiki', piprop: 'thumbnail', pithumbsize: 800, inprop: 'url',
+      explaintext: 1, exsectionformat: 'wiki', piprop: 'thumbnail', pithumbsize: 900, inprop: 'url',
     }, wiki.l);
     if (token !== detailToken) return;
     const p = data.query.pages[0];
@@ -522,9 +683,9 @@ async function loadWiki(wiki, introParas) {
     el.innerHTML = `<h3>${esc(t('further'))}</h3>
       ${p.thumbnail ? `<img class="hero-img" src="${esc(p.thumbnail.source)}" alt="" width="${p.thumbnail.width}" height="${p.thumbnail.height}" loading="lazy">` : ''}
       ${paras(intro.length ? intro : [t('no_summary')])}
-      ${hist.length ? `<h4>${esc(t('history_here'))}</h4><div class="clip${long ? ' clamped' : ''}">${paras(hist.slice(0, 8))}</div>${long ? `<button type="button" class="btn btn--quiet" data-expand>${esc(t('expand'))}</button>` : ''}` : ''}
+      ${hist.length ? `<h4>${esc(t('history_here'))}</h4><div class="clip${long ? ' clamped' : ''}">${paras(hist.slice(0, 8))}</div>${long ? `<button type="button" class="btn btn--ghost btn--small" data-expand>${esc(t('expand'))}</button>` : ''}` : ''}
       ${tl.length >= 2 ? `<h4>${esc(t('timeline'))}</h4><ol class="tl">${tl.map((r) => `<li><b>${r.year}</b><span>${esc(r.text)}</span></li>`).join('')}</ol>` : ''}
-      <p><a class="d-link" href="${esc(p.fullurl)}" target="_blank" rel="noopener">${esc(t('read_more'))}</a></p>`;
+      <p><a class="vs-link" href="${esc(p.fullurl)}" target="_blank" rel="noopener">${esc(t('read_more'))}</a></p>`;
     el.querySelector('[data-expand]')?.addEventListener('click', (e) => { el.querySelector('.clip').classList.remove('clamped'); e.currentTarget.remove(); });
   } catch (e) {
     console.error(e);
@@ -532,61 +693,13 @@ async function loadWiki(wiki, introParas) {
   }
 }
 
-// ---------- bottom sheet (phones) ----------
-const sheet = $('#sidebar');
-let snap = 'peek';
-function sheetY(name) {
-  const vh = window.innerHeight;
-  const height = sheet.offsetHeight;
-  const loc = $('#locate');
-  const peek = Math.min(height - 120, loc.offsetTop + loc.offsetHeight + 16);
-  return { full: 0, half: Math.max(0, height - vh * 0.6), peek: Math.max(0, height - peek) }[name];
-}
-function setSnap(name) {
-  snap = name;
-  if (phone.matches) sheet.style.setProperty('--sheet-y', sheetY(name) + 'px');
-}
-(() => {
-  let startY = 0, startOffset = 0, moved = false, dragging = false;
-  const handles = ['#grip', '.panel-head', '.score'];
-  const onDown = (e) => {
-    if (!phone.matches || e.target.closest('button:not(#grip), a, input')) return;
-    dragging = true; moved = false;
-    startY = e.clientY;
-    startOffset = sheetY(snap);
-    sheet.classList.add('is-dragging');
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onMove = (e) => {
-    if (!dragging) return;
-    const dy = e.clientY - startY;
-    if (Math.abs(dy) > 6) moved = true;
-    sheet.style.setProperty('--sheet-y', Math.max(0, startOffset + dy) + 'px');
-  };
-  const onUp = (e) => {
-    if (!dragging) return;
-    dragging = false;
-    sheet.classList.remove('is-dragging');
-    if (!moved) { if (e.currentTarget.id === 'grip') setSnap(snap === 'peek' ? 'half' : snap === 'half' ? 'full' : 'peek'); return; }
-    const y = startOffset + (e.clientY - startY);
-    const near = ['full', 'half', 'peek'].map((n) => [n, Math.abs(sheetY(n) - y)]).sort((a, b) => a[1] - b[1])[0][0];
-    setSnap(near);
-  };
-  handles.forEach((sel) => {
-    const el = $(sel);
-    el.addEventListener('pointerdown', onDown);
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerup', onUp);
-    el.addEventListener('pointercancel', onUp);
-  });
-  $('#grip').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSnap(snap === 'peek' ? 'half' : snap === 'half' ? 'full' : 'peek'); }
-  });
-  const relayout = () => (phone.matches ? setSnap(snap) : sheet.style.removeProperty('--sheet-y'));
-  window.addEventListener('resize', relayout);
-  phone.addEventListener('change', relayout);
-  requestAnimationFrame(relayout);
-})();
+$('#viewer-close').addEventListener('click', () => { $('#viewer').hidden = true; });
+$('#viewer').addEventListener('click', (e) => { if (e.target.classList.contains('viewer-scroll')) $('#viewer').hidden = true; });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!$('#viewer').hidden) $('#viewer').hidden = true;
+  else if (view !== 'map') go('map');
+});
 
 // ---------- position ----------
 function setMe(ll, { fly = false } = {}) {
@@ -594,86 +707,66 @@ function setMe(ll, { fly = false } = {}) {
   meMarker.setLatLng(ll).addTo(map);
   ring.setLatLng(ll).addTo(map);
   if (fly) map.flyTo(ll, 16);
-  const fresh = discover();
-  showFresh(fresh);
+  $('#coach').hidden = true;
+  discover();
   renderAll();
-  if (phone.matches && fresh.length && snap === 'peek') setSnap('half');
 }
 
 $('#locate').addEventListener('click', () => {
-  if (!navigator.geolocation) return status(t('no_geo'));
-  status(t('locating'));
-  $('#locate').setAttribute('aria-busy', 'true');
+  const btn = $('#locate');
+  if (!navigator.geolocation) return toast(t('no_geo'));
+  toast(t('locating'));
+  btn.setAttribute('aria-busy', 'true');
   if (watchId != null) navigator.geolocation.clearWatch(watchId);
   let first = true;
   watchId = navigator.geolocation.watchPosition(
     (p) => {
-      $('#locate').removeAttribute('aria-busy');
+      btn.removeAttribute('aria-busy');
       const ll = L.latLng(p.coords.latitude, p.coords.longitude);
       if (!SG_BOUNDS.contains(ll)) {
         navigator.geolocation.clearWatch(watchId); watchId = null;
+        btn.classList.remove('is-tracking');
         setMe(DEFAULT_POS, { fly: true });
-        status(t('not_in_sg'));
+        toast(t('not_in_sg'), 4200);
         return;
       }
+      btn.classList.add('is-tracking');
       setMe(ll, { fly: first });
+      if (first) toast(t('tracking'));
       first = false;
-      status(t('tracking'));
     },
-    () => { $('#locate').removeAttribute('aria-busy'); status(t('geo_failed')); },
+    () => { btn.removeAttribute('aria-busy'); toast(t('geo_failed'), 4200); },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 },
   );
 });
 
 map.on('click', (e) => {
-  if (!SG_BOUNDS.contains(e.latlng)) return status(t('only_sg'));
-  if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-  status('');
+  if (!SG_BOUNDS.contains(e.latlng)) return toast(t('only_sg'));
+  if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; $('#locate').classList.remove('is-tracking'); }
   setMe(e.latlng);
 });
 
-// ---------- controls ----------
-function selectTab(name, focus) {
-  tab = name;
-  document.querySelectorAll('.tabs [role="tab"]').forEach((b) => {
-    const on = b.dataset.tab === name;
-    b.setAttribute('aria-selected', String(on));
-    b.tabIndex = on ? 0 : -1;
-    if (on && focus) b.focus();
-  });
-  $('#list').setAttribute('aria-labelledby', 'tab-' + name);
-  renderList();
-  if (phone.matches && snap === 'peek') setSnap('half');
-}
-document.querySelectorAll('.tabs [role="tab"]').forEach((b) => {
-  b.addEventListener('click', () => selectTab(b.dataset.tab));
-  b.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') selectTab(tab === 'nearby' ? 'cards' : 'nearby', true);
-  });
-});
-
+// ---------- profile controls ----------
 $('#more').addEventListener('change', (e) => { showMore = e.target.checked; renderMore(); });
 
-// Reset asks inline, then clears this device and the signed-in account.
 function renderReset(asking) {
   const row = $('#reset-row');
   const n = Object.keys(found).length;
   if (!asking || !n) {
-    row.innerHTML = `<button type="button" class="btn btn--quiet" id="reset">${esc(t('reset'))}</button>`;
+    row.innerHTML = `<span>${esc(t('reset'))}</span><button type="button" class="btn btn--ghost btn--small" id="reset">${esc(t('reset'))}</button>`;
     $('#reset').addEventListener('click', () => renderReset(true));
+    $('#reset').disabled = !n;
     return;
   }
   row.innerHTML = `<span>${esc(t('reset_confirm', { n }))}</span>
-    <button type="button" class="btn btn--line" id="reset-yes">${esc(t('reset_yes'))}</button>
-    <button type="button" class="btn btn--quiet" id="reset-no">${esc(t('cancel'))}</button>`;
+    <span><button type="button" class="btn btn--danger btn--small" id="reset-yes">${esc(t('reset_yes'))}</button>
+    <button type="button" class="btn btn--ghost btn--small" id="reset-no">${esc(t('cancel'))}</button></span>`;
   $('#reset-no').addEventListener('click', () => renderReset(false));
   $('#reset-yes').addEventListener('click', () => {
     found = {};
     persist();
-    $('#found-now').hidden = true;
-    $('#detail').hidden = true;
-    renderReset(false);
     renderAll();
+    renderReset(false);
   });
   $('#reset-no').focus();
 }
@@ -684,33 +777,32 @@ $('#account').addEventListener('click', async () => {
   try {
     if (Cloud.user) await Cloud.signOut(); else await Cloud.signIn();
   } catch (e) {
-    status(t('sign_in_failed', { e: e.code || e.message }));
+    toast(t('sign_in_failed', { e: e.code || e.message }), 4200);
   } finally {
     btn.disabled = false;
   }
 });
 
-document.querySelectorAll('.langswitch button').forEach((b) => b.addEventListener('click', () => {
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.lang === lang) return;
   lang = b.dataset.lang;
   try { localStorage.setItem('myworld.lang', lang); } catch (e) { /* storage blocked */ }
   applyI18n();
   themeMap();
-  renderAccount();
-  syncNote();
-  renderReset(false);
-  $('#detail').hidden = true;
-  $('#found-now').hidden = true;
   renderAll();
   renderMore();
 }));
 
-$('#detail-close').addEventListener('click', () => { $('#detail').hidden = true; });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#detail').hidden = true; });
+// first-run hint
+let coachSeen = false;
+try { coachSeen = !!localStorage.getItem('myworld.coach'); } catch (e) { /* storage blocked */ }
+if (!coachSeen) $('#coach').hidden = false;
+$('#coach-ok').addEventListener('click', () => {
+  $('#coach').hidden = true;
+  try { localStorage.setItem('myworld.coach', '1'); } catch (e) { /* storage blocked */ }
+});
 
 applyI18n();
-renderReset(false);
-renderAccount();
-syncNote();
+renderHud();
 loadStories().then(renderAll);
 if (window.Cloud?.enabled) Cloud.ready.then((ok) => { if (ok) Cloud.onChange(onAuth); else renderAccount(); });
