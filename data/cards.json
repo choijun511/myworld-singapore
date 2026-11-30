@@ -1,0 +1,1475 @@
+{
+ "built": "2026-11-30",
+ "total": 113,
+ "cards": {
+  "story:landmark:sungei-buloh": {
+   "no": 1,
+   "rarity": 4,
+   "importance": 3,
+   "xp": 110,
+   "stats": {
+    "langs": 13,
+    "len": 9980,
+    "views": 11566,
+    "nearby": 0,
+    "km": 22.6
+   }
+  },
+  "story:landmark:kranji-war-memorial": {
+   "no": 2,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 7,
+    "len": 7033,
+    "views": 10783,
+    "nearby": 0,
+    "km": 18.3
+   }
+  },
+  "story:landmark:bukit-timah-hill": {
+   "no": 3,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 28,
+    "len": 4804,
+    "views": 17874,
+    "nearby": 2,
+    "km": 11.5
+   }
+  },
+  "story:landmark:haw-par-villa": {
+   "no": 4,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 9,
+    "len": 19238,
+    "views": 25777,
+    "nearby": 2,
+    "km": 7.7
+   }
+  },
+  "story:landmark:labrador-park": {
+   "no": 5,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 5,
+    "len": 17535,
+    "views": 3857,
+    "nearby": 2,
+    "km": 5.8
+   }
+  },
+  "story:landmark:fort-siloso": {
+   "no": 6,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 9,
+    "len": 11485,
+    "views": 9458,
+    "nearby": 2,
+    "km": 5.6
+   }
+  },
+  "story:landmark:botanic-gardens": {
+   "no": 7,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 44,
+    "len": 35619,
+    "views": 45473,
+    "nearby": 0,
+    "km": 5.2
+   }
+  },
+  "story:landmark:tanjong-pagar-station": {
+   "no": 8,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 34630,
+    "views": 22174,
+    "nearby": 7,
+    "km": 1.9
+   }
+  },
+  "story:landmark:pinnacle-duxton": {
+   "no": 9,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 4,
+    "len": 14822,
+    "views": 18890,
+    "nearby": 10,
+    "km": 1.4
+   }
+  },
+  "story:landmark:sri-mariamman-temple": {
+   "no": 10,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 17,
+    "len": 16813,
+    "views": 19511,
+    "nearby": 30,
+    "km": 0.7
+   }
+  },
+  "story:landmark:thian-hock-keng": {
+   "no": 11,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 10,
+    "len": 12034,
+    "views": 7814,
+    "nearby": 31,
+    "km": 0.5
+   }
+  },
+  "story:landmark:armenian-church": {
+   "no": 12,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 13,
+    "len": 24221,
+    "views": 6548,
+    "nearby": 37,
+    "km": 1
+   }
+  },
+  "story:landmark:lau-pa-sat": {
+   "no": 13,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 14,
+    "len": 20972,
+    "views": 22482,
+    "nearby": 29,
+    "km": 0.4
+   }
+  },
+  "story:landmark:arts-house": {
+   "no": 14,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 5,
+    "len": 15270,
+    "views": 4822,
+    "nearby": 37,
+    "km": 0.5
+   }
+  },
+  "story:landmark:chijmes": {
+   "no": 15,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 22943,
+    "views": 16194,
+    "nearby": 33,
+    "km": 1.2
+   }
+  },
+  "story:landmark:st-andrews-cathedral": {
+   "no": 16,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 17,
+    "len": 24518,
+    "views": 12938,
+    "nearby": 39,
+    "km": 0.9
+   }
+  },
+  "story:landmark:fullerton-hotel": {
+   "no": 17,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 13,
+    "len": 34933,
+    "views": 21928,
+    "nearby": 35,
+    "km": 0.3
+   }
+  },
+  "story:landmark:raffles-hotel": {
+   "no": 18,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 26,
+    "len": 20819,
+    "views": 87873,
+    "nearby": 34,
+    "km": 1.3
+   }
+  },
+  "story:landmark:merlion": {
+   "no": 19,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 34,
+    "len": 30840,
+    "views": 84570,
+    "nearby": 34,
+    "km": 0.5
+   }
+  },
+  "story:landmark:sultan-mosque": {
+   "no": 20,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 21,
+    "len": 15900,
+    "views": 15273,
+    "nearby": 21,
+    "km": 2.2
+   }
+  },
+  "story:landmark:marina-bay-sands": {
+   "no": 21,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 40,
+    "len": 68901,
+    "views": 273471,
+    "nearby": 23,
+    "km": 1
+   }
+  },
+  "story:landmark:gardens-by-the-bay": {
+   "no": 22,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 37,
+    "len": 42865,
+    "views": 110893,
+    "nearby": 10,
+    "km": 1.5
+   }
+  },
+  "story:landmark:pulau-ubin": {
+   "no": 23,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 24,
+    "len": 33541,
+    "views": 22268,
+    "nearby": 1,
+    "km": 18.4
+   }
+  },
+  "story:landmark:jewel-changi": {
+   "no": 24,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 12,
+    "len": 38543,
+    "views": 80394,
+    "nearby": 1,
+    "km": 17.9
+   }
+  },
+  "story:history:event-Spyros disaster": {
+   "no": 25,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 2,
+    "len": 6566,
+    "views": 5925,
+    "nearby": 0,
+    "km": 22.6
+   }
+  },
+  "story:history:event-Battle of Sarimbun Beach": {
+   "no": 26,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 4,
+    "len": 7396,
+    "views": 4781,
+    "nearby": 0,
+    "km": 23.8
+   }
+  },
+  "story:history:event-Battle of Kranji": {
+   "no": 27,
+   "rarity": 5,
+   "importance": 3,
+   "xp": 190,
+   "stats": {
+    "langs": 8,
+    "len": 20268,
+    "views": 4866,
+    "nearby": 0,
+    "km": 19.8
+   }
+  },
+  "story:history:event-Laju incident": {
+   "no": 28,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 6,
+    "len": 10304,
+    "views": 13732,
+    "nearby": 0,
+    "km": 11.3
+   }
+  },
+  "story:history:event-Fall of Singapore": {
+   "no": 29,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 43,
+    "len": 99394,
+    "views": 224765,
+    "nearby": 2,
+    "km": 12
+   }
+  },
+  "story:history:event-Battle of Bukit Timah": {
+   "no": 30,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 4,
+    "len": 5902,
+    "views": 6401,
+    "nearby": 0,
+    "km": 10.4
+   }
+  },
+  "story:history:event-Battle of Pasir Panjang": {
+   "no": 31,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 5,
+    "len": 17762,
+    "views": 15114,
+    "nearby": 2,
+    "km": 7.4
+   }
+  },
+  "story:history:event-1915 Singapore Mutiny": {
+   "no": 32,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 14,
+    "len": 47567,
+    "views": 26029,
+    "nearby": 1,
+    "km": 5.4
+   }
+  },
+  "story:history:event-Chinese middle school student riots": {
+   "no": 33,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 2,
+    "len": 5287,
+    "views": 4937,
+    "nearby": 1,
+    "km": 7.1
+   }
+  },
+  "story:history:event-Hock Lee bus riots": {
+   "no": 34,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 1,
+    "len": 24634,
+    "views": 10591,
+    "nearby": 2,
+    "km": 4.9
+   }
+  },
+  "story:history:event-Bukit Ho Swee fire": {
+   "no": 35,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 2,
+    "len": 26362,
+    "views": 16546,
+    "nearby": 2,
+    "km": 2.6
+   }
+  },
+  "story:history:event-Operation Jaywick": {
+   "no": 36,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 5,
+    "len": 13487,
+    "views": 21579,
+    "nearby": 2,
+    "km": 2.6
+   }
+  },
+  "story:history:event-MacDonald House bombing": {
+   "no": 37,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 6,
+    "len": 46949,
+    "views": 26817,
+    "nearby": 30,
+    "km": 1.8
+   }
+  },
+  "story:history:event-Maria Hertogh": {
+   "no": 38,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 4,
+    "len": 39785,
+    "views": 35727,
+    "nearby": 36,
+    "km": 0.7
+   }
+  },
+  "story:history:event-2013 Little India riot": {
+   "no": 39,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 8,
+    "len": 64243,
+    "views": 34924,
+    "nearby": 10,
+    "km": 2.7
+   }
+  },
+  "story:history:event-1819 Singapore Treaty": {
+   "no": 40,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 4,
+    "len": 56250,
+    "views": 6641,
+    "nearby": 36,
+    "km": 0.4
+   }
+  },
+  "story:history:event-Bombing of Singapore (1941)": {
+   "no": 41,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 9,
+    "len": 11087,
+    "views": 15016,
+    "nearby": 35,
+    "km": 0
+   }
+  },
+  "story:history:event-Operation Tiderace": {
+   "no": 42,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 11,
+    "len": 18325,
+    "views": 15849,
+    "nearby": 39,
+    "km": 0.9
+   }
+  },
+  "story:history:event-Collapse of Hotel New World": {
+   "no": 43,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 9,
+    "len": 33645,
+    "views": 32058,
+    "nearby": 7,
+    "km": 3.1
+   }
+  },
+  "story:history:event-1964 race riots in Singapore": {
+   "no": 44,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 7,
+    "len": 37984,
+    "views": 51193,
+    "nearby": 7,
+    "km": 3.1
+   }
+  },
+  "story:history:event-1969 race riots of Singapore": {
+   "no": 45,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 10,
+    "len": 7067,
+    "views": 11354,
+    "nearby": 1,
+    "km": 5.2
+   }
+  },
+  "story:history:event-Double Tenth incident": {
+   "no": 46,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 6,
+    "len": 14202,
+    "views": 14559,
+    "nearby": 4,
+    "km": 15.5
+   }
+  },
+  "story:history:event-Selarang Barracks incident": {
+   "no": 47,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 2,
+    "len": 15337,
+    "views": 21733,
+    "nearby": 3,
+    "km": 16.5
+   }
+  },
+  "story:history:event-Sook Ching": {
+   "no": 48,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 17,
+    "len": 53906,
+    "views": 105100,
+    "nearby": 0,
+    "km": 19.3
+   }
+  },
+  "story:history:event-Singapore Airlines Flight 117": {
+   "no": 49,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 8,
+    "len": 12335,
+    "views": 74814,
+    "nearby": 1,
+    "km": 17.9
+   }
+  },
+  "story:name:jurong": {
+   "no": 50,
+   "rarity": 3,
+   "importance": 5,
+   "xp": 90,
+   "stats": {
+    "langs": 15,
+    "len": 56608,
+    "views": 13665,
+    "nearby": 0,
+    "km": 15.3
+   }
+  },
+  "story:name:choa-chu-kang": {
+   "no": 51,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 7,
+    "len": 58185,
+    "views": 15421,
+    "nearby": 0,
+    "km": 16.4
+   }
+  },
+  "story:name:holland-village": {
+   "no": 52,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 8,
+    "len": 14135,
+    "views": 11689,
+    "nearby": 0,
+    "km": 7
+   }
+  },
+  "story:name:bukit-timah": {
+   "no": 53,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 17376,
+    "views": 18269,
+    "nearby": 1,
+    "km": 7.5
+   }
+  },
+  "story:name:bukit-merah": {
+   "no": 54,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 13,
+    "len": 25931,
+    "views": 22199,
+    "nearby": 3,
+    "km": 3.9
+   }
+  },
+  "story:name:tiong-bahru": {
+   "no": 55,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 4,
+    "len": 35226,
+    "views": 9990,
+    "nearby": 2,
+    "km": 2.7
+   }
+  },
+  "story:name:sentosa": {
+   "no": 56,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 40,
+    "len": 84335,
+    "views": 52220,
+    "nearby": 0,
+    "km": 4.7
+   }
+  },
+  "story:name:orchard-road": {
+   "no": 57,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 24,
+    "len": 24253,
+    "views": 29361,
+    "nearby": 0,
+    "km": 3.2
+   }
+  },
+  "story:name:yishun": {
+   "no": 58,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 10,
+    "len": 29370,
+    "views": 21059,
+    "nearby": 0,
+    "km": 16.3
+   }
+  },
+  "story:name:sembawang": {
+   "no": 59,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 11,
+    "len": 23088,
+    "views": 16676,
+    "nearby": 0,
+    "km": 19.8
+   }
+  },
+  "story:name:chinatown": {
+   "no": 60,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 18,
+    "len": 37009,
+    "views": 25461,
+    "nearby": 30,
+    "km": 0.8
+   }
+  },
+  "story:name:ang-mo-kio": {
+   "no": 61,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 10,
+    "len": 41072,
+    "views": 31711,
+    "nearby": 0,
+    "km": 9.6
+   }
+  },
+  "story:name:tanjong-pagar": {
+   "no": 62,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 21513,
+    "views": 13386,
+    "nearby": 16,
+    "km": 1.1
+   }
+  },
+  "story:name:dhoby-ghaut": {
+   "no": 63,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 4,
+    "len": 5523,
+    "views": 11437,
+    "nearby": 30,
+    "km": 1.7
+   }
+  },
+  "story:name:telok-ayer": {
+   "no": 64,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 8439,
+    "views": 4150,
+    "nearby": 31,
+    "km": 0.5
+   }
+  },
+  "story:name:bishan": {
+   "no": 65,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 16,
+    "len": 52019,
+    "views": 18670,
+    "nearby": 0,
+    "km": 7.6
+   }
+  },
+  "story:name:bras-basah": {
+   "no": 66,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 1,
+    "len": 5493,
+    "views": 3599,
+    "nearby": 35,
+    "km": 1.5
+   }
+  },
+  "story:name:singapore": {
+   "no": 67,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 1,
+    "len": 32470,
+    "views": 22632,
+    "nearby": 34,
+    "km": 0.5
+   }
+  },
+  "story:name:bugis": {
+   "no": 68,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 5,
+    "len": 20467,
+    "views": 13025,
+    "nearby": 29,
+    "km": 1.9
+   }
+  },
+  "story:name:toa-payoh": {
+   "no": 69,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 17,
+    "len": 27021,
+    "views": 18628,
+    "nearby": 1,
+    "km": 5.6
+   }
+  },
+  "story:name:kampong-glam": {
+   "no": 70,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 10839,
+    "views": 10916,
+    "nearby": 21,
+    "km": 2.2
+   }
+  },
+  "story:name:kallang": {
+   "no": 71,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 25,
+    "len": 125905,
+    "views": 23422,
+    "nearby": 7,
+    "km": 3.4
+   }
+  },
+  "story:name:seletar": {
+   "no": 72,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 6,
+    "len": 11334,
+    "views": 7480,
+    "nearby": 0,
+    "km": 15.1
+   }
+  },
+  "story:name:serangoon": {
+   "no": 73,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 8,
+    "len": 14214,
+    "views": 11665,
+    "nearby": 0,
+    "km": 9
+   }
+  },
+  "story:name:geylang": {
+   "no": 74,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 13,
+    "len": 30031,
+    "views": 35735,
+    "nearby": 3,
+    "km": 4.2
+   }
+  },
+  "story:name:hougang": {
+   "no": 75,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 8,
+    "len": 26149,
+    "views": 13412,
+    "nearby": 0,
+    "km": 10.7
+   }
+  },
+  "story:name:paya-lebar": {
+   "no": 76,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 7,
+    "len": 8246,
+    "views": 10448,
+    "nearby": 0,
+    "km": 9
+   }
+  },
+  "story:name:punggol": {
+   "no": 77,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 10,
+    "len": 63061,
+    "views": 21071,
+    "nearby": 0,
+    "km": 14.2
+   }
+  },
+  "story:name:bedok": {
+   "no": 78,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 12,
+    "len": 28680,
+    "views": 14700,
+    "nearby": 1,
+    "km": 9.8
+   }
+  },
+  "story:name:siglap": {
+   "no": 79,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 3,
+    "len": 19410,
+    "views": 4854,
+    "nearby": 1,
+    "km": 10
+   }
+  },
+  "story:name:tampines": {
+   "no": 80,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 13,
+    "len": 97202,
+    "views": 72611,
+    "nearby": 0,
+    "km": 13.8
+   }
+  },
+  "story:name:pulau-ubin": {
+   "no": 81,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 24,
+    "len": 33541,
+    "views": 22268,
+    "nearby": 1,
+    "km": 18.4
+   }
+  },
+  "story:name:changi": {
+   "no": 82,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 24,
+    "len": 40829,
+    "views": 27105,
+    "nearby": 3,
+    "km": 15.7
+   }
+  },
+  "story:hidden:raffles-lighthouse": {
+   "no": 83,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 6,
+    "len": 7710,
+    "views": 3325,
+    "nearby": 0,
+    "km": 18.5
+   }
+  },
+  "story:hidden:former-ford-factory": {
+   "no": 84,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 2,
+    "len": 15870,
+    "views": 12943,
+    "nearby": 2,
+    "km": 12
+   }
+  },
+  "story:hidden:bukit-chandu": {
+   "no": 85,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 3,
+    "len": 3251,
+    "views": 2292,
+    "nearby": 2,
+    "km": 6.7
+   }
+  },
+  "story:hidden:labrador-tunnels": {
+   "no": 86,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 5,
+    "len": 17535,
+    "views": 3857,
+    "nearby": 2,
+    "km": 5.8
+   }
+  },
+  "story:hidden:bukit-brown": {
+   "no": 87,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 3,
+    "len": 87134,
+    "views": 8926,
+    "nearby": 0,
+    "km": 6.6
+   }
+  },
+  "story:hidden:old-thong-chai": {
+   "no": 88,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 4,
+    "len": 4767,
+    "views": 1624,
+    "nearby": 36,
+    "km": 0.8
+   }
+  },
+  "story:hidden:sun-yat-sen-villa": {
+   "no": 89,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 5,
+    "len": 12818,
+    "views": 4595,
+    "nearby": 1,
+    "km": 4.9
+   }
+  },
+  "story:hidden:old-hill-street-police-station": {
+   "no": 90,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 2,
+    "len": 3786,
+    "views": 4849,
+    "nearby": 35,
+    "km": 0.8
+   }
+  },
+  "story:hidden:raffles-landing-site": {
+   "no": 91,
+   "rarity": 1,
+   "importance": 1,
+   "xp": 20,
+   "stats": {
+    "langs": 3,
+    "len": 5435,
+    "views": 5323,
+    "nearby": 36,
+    "km": 0.4
+   }
+  },
+  "story:hidden:elephant-statue": {
+   "no": 92,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 2,
+    "len": 4308,
+    "views": 769,
+    "nearby": 37,
+    "km": 0.5
+   }
+  },
+  "story:hidden:dalhousie-obelisk": {
+   "no": 93,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 2708,
+    "views": 1198,
+    "nearby": 38,
+    "km": 0.4
+   }
+  },
+  "story:hidden:lim-bo-seng-memorial": {
+   "no": 94,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 1,
+    "len": 23212,
+    "views": 2977,
+    "nearby": 37,
+    "km": 0.5
+   }
+  },
+  "story:hidden:ina-monument": {
+   "no": 95,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 1,
+    "len": 7238,
+    "views": 3203,
+    "nearby": 37,
+    "km": 0.6
+   }
+  },
+  "story:hidden:cenotaph": {
+   "no": 96,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 2,
+    "len": 36944,
+    "views": 3614,
+    "nearby": 39,
+    "km": 0.7
+   }
+  },
+  "story:hidden:tan-kim-seng-fountain": {
+   "no": 97,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 8237,
+    "views": 2162,
+    "nearby": 39,
+    "km": 0.8
+   }
+  },
+  "story:hidden:civilian-war-memorial": {
+   "no": 98,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 7,
+    "len": 10608,
+    "views": 6879,
+    "nearby": 37,
+    "km": 1.1
+   }
+  },
+  "story:hidden:lazarus-island": {
+   "no": 99,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 8,
+    "len": 5813,
+    "views": 8570,
+    "nearby": 1,
+    "km": 6.9
+   }
+  },
+  "story:hidden:sungei-road-thieves-market": {
+   "no": 100,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 1,
+    "len": 17665,
+    "views": 1683,
+    "nearby": 18,
+    "km": 2.4
+   }
+  },
+  "story:hidden:kusu-island": {
+   "no": 101,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 13,
+    "len": 17342,
+    "views": 10084,
+    "nearby": 1,
+    "km": 6.9
+   }
+  },
+  "story:hidden:hajjah-fatimah-mosque": {
+   "no": 102,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 12,
+    "len": 15027,
+    "views": 3804,
+    "nearby": 11,
+    "km": 2.4
+   }
+  },
+  "story:hidden:kampong-lorong-buangkok": {
+   "no": 103,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 5,
+    "len": 8911,
+    "views": 17542,
+    "nearby": 0,
+    "km": 11.4
+   }
+  },
+  "story:hidden:changi-murals": {
+   "no": 104,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 1,
+    "len": 16593,
+    "views": 2486,
+    "nearby": 4,
+    "km": 15.8
+   }
+  },
+  "story:hidden:chek-jawa": {
+   "no": 105,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 2,
+    "len": 8201,
+    "views": 3136,
+    "nearby": 0,
+    "km": 20.9
+   }
+  },
+  "story:hidden:horsburgh-lighthouse": {
+   "no": 106,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 7,
+    "len": 8287,
+    "views": 5060,
+    "nearby": 0,
+    "km": 61.8
+   }
+  },
+  "story:collection:lee-kong-chian-nhm": {
+   "no": 107,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 5,
+    "len": 5893,
+    "views": 3202,
+    "nearby": 0,
+    "km": 8.9
+   }
+  },
+  "story:collection:fort-canning": {
+   "no": 108,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 9,
+    "len": 37502,
+    "views": 22893,
+    "nearby": 34,
+    "km": 1.3
+   }
+  },
+  "story:collection:national-museum": {
+   "no": 109,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 22,
+    "len": 17649,
+    "views": 11766,
+    "nearby": 34,
+    "km": 1.4
+   }
+  },
+  "story:collection:peranakan-museum": {
+   "no": 110,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 7546,
+    "views": 4881,
+    "nearby": 37,
+    "km": 1.2
+   }
+  },
+  "story:collection:asian-civilisations-museum": {
+   "no": 111,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 15,
+    "len": 10772,
+    "views": 7655,
+    "nearby": 36,
+    "km": 0.4
+   }
+  },
+  "story:collection:national-gallery": {
+   "no": 112,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 17,
+    "len": 43432,
+    "views": 16686,
+    "nearby": 36,
+    "km": 0.7
+   }
+  },
+  "story:collection:changi-chapel-museum": {
+   "no": 113,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 4,
+    "len": 12243,
+    "views": 5300,
+    "nearby": 4,
+    "km": 16.2
+   }
+  }
+ }
+}
