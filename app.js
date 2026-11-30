@@ -258,7 +258,7 @@ function persist() {
 
 function syncNote() {
   const u = window.Cloud?.user;
-  $('#sync-note').textContent = u ? t('synced', { name: u.displayName || u.email || '' }) : t('local_only');
+  $('#sync-note').textContent = u ? t('synced', { name: u.displayName || u.email || '' }) : t(window.Cloud?.enabled ? 'local_only' : 'local_device');
 }
 
 function renderAccount() {

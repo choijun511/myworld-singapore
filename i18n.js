@@ -68,6 +68,7 @@ window.I18N = {
     sync_failed: '同步失败：{e}',
     sign_in_failed: '登录没有完成：{e}',
     local_only: '进度保存在这台设备上。登录后可以跨设备同步。',
+    local_device: '进度保存在这台设备的浏览器里。',
   },
   en: {
     place: 'Singapore',
@@ -137,5 +138,6 @@ window.I18N = {
     sync_failed: 'Sync failed: {e}',
     sign_in_failed: 'Sign-in did not finish: {e}',
     local_only: 'Progress is saved on this device. Sign in to sync across devices.',
+    local_device: 'Progress is saved in this browser on this device.',
   },
 };
