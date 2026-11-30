@@ -1,0 +1,396 @@
+[
+  {
+    "id": "national-museum",
+    "type": "collection",
+    "title_zh": "新加坡国家博物馆",
+    "title_en": "National Museum of Singapore",
+    "lat": 1.29672,
+    "lon": 103.84864,
+    "hook_zh": "千年谜文“新加坡石”与477幅法夸尔博物画都在这里",
+    "hook_en": "Home of the undeciphered Singapore Stone and Farquhar's 477 natural history drawings",
+    "story_zh": "新加坡历史最悠久的博物馆，前身是1849年创立的莱佛士图书馆与博物馆，1887年迁入史丹福路现址，1992年列为国家古迹。馆内的新加坡历史展厅以讲故事的方式，从14世纪的古新加坡一路讲到独立建国。注意：历史展厅2025年11月起闭馆翻新，原定2026年10月以全新面貌重开。",
+    "story_en": "Singapore's oldest museum, founded in 1849 as the Raffles Library and Museum and on Stamford Road since 1887; a National Monument since 1992. Its Singapore History Gallery tells the island's story from 14th-century Singapura to independence. Note: the gallery closed for works in November 2025 and was slated to reopen in October 2026.",
+    "wiki_en": "National Museum of Singapore",
+    "wiki_zh": "新加坡国家博物馆",
+    "source": "en:National Museum of Singapore",
+    "highlights": [
+      {
+        "name_zh": "新加坡石",
+        "name_en": "Singapore Stone",
+        "why_zh": "原本立在新加坡河口的一块巨大砂岩上刻着约50行文字，年代至少可追溯到13世纪、甚至10–11世纪。1843年英国人为修建富勒顿堡把它炸毁，如今只剩这一块残片。铭文至今无人能破译，学者分别认为是古爪哇文、梵文或与淡米尔朱罗王朝有关。它是博物馆评定的11件“国宝”之一。",
+        "why_en": "A fragment of a huge inscribed sandstone slab that stood at the Singapore River mouth, dating to at least the 13th century and possibly the 10th–11th. The British blew it up in 1843 to make way for Fort Fullerton. Its ~50-line script remains undeciphered — theories range from Old Javanese and Sanskrit to a Chola connection. One of the museum's 11 'National Treasures'.",
+        "wiki_en": "Singapore Stone",
+        "source": "en:Singapore Stone"
+      },
+      {
+        "name_zh": "威廉·法夸尔博物画收藏",
+        "name_en": "William Farquhar Collection of Natural History Drawings",
+        "why_zh": "1819–1823年间新加坡首任驻扎官法夸尔请佚名华人画师（可能是广东人）绘制的477幅马六甲与新加坡动植物水彩画，每幅都用马来文（含爪夷文）标注名称。1993年在苏富比被吴玉钦以300万新元买下，1995年捐给国家博物馆，也是11件“国宝”之一，部分常设于吴成就画廊展出。",
+        "why_en": "477 watercolours of Malacca and Singapore flora and fauna commissioned by William Farquhar from unnamed (probably Cantonese) Chinese artists, each labelled in Malay and Jawi. Bought at Sotheby's in 1993 for S$3 million by Goh Geok Khim and donated in 1995; a designated 'National Treasure', with works on permanent display in the Goh Seng Choo Gallery.",
+        "wiki_en": "William Farquhar Collection of Natural History Drawings",
+        "source": "en:William Farquhar Collection of Natural History Drawings"
+      },
+      {
+        "name_zh": "福康宁山出土的14世纪金臂环",
+        "name_en": "14th-century gold armlet from Fort Canning",
+        "why_zh": "1928年工人在福康宁山挖蓄水池时发现一批东爪哇风格的金饰，包括一对臂环、戒指、耳环和一枚宝石扣。其中一只臂环饰有爪哇“卡拉”（Kala）神面，证明14世纪的新加坡已与爪哇文化相连。这批金饰大多在日据时期失落，只剩一只臂环和两枚圆环，同为博物馆11件“国宝”之一。",
+        "why_en": "In 1928 workers digging a reservoir on Fort Canning Hill found East Javanese-style gold ornaments: armlets, rings, earrings and a jewelled clasp. One armlet bears a repoussé Javanese Kala face, linking 14th-century Singapura to Java. Most pieces were lost in the Japanese occupation — only one armlet and two rings survive. Another of the museum's 11 'National Treasures'.",
+        "wiki_en": "Kingdom of Singapura",
+        "source": "en:Kingdom of Singapura; en:Visual art of Singapore; en:Singapore Stone (note listing the 11 treasures)"
+      },
+      {
+        "name_zh": "萨金特画的瑞天咸肖像（1904）",
+        "name_en": "John Singer Sargent's portrait of Frank Swettenham (1904)",
+        "why_zh": "美国肖像名家萨金特为马来联邦首任总驻扎官瑞天咸所画的全身像，陈列在新加坡历史展厅，也是11件“国宝”之一。",
+        "why_en": "Sargent's 1904 portrait of Frank Swettenham, first Resident General of the Federated Malay States, hangs in the Singapore History Gallery and is one of the 11 'National Treasures'.",
+        "wiki_en": "John Singer Sargent",
+        "source": "en:Singapore Stone (note listing the 11 treasures); en:List of works by John Singer Sargent"
+      },
+      {
+        "name_zh": "徐悲鸿画的汤姆斯总督像（1939）",
+        "name_en": "Xu Beihong's portrait of Sir Shenton Thomas (1939)",
+        "why_zh": "徐悲鸿1939年旅居新加坡时为海峡殖民地最后一任总督珊顿·汤姆斯所绘的肖像，被列为国家博物馆的“国宝”之一——中国艺术大师与殖民历史在同一幅画上交汇。",
+        "why_en": "Painted by Xu Beihong during his 1939 stay in Singapore, this portrait of the last Governor of the Straits Settlements is one of the museum's 'National Treasures'.",
+        "wiki_en": "Xu Beihong",
+        "wiki_zh": "徐悲鸿",
+        "source": "en:Singapore Stone (note listing the 11 treasures)"
+      },
+      {
+        "name_zh": "1844年福康宁山银版照片",
+        "name_en": "1844 daguerreotype from Fort Canning Hill",
+        "why_zh": "法国海关官员于勒（Alphonse-Eugène Jules）1844年从福康宁山拍下的银版照片，是新加坡最早的摄影影像之一，也在“国宝”之列。",
+        "why_en": "An 1844 daguerreotype of the view from Fort Canning Hill by French customs officer Alphonse-Eugène Jules — one of the earliest photographs of Singapore, and a 'National Treasure'.",
+        "source": "en:Singapore Stone (note listing the 11 treasures)"
+      },
+      {
+        "name_zh": "李光耀纪念展品",
+        "name_en": "In Memoriam: Lee Kuan Yew",
+        "why_zh": "为纪念2015年逝世的建国总理李光耀而设的展区，展出他的律师袍、劳力士手表、两件外套、炭笔肖像，以及他多年使用的办公桌和公事用的红色公文包。",
+        "why_en": "A memorial exhibit for founding Prime Minister Lee Kuan Yew (d. 2015): his barrister's robe, Rolex watch, two jackets, a charcoal portrait, and the desk and red briefcase he used over the years.",
+        "source": "en:National Museum of Singapore"
+      },
+      {
+        "name_zh": "日常记忆藏品：A380座椅、樟宜翻牌板、地铁车厢",
+        "name_en": "Everyday icons: A380 seats, Changi flap board, MRT train parts",
+        "why_zh": "近年博物馆开始收藏新加坡人熟悉的日常之物：新航首架A380的座椅、樟宜机场二号航站楼的Solari翻牌显示板、1970年代南洋咖啡烘焙机、1979年的组屋电梯，以及2024年退役的C651地铁列车车门、座椅和路线图。",
+        "why_en": "Recent acquisitions collect modern memory: seats from Singapore Airlines' first A380, Changi T2's Solari flap board, a 1970s Nanyang coffee roaster, a 1979 HDB lift, and doors, seats and maps from a retired 1995 C651 MRT train.",
+        "source": "en:National Museum of Singapore"
+      }
+    ]
+  },
+  {
+    "id": "asian-civilisations-museum",
+    "type": "collection",
+    "title_zh": "亚洲文明博物馆",
+    "title_en": "Asian Civilisations Museum",
+    "lat": 1.2875,
+    "lon": 103.85139,
+    "hook_zh": "唐代沉船“黑石号”的六万件宝藏永久在此展出",
+    "hook_en": "Permanent home of the 9th-century Tang Shipwreck: 60,000+ ceramics plus gold",
+    "story_zh": "位于新加坡河畔的皇后坊大厦，专门展示中国、东南亚、南亚和西亚的物质文化——也就是新加坡各族群的祖源文明。它是区内最早专注泛亚洲文明的博物馆之一。",
+    "story_en": "Housed in the riverside Empress Place Building, the museum covers the material culture of China, Southeast, South and West Asia — the civilisations from which Singapore's communities trace their ancestry. It was one of the region's first museums dedicated to pan-Asian cultures.",
+    "wiki_en": "Asian Civilisations Museum",
+    "wiki_zh": "亚洲文明博物馆",
+    "source": "en:Asian Civilisations Museum",
+    "highlights": [
+      {
+        "name_zh": "唐代沉船宝藏（勿里洞沉船）",
+        "name_en": "Tang Shipwreck (Belitung shipwreck) cargo",
+        "why_zh": "约公元830年沉没于印尼勿里洞岛外海的一艘阿拉伯缝合木船，1998年被渔民发现。船上6万多件唐代瓷器及金银器是在中国境外发现的最大一批唐代文物，2005年由新加坡购得，现永久陈列在邱德拔展厅。",
+        "why_en": "An Arabian dhow that sank off Belitung, Indonesia around 830 AD, found by fishermen in 1998. Its 60,000+ Tang ceramics plus gold and silver form the largest single collection of Tang dynasty artefacts found outside China; bought by Singapore in 2005 and on permanent display in the Khoo Teck Puat Gallery.",
+        "wiki_en": "Belitung shipwreck",
+        "source": "en:Belitung shipwreck"
+      },
+      {
+        "name_zh": "唐代最大金杯",
+        "name_en": "The largest Tang gold cup",
+        "why_zh": "沉船宝藏中有一只迄今发现最大的唐代金杯，杯身刻有乐师和波斯舞者，把手指托上是两位卷发、非汉人相貌的男子——一件器物就浓缩了唐代与西亚的交流。",
+        "why_en": "The wreck yielded the largest Tang dynasty gold cup ever found, decorated with musicians and a Persian dancer; its thumb plate shows two curly-haired, non-Chinese men — a single object summing up Tang China's links to West Asia.",
+        "wiki_en": "Belitung shipwreck",
+        "source": "en:Belitung shipwreck"
+      },
+      {
+        "name_zh": "“宝历二年”长沙窑碗",
+        "name_en": "Changsha bowl dated 826",
+        "why_zh": "数万只长沙窑碗中，有一只写着“宝历二年七月十六日”（公元826年），为整艘沉船定了年代；碗上的莲花、中亚波斯纹样乃至《古兰经》文字，说明这批瓷器是专为远方市场定制的“外销瓷”。",
+        "why_en": "Among tens of thousands of Changsha bowls, one is inscribed with a date equal to 826 AD, which dated the whole wreck. Lotus motifs, Central Asian and Persian designs and Koranic inscriptions show these were export wares made for distant markets.",
+        "wiki_en": "Belitung shipwreck",
+        "source": "en:Belitung shipwreck"
+      },
+      {
+        "name_zh": "最早的完整青花瓷盘",
+        "name_en": "Earliest intact blue-and-white dishes",
+        "why_zh": "沉船中的白瓷里，有已知最早的完整釉下青花盘——比人们熟悉的元明青花早了好几百年。",
+        "why_en": "The wreck's white wares include the earliest known intact underglaze blue-and-white dishes — centuries before the familiar Yuan and Ming blue-and-white.",
+        "wiki_en": "Belitung shipwreck",
+        "source": "en:Belitung shipwreck"
+      },
+      {
+        "name_zh": "秣菟罗佛像与犍陀罗菩萨头像",
+        "name_en": "Mathura Buddha and Gandharan Bodhisattva head",
+        "why_zh": "南亚展厅藏有一尊罕见的贵霜迦腻色伽时代秣菟罗砂岩佛像，以及一件犍陀罗菩萨头像，代表印度最早期的佛教艺术。",
+        "why_en": "The South Asian galleries hold a rare Kanishka-era sandstone Buddha from Mathura and a Gandharan Bodhisattva head — examples of India's earliest Buddhist art.",
+        "source": "en:Asian Civilisations Museum"
+      },
+      {
+        "name_zh": "朱罗王朝青铜像",
+        "name_en": "Chola bronzes",
+        "why_zh": "南印度朱罗王朝的青铜造像，包括湿婆之妻乌玛像和“索玛斯坎达”（湿婆一家）像。",
+        "why_en": "Chola bronzes from South India, including Uma, consort of Shiva, and a Somaskanda group.",
+        "source": "en:Asian Civilisations Museum"
+      },
+      {
+        "name_zh": "德化白瓷与道教佛教造像",
+        "name_en": "Dehua porcelain and religious statuary",
+        "why_zh": "中国展区以精美的德化白瓷人物、道教与佛教造像、外销瓷和书法为代表。",
+        "why_en": "The Chinese collection is anchored by fine Dehua porcelain figures, Taoist and Buddhist statuary, export porcelain and calligraphy.",
+        "source": "en:Asian Civilisations Museum"
+      }
+    ]
+  },
+  {
+    "id": "peranakan-museum",
+    "type": "collection",
+    "title_zh": "土生华人博物馆",
+    "title_en": "Peranakan Museum",
+    "lat": 1.29422,
+    "lon": 103.84914,
+    "hook_zh": "全球唯一的土生华人专题馆，看婚床、娘惹珠绣和娘惹瓷",
+    "hook_en": "The world's only museum of its kind — Peranakan wedding bed, beadwork and nonya porcelain",
+    "story_zh": "位于亚美尼亚街的旧道南学校，是亚洲文明博物馆的姐妹馆，2008年开馆，被称为世界上唯一专门探讨土生华人（峇峇娘惹）文化的博物馆。2019年闭馆翻新，2023年2月重开。",
+    "story_en": "In the old Tao Nan School on Armenian Street, the sister museum of the ACM opened in 2008 as the only museum of its kind in the world devoted to Peranakan cultures; it reopened in February 2023 after renovation.",
+    "wiki_en": "Peranakan Museum",
+    "wiki_zh": "新加坡土生文化馆",
+    "source": "en:Peranakan Museum",
+    "highlights": [
+      {
+        "name_zh": "土生华人婚床",
+        "name_en": "Peranakan wedding bed",
+        "why_zh": "馆内的核心展品，原属槟城的柯鸿瞻夫人（Mrs. Quah Hong Chiam）——她11个孩子中的前7个就在这张床上出生。",
+        "why_en": "The museum's centrepiece, once owned by Mrs Quah Hong Chiam of Penang, who gave birth to the first seven of her 11 children in this very bed.",
+        "source": "en:Peranakan Museum"
+      },
+      {
+        "name_zh": "十二天婚礼与婚房",
+        "name_en": "The 12-day wedding and bridal chamber",
+        "why_zh": "二楼重现了传统十二天土生华人婚礼，包括“纳彩”（交换聘礼）和“上头”（成年礼）等仪式，以及华丽的婚房和室内迎亲队伍。",
+        "why_en": "Level 2 recreates the traditional 12-day Peranakan wedding — the lap chai gift exchange and chiu thau coming-of-age rites — with an elaborate bridal chamber and procession.",
+        "source": "en:Peranakan Museum"
+      },
+      {
+        "name_zh": "娘惹珠绣与可峇雅",
+        "name_en": "Nonya beadwork and kebaya",
+        "why_zh": "“娘惹”展厅展示娘惹们的珠绣等手工艺和可峇雅服饰，并讲述女性在传承文化中的角色。",
+        "why_en": "The Nonya gallery shows beadwork and the kebaya, and the women's role in passing culture to the next generation.",
+        "source": "en:Peranakan Museum"
+      },
+      {
+        "name_zh": "娘惹瓷宴席",
+        "name_en": "Nonya porcelain banquet",
+        "why_zh": "“饮食与宴席”展厅布置成一场盛宴，展出号称世界最好的娘惹瓷收藏。",
+        "why_en": "The Food and Feasting gallery sets a grand banquet table with what is described as the world's best collection of nonya porcelain.",
+        "source": "en:Peranakan Museum"
+      }
+    ]
+  },
+  {
+    "id": "national-gallery",
+    "type": "collection",
+    "title_zh": "新加坡国家美术馆",
+    "title_en": "National Gallery Singapore",
+    "lat": 1.29049,
+    "lon": 103.85186,
+    "hook_zh": "看东南亚现代艺术的“镇馆之作”：《森林大火》与《国语班》",
+    "hook_en": "SE Asian art icons: Raden Saleh's Forest Fire, Chua Mia Tee's National Language Class",
+    "story_zh": "由前最高法院和前政府大厦两座国家古迹改建而成，是新加坡最大的博物馆，收藏19世纪至今的新加坡与东南亚艺术逾9000件，源自全球最大的东南亚现当代艺术公共收藏。前政府大厦正是1945年日军向盟军投降、1959年李光耀内阁宣誓就职的地方。",
+    "story_en": "Converted from the former Supreme Court and City Hall — both national monuments — it is Singapore's largest museum, with 9,000+ works of Singaporean and Southeast Asian art drawn from the world's largest public collection of modern and contemporary Southeast Asian art. City Hall is where the Japanese surrender was accepted in 1945 and Lee Kuan Yew's cabinet was sworn in in 1959.",
+    "wiki_en": "National Gallery Singapore",
+    "wiki_zh": "新加坡國家美術館",
+    "source": "en:National Gallery Singapore",
+    "highlights": [
+      {
+        "name_zh": "拉登·萨利赫《森林大火》（1849）",
+        "name_en": "Raden Saleh, Boschbrand (Forest Fire), 1849",
+        "why_zh": "常设展“宣言与梦想之间：19世纪以来的东南亚艺术”中的代表作。作者拉登·萨利赫被视为印尼（当时的荷属东印度）第一位“现代”画家，以欧洲浪漫主义风格描绘猛兽搏斗。",
+        "why_en": "A star of the permanent show 'Between Declarations and Dreams: Art of Southeast Asia since the 19th Century'. Raden Saleh is considered the first 'modern' artist from Indonesia, painting in the European Romantic manner, famed for dramatic animal fights.",
+        "wiki_en": "Raden Saleh",
+        "source": "en:National Gallery Singapore"
+      },
+      {
+        "name_zh": "蔡名智《国语班》（1959）",
+        "name_en": "Chua Mia Tee, National Language Class, 1959",
+        "why_zh": "蔡名智最著名的作品：各族新加坡人一起学习马来语——当年的“国语”，象征摆脱殖民者的英语、迎接与马来亚合并的新国家认同。作者也画过印在新加坡钞票上的尤索夫·伊萨总统像。",
+        "why_en": "Chua Mia Tee's best-known painting shows Singaporeans of different races learning Malay, the national language, to free themselves from the colonisers' English — capturing an emerging Malayan identity before merger. Chua also painted the Yusof Ishak portrait on Singapore's banknotes.",
+        "wiki_en": "Chua Mia Tee",
+        "source": "en:Chua Mia Tee"
+      },
+      {
+        "name_zh": "南洋画派先驱：张荔英、刘抗、钟泗宾、陈宗瑞、陈文希",
+        "name_en": "Nanyang pioneers: Georgette Chen, Liu Kang, Cheong Soo Pieng, Chen Chong Swee, Chen Wen Hsi",
+        "why_zh": "美术馆重点展示这几位南洋画派先驱——他们把西方油画技法与本地题材结合。张荔英是男性主导画坛中罕见的女画家，作品曾入选巴黎秋季沙龙；刘抗1952年的巴厘岛写生之旅对南洋风格的形成至关重要。",
+        "why_en": "The Gallery features the Nanyang Style pioneers who fused Western technique with local subjects. Georgette Chen, a rare woman in a male-dominated scene, showed at the Paris Salon d'Automne; Liu Kang's 1952 trip to Bali was instrumental in developing the Nanyang Style.",
+        "wiki_en": "Nanyang Style",
+        "source": "en:National Gallery Singapore; en:Georgette Chen; en:Liu Kang (artist)"
+      },
+      {
+        "name_zh": "徐悲鸿《放下你的鞭子》（1939）",
+        "name_en": "Xu Beihong, Put Down Your Whip, 1939",
+        "why_zh": "徐悲鸿旅居新加坡时，被好友王莹演出的抗日街头剧感动，花十天画成这幅真人大小的油画。画作1954年后消失半个世纪，2007年在香港以7200万港元拍出，创下当时中国油画拍卖纪录，现于国家美术馆展出。",
+        "why_en": "Painted in ten days in Singapore after Xu Beihong saw his friend Wang Ying perform an anti-Japanese street play. It vanished from view in 1954, resurfaced in 2007 and sold in Hong Kong for HK$72 million — then a record for a Chinese painting — and now hangs at the Gallery.",
+        "wiki_en": "Put Down Your Whip (painting)",
+        "source": "en:Put Down Your Whip (painting)"
+      },
+      {
+        "name_zh": "黎谱《绿色和谐：两姐妹》（1938）",
+        "name_en": "Lê Phổ, Harmony in Green: The Two Sisters, 1938",
+        "why_zh": "越南旅法画家黎谱以水墨与水粉画在丝绢上，描绘两位身着传统服饰的女子置身绿色风景中，是美术馆馆藏东南亚现代艺术的代表之一。",
+        "why_en": "Vietnamese-French painter Lê Phổ's ink and gouache on silk of two women in traditional dress against a green landscape — a highlight of the Gallery's Southeast Asian modern collection.",
+        "wiki_en": "Lê Phổ",
+        "source": "en:Lê Phổ"
+      },
+      {
+        "name_zh": "前政府大厦与最高法院建筑本身",
+        "name_en": "The City Hall and Supreme Court buildings",
+        "why_zh": "前政府大厦正面有18根三层楼高的科林斯柱；1945年9月12日蒙巴顿在此接受日军投降，李光耀的办公室也被保留下来，不得改动。",
+        "why_en": "City Hall's facade has 18 three-storey Corinthian columns; Mountbatten accepted the Japanese surrender here on 12 September 1945, and Lee Kuan Yew's office was preserved unaltered.",
+        "source": "en:National Gallery Singapore"
+      }
+    ]
+  },
+  {
+    "id": "changi-chapel-museum",
+    "type": "collection",
+    "title_zh": "樟宜教堂及博物馆",
+    "title_en": "Changi Chapel and Museum",
+    "lat": 1.36219,
+    "lon": 103.974,
+    "hook_zh": "战俘偷藏的日记、相机和“樟宜壁画”，讲述三年半的囚禁",
+    "hook_en": "Secret POW diaries, a hidden camera and the Changi Murals — 3.5 years of captivity",
+    "story_zh": "纪念二战日据时期被关押在樟宜战俘营的约4.8万名军民。馆内有仿照战俘自建的圣乔治教堂而建的复制教堂，展出114件文物，多数由前战俘及家属捐赠。2021年由国家博物馆接手改建后重新开放。",
+    "story_en": "A war museum remembering some 48,000 soldiers and civilians interned at Changi. It has a replica of the POW-built St George's Church and 114 artefacts, many donated by former POWs and their families; it reopened in 2021 under the National Museum.",
+    "wiki_en": "Changi Chapel and Museum",
+    "wiki_zh": "樟宜博物馆",
+    "source": "en:Changi Chapel and Museum",
+    "highlights": [
+      {
+        "name_zh": "樟宜壁画（复制品）",
+        "name_en": "Changi Murals (replica)",
+        "why_zh": "英国炮兵斯坦利·沃伦在病中用极少的材料于战俘营圣路加教堂画下五幅约3米长的圣经壁画，从不署名，称之为“献给上帝的礼物”。原作在樟宜空军基地内不对公众开放，这里展出复制品。",
+        "why_en": "Five ~3m Biblical murals painted by British bombardier Stanley Warren, sick and short of materials, in the POW St Luke's Chapel; he never signed them, calling them 'a gift to God'. The originals sit inside Changi Air Base, so the museum shows a replica.",
+        "wiki_en": "Changi Murals",
+        "source": "en:Changi Murals"
+      },
+      {
+        "name_zh": "樟宜十字架",
+        "name_en": "Changi Cross",
+        "why_zh": "复制教堂祭坛上的黄铜十字架，是战俘哈里·斯托格登在日据时期用一枚45毫米榴弹炮弹壳做成的。",
+        "why_en": "The brass cross on the replica chapel's altar, made during the occupation by Harry Stogden from a 45 mm howitzer shell.",
+        "source": "en:Changi Chapel and Museum"
+      },
+      {
+        "name_zh": "400页的偷藏日记",
+        "name_en": "Arthur Westrop's 400-page diary",
+        "why_zh": "战俘亚瑟·韦斯特罗普把每一篇日记都写成给远在非洲的妻子的信，冒险藏了三年半。",
+        "why_en": "Internee Arthur Westrop wrote every entry as a letter to his wife in Africa, and kept it hidden throughout.",
+        "source": "en:Changi Chapel and Museum"
+      },
+      {
+        "name_zh": "柯达 Baby Brownie 相机",
+        "name_en": "Kodak Baby Brownie camera",
+        "why_zh": "妻子送给约翰·约翰斯顿中士的相机，他带进樟宜，在整个关押期间一直瞒过看守。",
+        "why_en": "Given to Sergeant John Ritchie Johnston by his wife, smuggled into Changi and hidden from his captors for his entire imprisonment.",
+        "source": "en:Changi Chapel and Museum"
+      },
+      {
+        "name_zh": "火柴盒里的摩斯电码机",
+        "name_en": "Morse code device in a matchbox",
+        "why_zh": "战俘把摩斯电码装置藏在火柴盒里传递消息；同场还有一段樟宜监狱的原墙和女囚玛丽·贝特曼的水彩画。",
+        "why_en": "A Morse code device hidden in a matchbox, used by internees to pass messages; nearby are a section of the Changi Wall and watercolours by internee Mary Angela Bateman.",
+        "source": "en:Changi Chapel and Museum"
+      }
+    ]
+  },
+  {
+    "id": "lee-kong-chian-nhm",
+    "type": "collection",
+    "title_zh": "李光前自然历史博物馆",
+    "title_en": "Lee Kong Chian Natural History Museum",
+    "lat": 1.3016,
+    "lon": 103.7736,
+    "hook_zh": "看真恐龙化石和新加坡海域搁浅的抹香鲸“Jubi Lee”",
+    "hook_en": "Real sauropod dinosaur fossils and Jubi Lee, the sperm whale found in Singapore waters",
+    "story_zh": "位于新加坡国立大学肯特岗校区，2015年开馆。它的收藏可追溯到1849年莱佛士博物馆开始搜集的东南亚生物标本，如今有超过56万个编目批次、上百万件标本，其中约2000件在展厅展出。",
+    "story_en": "Opened in 2015 on NUS's Kent Ridge campus, it inherits Southeast Asian specimens collected since 1849 at the Raffles Museum — over 560,000 catalogued lots and a million-plus specimens, about 2,000 on display.",
+    "wiki_en": "Lee Kong Chian Natural History Museum",
+    "wiki_zh": "李光前自然历史博物馆",
+    "source": "en:Lee Kong Chian Natural History Museum",
+    "highlights": [
+      {
+        "name_zh": "莫里森组蜥脚类恐龙化石",
+        "name_en": "Sauropod dinosaurs from Dana Quarry, Wyoming",
+        "why_zh": "来自美国怀俄明州莫里森组达纳采石场的蜥脚类恐龙化石（曾被非正式称为“Barackosaurus”），自2015年起在本馆展出。",
+        "why_en": "Sauropod specimens from the Dana Quarry in Wyoming's Morrison Formation (informally dubbed 'Barackosaurus'), on display here since 2015.",
+        "source": "en:List of informally named dinosaurs"
+      },
+      {
+        "name_zh": "抹香鲸“Jubi Lee”",
+        "name_en": "Jubi Lee the sperm whale",
+        "why_zh": "2015年7月在新加坡海域发现的一头10.6米长成年雌性抹香鲸遗骸，被命名为“Jubi Lee”（呼应建国50周年金禧）。博物馆为其筹得100万新元，2016年3月推出“金禧鲸”展品。",
+        "why_en": "The 10.6m adult female sperm whale found in Singapore waters in July 2015, nicknamed 'Jubi Lee'. The museum raised $1 million around it and unveiled the Jubilee Whale Exhibit in March 2016.",
+        "source": "en:Lee Kong Chian Natural History Museum"
+      },
+      {
+        "name_zh": "源自1849年的莱佛士博物收藏",
+        "name_en": "The Raffles natural history collection (since 1849)",
+        "why_zh": "莱佛士最早提出建立博物收藏；1849年起在莱佛士博物馆（今国家博物馆）累积，1972年移交大学，辗转多处后由本馆继承，前身即“莱佛士博物收藏”。",
+        "why_en": "First mooted by Raffles and begun in 1849 at the Raffles Museum (now the National Museum), the collection moved to the university in 1972 and, after several temporary homes, passed to this museum.",
+        "source": "en:Lee Kong Chian Natural History Museum"
+      }
+    ]
+  },
+  {
+    "id": "fort-canning",
+    "type": "collection",
+    "title_zh": "福康宁山",
+    "title_en": "Fort Canning Hill",
+    "lat": 1.29444,
+    "lon": 103.84694,
+    "hook_zh": "古代新加坡王宫所在地，考古挖出14世纪金饰与瓷片",
+    "hook_en": "Seat of 14th-century Singapura, where ancient gold and porcelain were dug up",
+    "story_zh": "马来人自古称之为“禁山”（Bukit Larangan），相传是古新加坡诸王安葬之地。考古证据显示14世纪这里可能有马来王宫，并有玻璃和金器作坊；后来又是英国驻扎官官邸、要塞和二战指挥部所在地。",
+    "story_en": "Long called Bukit Larangan, the 'Forbidden Hill', where the kings of ancient Singapore were said to be buried. Archaeology suggests a 14th-century Malay palace with glass and gold workshops here; later it held the Resident's house, a fort and a WWII command bunker.",
+    "wiki_en": "Fort Canning Hill",
+    "source": "en:Fort Canning Hill",
+    "highlights": [
+      {
+        "name_zh": "考古发掘现场",
+        "name_en": "Archaeological excavation site",
+        "why_zh": "1984年起考古学家约翰·米克西克（John Miksic）在此持续发掘，出土瓷器、陶器和玻璃碎片，显示这里可能曾有马来王国的宫殿以及玻璃与金器作坊。",
+        "why_en": "Excavations led by John Miksic since 1984 have yielded porcelain, earthenware and glass shards, suggesting a Malay palace with glass and gold workshops once stood here.",
+        "source": "en:Fort Canning Hill"
+      },
+      {
+        "name_zh": "1928年金饰出土地",
+        "name_en": "Where the 1928 gold cache was found",
+        "why_zh": "1928年修建福康宁蓄水池时，工人挖出一批14世纪中叶的爪哇风格金饰；幸存的臂环如今是国家博物馆的“国宝”。",
+        "why_en": "Digging the Fort Canning Service Reservoir in 1928 uncovered mid-14th-century Javanese-style gold jewellery; the surviving armlet is now a National Museum 'National Treasure'.",
+        "source": "en:Fort Canning Hill; en:Kingdom of Singapura"
+      },
+      {
+        "name_zh": "伊斯干达沙圣墓",
+        "name_en": "Keramat Iskandar Shah",
+        "why_zh": "献给古新加坡末代君主伊斯干达沙（相信即拜里米苏拉）的圣地。不过学者认为他死后葬在马六甲，这里并未发现墓葬，如何与他联系起来至今成谜。",
+        "why_en": "A shrine to Iskandar Shah (thought to be Parameswara), last ruler of 14th-century Singapura — though scholars note he died and was buried near Melaka, and no burial has been found here.",
+        "source": "en:Fort Canning Hill"
+      },
+      {
+        "name_zh": "地下指挥所 Battlebox",
+        "name_en": "Battlebox (Fort Canning Bunker)",
+        "why_zh": "福康宁山下的防弹地下指挥所。1942年2月15日上午，白思华中将在这里开会作出投降决定；1997年辟为博物馆，2024年重新开放并免费入场。",
+        "why_en": "The bomb-proof bunker under Fort Canning where Lt-Gen Percival made the decision to surrender on the morning of 15 February 1942; a museum since 1997, reopened free of charge in 2024.",
+        "wiki_en": "Battlebox",
+        "source": "en:Battlebox; en:Fort Canning Hill"
+      }
+    ]
+  }
+]

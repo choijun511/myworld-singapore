@@ -1,0 +1,4 @@
+.claude/
+.hallmark/
+.DS_Store
+__pycache__/
