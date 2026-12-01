@@ -1,0 +1,277 @@
+[
+ {
+  "id": "sh-shanghai-museum",
+  "type": "collection",
+  "title_zh": "上海博物馆",
+  "title_en": "Shanghai Museum",
+  "lat": 31.230278,
+  "lon": 121.470556,
+  "hook_zh": "整座楼按一只青铜鼎设计，原型就在馆里",
+  "hook_en": "The building is shaped like a bronze ding – and the model ding is inside",
+  "story_zh": "人民广场上这座1996年落成的博物馆由邢同和设计，外形是一只古代青铜鼎，据说灵感正来自馆藏大克鼎，圆顶方座寓意“天圆地方”。馆藏文物超过100万件，青铜器、陶瓷、书画最为突出。注意：2024年起浦东世纪大道旁的上博东馆全面开放，青铜、雕塑、陶瓷、书画、玉器、钱币等专馆都已移到东馆；人民广场馆目前保留明清家具馆和少数民族工艺馆，另有特展。",
+  "story_en": "Opened on People's Square in 1996, Xing Tonghe's building is shaped like an ancient bronze ding – reportedly inspired by the Da Ke ding in its own collection – with a round top on a square base for 'round sky, square earth'. The collection exceeds a million objects, strongest in bronzes, ceramics and painting and calligraphy. Note: since the Shanghai Museum East on Century Avenue in Pudong fully opened in 2024, the bronze, sculpture, ceramics, painting, jade and coin galleries are there; People's Square keeps the Ming–Qing furniture and minority crafts galleries plus special exhibitions.",
+  "wiki_en": "Shanghai Museum",
+  "wiki_zh": "上海博物馆",
+  "source": "en:Shanghai Museum; zh:上海博物馆 § 展览; en:Shanghai Museum East",
+  "highlights": [
+   {
+    "name_zh": "大克鼎（东馆）",
+    "name_en": "Da Ke ding (East branch)",
+    "why_zh": "西周青铜鼎，高93.1厘米、重201.5公斤，内壁铸有28行290字铭文，记载周王赏赐贵族“克”土地和奴隶，与大盂鼎、毛公鼎并称“海内三宝”。1890年在陕西扶风出土，后归苏州潘家；抗战时潘达于把它和大盂鼎埋在宅中地下躲过日军搜寻，1951年捐给上海博物馆。",
+    "why_en": "A Western Zhou bronze ding, 93.1 cm tall and 201.5 kg, with a 290-character inscription in 28 lines recording a king's grant of land and servants to the noble Ke; one of China's 'Three Treasures' with the Da Yu and Mao Gong ding. Unearthed in 1890, it passed to the Pan family of Suzhou; in 1937 Pan Dayu buried it under her house to hide it from the Japanese, and in 1951 she donated it to the museum.",
+    "wiki_en": "Da Ke ding",
+    "wiki_zh": "大克鼎",
+    "source": "en:Da Ke ding"
+   },
+   {
+    "name_zh": "晋侯稣编钟（东馆）",
+    "name_en": "Bells of Marquis Su of Jin (East branch)",
+    "why_zh": "西周晋献侯的一套编钟共16件，其中14件被盗墓者盗出，1992年馆长马承源在香港古玩市场发现并购回；另2件后来由考古发掘出土，现藏山西博物院。16件钟上刻凿的355字铭文可以连读，记载了晋侯稣奉周王之命征伐夙夷的经过，这场战争史书上没有记载。",
+    "why_en": "A 16-bell set made for Marquis Su of Jin in the Western Zhou. Fourteen were looted from his tomb and spotted on the Hong Kong antiques market in 1992 by museum director Ma Chengyuan, who bought them back; archaeologists later excavated the other two, now in the Shanxi Museum. Their 355 incised characters read as one text recording a campaign unknown from any history book.",
+    "wiki_zh": "晉侯穌編鐘",
+    "source": "zh:晉侯穌編鐘"
+   },
+   {
+    "name_zh": "“见日之光”透光镜（东馆）",
+    "name_en": "Han 'transparent' bronze mirror (East branch)",
+    "why_zh": "一面汉代“透光”青铜镜，镜上铭文为“见日之光”。这类汉代透光镜存世仅三面，这是其中之一，被列为青铜馆的国宝级展品。",
+    "why_en": "A Han dynasty 'transparent' bronze mirror inscribed 'Light of the sun'. It is one of only three such Han mirrors known to survive, and one of the treasures of the bronze gallery.",
+    "source": "en:Shanghai Museum § Collections; zh:上海博物馆 § 展览"
+   },
+   {
+    "name_zh": "上博楚竹书",
+    "name_en": "Shanghai Museum bamboo slips",
+    "why_zh": "战国时期楚国用墨写在竹简上的一批古书，很可能出自湖北或湖南的盗掘古墓，1994年出现在香港市场后被上海博物馆购藏。数量大、内容重要，是早期中国文献最重要的发现之一，2001年起由马承源主持陆续出版了九卷。",
+    "why_en": "Warring States texts from the state of Chu, written in ink on bamboo strips and probably looted from a tomb in Hubei or Hunan. They surfaced on the Hong Kong market in 1994 and were bought by the museum; their size and content make them one of the most important finds of early Chinese texts, published in nine volumes from 2001.",
+    "wiki_en": "Shanghai Museum bamboo slips",
+    "wiki_zh": "上海博物馆藏战国楚竹书",
+    "source": "en:Shanghai Museum bamboo slips"
+   },
+   {
+    "name_zh": "明清家具馆（人民广场馆）",
+    "name_en": "Ming and Qing Furniture Gallery (People's Square)",
+    "why_zh": "人民广场馆现在仍开放的两个常设馆之一，用整套陈设复原明式家具的厅堂布置，展出明清两代的家具，包括雕漆家具。",
+    "why_en": "One of the two permanent galleries still open at People's Square, with Ming- and Qing-dynasty furniture, including carved lacquer pieces, shown in recreated room settings.",
+    "source": "en:Shanghai Museum § Galleries; zh:上海博物馆 § 展览"
+   }
+  ]
+ },
+ {
+  "id": "sh-shanghai-history-museum",
+  "type": "collection",
+  "title_zh": "上海市历史博物馆",
+  "title_en": "Shanghai History Museum",
+  "lat": 31.23258,
+  "lon": 121.46665,
+  "hook_zh": "汇丰银行门口那对铜狮的真身在这里",
+  "hook_en": "The original HSBC bronze lions from the Bund live here",
+  "story_zh": "博物馆所在的是1934年建成的上海跑马总会大楼，那座约十层高的钟楼曾是市中心的地标，楼前就是当年的跑马厅（今人民公园）。博物馆1983年筹建，多年没有固定馆舍，展品长期放在东方明珠塔底；2018年3月才在这里全面开放，约五分之四的藏品第一次公开展出。展览从马家浜、崧泽、良渚等新石器文化讲起，重点是1843年开埠到1949年的近代上海。",
+  "story_en": "The museum occupies the Shanghai Race Club building of 1934, whose ten-storey clock tower was long a landmark, overlooking the racecourse that is now People's Park. Founded in 1983, it had no permanent home for decades and showed its collection in the base of the Oriental Pearl Tower; it opened fully here in March 2018, with about four-fifths of the collection on view for the first time. Galleries run from Neolithic cultures such as Majiabang, Songze and Liangzhu to the treaty-port century of 1843–1949.",
+  "wiki_en": "Shanghai History Museum",
+  "wiki_zh": "上海市历史博物馆",
+  "source": "en:Shanghai History Museum; zh:上海市历史博物馆",
+  "highlights": [
+   {
+    "name_zh": "汇丰银行铜狮",
+    "name_en": "The HSBC bronze lions",
+    "why_zh": "1923年汇丰银行大楼落成时从英国订制的一对铜狮，一只张口咆哮象征保护，一只闭口安详象征安全，昵称取自两位经理Stephen和Stitt。日占时期险些被熔掉，1966年再次被移走，1980年交给博物馆；外滩门口现在那对是1997年的复制品。",
+    "why_en": "Cast in Frome, England, for the 1923 HSBC Building – one roaring for protection, one calm for security, nicknamed Stephen and Stitt after two managers. The Japanese nearly melted them down; removed again in 1966, they reached the museum in 1980. The pair on the Bund today are 1997 replicas.",
+    "wiki_en": "HSBC Building, the Bund",
+    "wiki_zh": "滙豐銀行大樓 (上海)",
+    "source": "en:HSBC Building, the Bund § Bronze lions; en:Shanghai History Museum"
+   },
+   {
+    "name_zh": "陈化成“振远将军”铜炮",
+    "name_en": "Chen Huacheng's cannon 'General Zhen Yuan'",
+    "why_zh": "鸦片战争中负责上海防务、1842年在吴淞炮台战死的江南提督陈化成的遗物，一门名为“振远将军”的铜炮。",
+    "why_en": "A bronze cannon named 'General Zhen Yuan' that belonged to Chen Huacheng, the Qing admiral in charge of Shanghai's defences who died at the Wusong forts in 1842.",
+    "wiki_en": "Chen Huacheng",
+    "wiki_zh": "陈化成",
+    "source": "en:Shanghai History Museum § Collection; en:Battle of Woosung"
+   },
+   {
+    "name_zh": "1893年租界界碑",
+    "name_en": "1893 concession boundary markers",
+    "why_zh": "1893年英美公共租界和法租界立下的界碑，标出当年“国中之国”的边界，是看懂近代上海城市格局的实物。",
+    "why_en": "Boundary stones set up in 1893 for the International Settlement and the French Concession – physical traces of the lines that divided treaty-port Shanghai.",
+    "wiki_en": "Shanghai International Settlement",
+    "wiki_zh": "上海公共租界",
+    "source": "en:Shanghai History Museum § Collection; zh:上海市历史博物馆"
+   },
+   {
+    "name_zh": "韩希孟顾绣花卉虫鱼册",
+    "name_en": "Han Ximeng's Gu embroidery album",
+    "why_zh": "明代被称为“针神”的韩希孟所绣的顾绣花卉虫鱼册页，馆方列为珍贵文物。",
+    "why_en": "An album of flowers, insects and fish in Gu embroidery by Han Ximeng, the Ming dynasty 'needle saint', listed among the museum's treasures.",
+    "source": "en:Shanghai History Museum § Collection; zh:上海市历史博物馆"
+   },
+   {
+    "name_zh": "太平天国大花钱",
+    "name_en": "Taiping Heavenly Kingdom 'big flower coin'",
+    "why_zh": "太平天国铸造的大型花钱，与七宝寺金字写经、侯峒曾行书轴一起列在馆方珍贵文物之中。",
+    "why_en": "A large decorative coin issued by the Taiping Heavenly Kingdom, listed among the museum's treasures alongside the golden sutras of Qibao Temple and a scroll by Hou Tongzeng.",
+    "wiki_en": "Taiping Heavenly Kingdom",
+    "source": "en:Shanghai History Museum § Collection"
+   }
+  ]
+ },
+ {
+  "id": "sh-natural-history-museum",
+  "type": "collection",
+  "title_zh": "上海自然博物馆",
+  "title_en": "Shanghai Natural History Museum",
+  "lat": 31.23694444,
+  "lon": 121.45833333,
+  "hook_zh": "一栋长成鹦鹉螺的博物馆，里面挂着24米长的须鲸",
+  "hook_en": "A museum shaped like a nautilus shell, with a 24 m whale inside",
+  "story_zh": "静安雕塑公园里这座新馆2015年开放，外形像一只巨大的鹦鹉螺，被称为“绿螺”，东侧外墙铺满绿植，直接连着地铁13号线自然博物馆站。博物馆1956年创办，老馆在延安东路的华商纱布交易所大楼。馆藏标本约24万件，包括6万多件动物标本、13.5万件植物标本，还有扬子鳄、大鲵、大熊猫等中国特有物种。",
+  "story_en": "The new building in Jing'an Sculpture Park opened in 2015 and is shaped like a giant nautilus shell – the 'green snail' – with a planted east façade that leads straight into Natural History Museum station on Line 13. Founded in 1956, the museum spent decades in the Cotton Exchange Building on East Yan'an Road. Its 240,000 specimens include more than 62,000 animals and 135,000 plants, with species found nowhere outside China such as the Chinese alligator, giant salamander and giant panda.",
+  "wiki_en": "Shanghai Natural History Museum",
+  "wiki_zh": "上海自然博物馆",
+  "source": "en:Shanghai Natural History Museum; zh:上海自然博物馆",
+  "highlights": [
+   {
+    "name_zh": "合川马门溪龙骨架",
+    "name_en": "Mamenchisaurus hochuanensis skeleton",
+    "why_zh": "博物馆最大的展品：一具来自四川、距今约1.4亿年的合川马门溪龙骨架，高度超过四层楼。",
+    "why_en": "The museum's largest exhibit: a 140-million-year-old Mamenchisaurus hochuanensis from Sichuan, over four storeys high.",
+    "wiki_en": "Mamenchisaurus",
+    "wiki_zh": "馬門溪龍屬",
+    "source": "en:Shanghai Natural History Museum § Collections and exhibits"
+   },
+   {
+    "name_zh": "24米长须鲸",
+    "name_en": "24-metre fin whale",
+    "why_zh": "2021年12月在馆内搭建完成的中国最长的长须鲸标本，长24米，原型是2017年3月在长江口与杭州湾交汇海面发现的一头死亡须鲸。",
+    "why_en": "China's longest fin whale specimen, 24 m, assembled in the museum in December 2021 from a whale found dead in March 2017 where the Yangtze estuary meets Hangzhou Bay.",
+    "wiki_en": "Fin whale",
+    "wiki_zh": "長鬚鯨",
+    "source": "zh:上海自然博物馆 § 新馆"
+   },
+   {
+    "name_zh": "扬子鳄",
+    "name_en": "Chinese alligator",
+    "why_zh": "馆藏的珍稀物种之一，在中国以外几乎见不到。",
+    "why_en": "One of the collection's rare species that can hardly be seen anywhere outside China.",
+    "wiki_en": "Chinese alligator",
+    "source": "en:Shanghai Natural History Museum § Collections and exhibits"
+   },
+   {
+    "name_zh": "中国大鲵",
+    "name_en": "Chinese giant salamander",
+    "why_zh": "同样列在馆藏的中国特有珍稀物种之中，与大熊猫、黄河古象并列。",
+    "why_en": "Another of the rare China-only species in the collection, alongside the giant panda and the Yellow River mammoth.",
+    "wiki_en": "Chinese giant salamander",
+    "source": "en:Shanghai Natural History Museum § Collections and exhibits"
+   }
+  ]
+ },
+ {
+  "id": "sh-china-art-museum",
+  "type": "collection",
+  "title_zh": "中华艺术宫",
+  "title_en": "China Art Museum, Shanghai",
+  "lat": 31.18638889,
+  "lon": 121.49,
+  "hook_zh": "世博会最贵的展馆“东方之冠”，现在是美术馆",
+  "hook_en": "The Expo's most expensive pavilion, the 'Crown of the East', is now an art museum",
+  "story_zh": "这座63米高的红色建筑是2010年世博会中国馆，造价约2.2亿美元，是世博园最贵、最高的场馆，由何镜堂团队设计，造型取自斗拱和鼎。世博期间接待了近1700万人次。2012年10月1日，前身为1956年创办的上海美术馆在此以“中华艺术宫”之名开馆，展厅面积是旧馆的十倍以上，馆藏约1.4万件，以中国近现代美术为主，常设展免费。",
+  "story_en": "The 63 m red pavilion was China's pavilion at Expo 2010 – at about US$220 million the most expensive and tallest structure at the Expo, designed by He Jingtang's team after the dougong bracket and the ding cauldron, and visited by nearly 17 million people. On 1 October 2012 the Shanghai Art Museum, founded in 1956, reopened here as the China Art Museum, with over ten times its old space. Its 14,000 works focus on modern Chinese art, and the permanent galleries are free.",
+  "wiki_en": "China Art Museum, Shanghai",
+  "wiki_zh": "中华艺术宫",
+  "source": "en:China Art Museum, Shanghai; zh:中华艺术宫",
+  "highlights": [
+   {
+    "name_zh": "动态版《清明上河图》",
+    "name_en": "Animated 'Along the River During the Qingming Festival'",
+    "why_zh": "世博会中国馆的明星展项：把张择端《清明上河图》做成128米长、6.5米高的巨幅动画，画中1068个人物都会走动，还有一段两分钟的夜景。中文维基百科的中华艺术宫条目收有它在馆内展出的照片。",
+    "why_en": "The China Pavilion's star exhibit: Zhang Zeduan's scroll turned into an animation 128 m long and 6.5 m high, in which all 1,068 figures go about their business, with a two-minute night scene. Chinese Wikipedia's article on the museum shows the animated version on display there.",
+    "wiki_en": "Along the River During the Qingming Festival",
+    "wiki_zh": "清明上河圖",
+    "source": "en:China pavilion at Expo 2010; zh:中华艺术宫 § 图集"
+   },
+   {
+    "name_zh": "“海上生明月”常设展",
+    "name_en": "'The Bright Moon Rises from the Sea' permanent exhibition",
+    "why_zh": "从清末“海上画派”讲起的中国近现代美术史陈列，分清、民国、新中国三个时期十个单元，占两层，展品6000多件。",
+    "why_en": "The core display of modern Chinese art, starting from the late-Qing Shanghai School: three periods and ten sections over two floors, with more than 6,000 works.",
+    "wiki_en": "Haipai",
+    "source": "en:China Art Museum, Shanghai § Exhibitions",
+    "wiki_zh": "海派 (文藝)"
+   },
+   {
+    "name_zh": "林风眠作品",
+    "name_en": "Works by Lin Fengmian",
+    "why_zh": "名家艺术陈列专馆首期展出的七位艺术家之一，林风眠是融合中西画风的先驱。",
+    "why_en": "One of seven artists in the first phase of the Noted Painters galleries – Lin Fengmian pioneered the blending of Chinese and Western painting.",
+    "wiki_en": "Lin Fengmian",
+    "wiki_zh": "林风眠",
+    "source": "en:China Art Museum, Shanghai § Exhibition for noted painters"
+   },
+   {
+    "name_zh": "吴冠中作品",
+    "name_en": "Works by Wu Guanzhong",
+    "why_zh": "同在名家专馆首期展出，吴冠中与林风眠、关良同属融合中西的一代画家，展品为艺术家完整捐献给国家的作品。",
+    "why_en": "Also in the first phase of the Noted Painters galleries: Wu Guanzhong, who with Lin Fengmian and Guan Liang bridged Chinese and Western styles; the works shown were donated to the state.",
+    "wiki_en": "Wu Guanzhong",
+    "wiki_zh": "吳冠中",
+    "source": "en:China Art Museum, Shanghai § Exhibition for noted painters; zh:中华艺术宫"
+   }
+  ]
+ },
+ {
+  "id": "sh-jewish-refugees-museum",
+  "type": "collection",
+  "title_zh": "上海犹太难民纪念馆（摩西会堂）",
+  "title_en": "Shanghai Jewish Refugees Museum (Ohel Moshe)",
+  "lat": 31.254352,
+  "lon": 121.509196,
+  "hook_zh": "一面34米长的铜墙，刻着13732个在上海避难的犹太人名字",
+  "hook_en": "A 34 m copper wall bears the names of 13,732 Jews who found refuge here",
+  "story_zh": "长阳路上的摩西会堂由俄国犹太人社团建立，1927年改建现址，是二战时犹太难民的主要礼拜场所，也是老上海六座犹太会堂中仅存的两座之一。1949年后它曾被改作精神病院和办公室，2007年虹口区按市档案馆的原始图纸修复，开成纪念馆。约两万名逃离纳粹的欧洲犹太人当年来到上海，馆内展出他们在“隔都”中的生活。",
+  "story_en": "Ohel Moshe on Changyang Road was founded by Russian Jews and rebuilt here in 1927; it was the main place of worship for the wartime refugees and is one of only two of old Shanghai's six synagogues still standing. After 1949 it served as a psychiatric hospital and offices, until Hongkou District restored it from the original drawings in 2007 and opened it as a museum. It tells the story of the roughly 20,000 European Jews who escaped the Nazis to Shanghai and their life in the ghetto.",
+  "wiki_en": "Shanghai Jewish Refugees Museum",
+  "wiki_zh": "摩西会堂",
+  "source": "en:Shanghai Jewish Refugees Museum",
+  "highlights": [
+   {
+    "name_zh": "犹太难民名单铜墙",
+    "name_en": "Copper wall of refugees' names",
+    "why_zh": "2014年9月揭幕，长34米，刻有二战期间在中国避难的13732名犹太难民的名字。",
+    "why_en": "Unveiled in September 2014: 34 m of copper engraved with the names of 13,732 Jewish refugees sheltered in China during World War II.",
+    "source": "en:Shanghai Jewish Refugees Museum § Exhibits"
+   },
+   {
+    "name_zh": "摩西会堂礼拜堂",
+    "name_en": "The Ohel Moshe sanctuary",
+    "why_zh": "会堂里仍保留着约柜、约柜帘和诵经台，但没有经卷和祈祷书，因此不再举行礼拜。二楼有一个展室专门介绍上海首席拉比梅尔·阿什肯纳齐。",
+    "why_en": "The sanctuary keeps its Torah ark, ark cover and reader's platform, but no Torah scroll or prayer books, so services are no longer held. Upstairs, a room is devoted to Shanghai's Chief Rabbi Meir Ashkenazi.",
+    "source": "en:Shanghai Jewish Refugees Museum § Exhibits"
+   },
+   {
+    "name_zh": "难民护照与《上海犹太纪事报》",
+    "name_en": "A refugee's passport and the Shanghai Jewish Chronicle",
+    "why_zh": "二号展厅（2007年建成）展出140多张历史照片，以及一本难民护照、多期《上海犹太纪事报》和艺术作品，还放映一部关于难民的纪录片。",
+    "why_en": "Exhibition Hall No. 2 (2007) shows over 140 historical photographs along with a refugee's passport, copies of the Shanghai Jewish Chronicle and artworks, plus a documentary film.",
+    "wiki_en": "Shanghai Ghetto",
+    "wiki_zh": "上海隔都",
+    "source": "en:Shanghai Jewish Refugees Museum § Exhibits"
+   },
+   {
+    "name_zh": "拉宾题词石碑",
+    "name_en": "Yitzhak Rabin's inscribed tablet",
+    "why_zh": "刻着以色列总理拉宾访问上海时留言的石碑，也陈列在二号展厅。",
+    "why_en": "A stone tablet engraved with the words Israeli Prime Minister Yitzhak Rabin wrote on his visit to Shanghai, also in Hall No. 2.",
+    "wiki_en": "Yitzhak Rabin",
+    "source": "en:Shanghai Jewish Refugees Museum § Exhibits"
+   },
+   {
+    "name_zh": "难民纪念雕塑",
+    "name_en": "Refugee memorial sculpture",
+    "why_zh": "2014年由艺术家何宁设计的纪念碑和雕塑，立在纪念馆入口，纪念难民在上海的经历。",
+    "why_en": "A monument and statue by artist He Ning, unveiled in 2014 at the entrance to commemorate the refugees' experience.",
+    "source": "en:Shanghai Jewish Refugees Museum § Monument"
+   }
+  ]
+ }
+]

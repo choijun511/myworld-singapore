@@ -1,0 +1,604 @@
+{
+ "built": "2026-12-01",
+ "total": 46,
+ "cards": {
+  "story:landmark:sh-jingan-temple": {
+   "no": 1,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 17,
+    "len": 6779,
+    "views": 37918,
+    "nearby": 5,
+    "km": 2.9
+   }
+  },
+  "story:landmark:sh-longhua-temple": {
+   "no": 2,
+   "rarity": 4,
+   "importance": 3,
+   "xp": 110,
+   "stats": {
+    "langs": 12,
+    "len": 12521,
+    "views": 14425,
+    "nearby": 0,
+    "km": 6.9
+   }
+  },
+  "story:landmark:sh-moller-villa": {
+   "no": 3,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 7,
+    "len": 3344,
+    "views": 3790,
+    "nearby": 6,
+    "km": 2.2
+   }
+  },
+  "story:landmark:sh-xintiandi-shikumen": {
+   "no": 4,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 13,
+    "len": 32610,
+    "views": 22607,
+    "nearby": 8,
+    "km": 1.1
+   }
+  },
+  "story:landmark:sh-park-hotel": {
+   "no": 5,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 16,
+    "len": 5994,
+    "views": 8829,
+    "nearby": 14,
+    "km": 0.3
+   }
+  },
+  "story:landmark:sh-custom-house": {
+   "no": 6,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 9,
+    "len": 10939,
+    "views": 6002,
+    "nearby": 16,
+    "km": 1.2
+   }
+  },
+  "story:landmark:sh-peace-hotel": {
+   "no": 7,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 9,
+    "len": 13553,
+    "views": 39753,
+    "nearby": 14,
+    "km": 1.4
+   }
+  },
+  "story:landmark:sh-hsbc-building": {
+   "no": 8,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 9,
+    "len": 14260,
+    "views": 15793,
+    "nearby": 15,
+    "km": 1.3
+   }
+  },
+  "story:landmark:sh-yu-garden": {
+   "no": 9,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 29,
+    "len": 14912,
+    "views": 67822,
+    "nearby": 10,
+    "km": 1.3
+   }
+  },
+  "story:landmark:sh-waibaidu-bridge": {
+   "no": 10,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 12,
+    "len": 58259,
+    "views": 7266,
+    "nearby": 11,
+    "km": 2
+   }
+  },
+  "story:landmark:sh-oriental-pearl-tower": {
+   "no": 11,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 51,
+    "len": 12382,
+    "views": 97243,
+    "nearby": 13,
+    "km": 2.3
+   }
+  },
+  "story:landmark:sh-shanghai-tower": {
+   "no": 12,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 57,
+    "len": 48977,
+    "views": 286194,
+    "nearby": 8,
+    "km": 2.6
+   }
+  },
+  "story:history:sh-event-shanghai-communique": {
+   "no": 13,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 14,
+    "len": 17805,
+    "views": 18108,
+    "nearby": 6,
+    "km": 2
+   }
+  },
+  "story:history:sh-event-sihang-warehouse": {
+   "no": 14,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 12,
+    "len": 104802,
+    "views": 83046,
+    "nearby": 8,
+    "km": 1.4
+   }
+  },
+  "story:history:sh-event-first-ccp-congress": {
+   "no": 15,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 11,
+    "len": 9221,
+    "views": 15711,
+    "nearby": 8,
+    "km": 1.1
+   }
+  },
+  "story:history:sh-event-may-thirtieth": {
+   "no": 16,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 19,
+    "len": 36421,
+    "views": 14628,
+    "nearby": 14,
+    "km": 0.7
+   }
+  },
+  "story:history:sh-event-battle-of-muddy-flat": {
+   "no": 17,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 4,
+    "len": 35166,
+    "views": 9351,
+    "nearby": 14,
+    "km": 0.2
+   }
+  },
+  "story:history:sh-event-expo-2010": {
+   "no": 18,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 41,
+    "len": 36896,
+    "views": 28473,
+    "nearby": 1,
+    "km": 4.3
+   }
+  },
+  "story:history:sh-event-stock-exchange-reopens": {
+   "no": 19,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 10,
+    "len": 141327,
+    "views": 8067,
+    "nearby": 10,
+    "km": 2
+   }
+  },
+  "story:history:sh-event-shanghai-opens": {
+   "no": 20,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 50,
+    "len": 26874,
+    "views": 80234,
+    "nearby": 14,
+    "km": 1.5
+   }
+  },
+  "story:history:sh-event-small-swords-uprising": {
+   "no": 21,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 9,
+    "len": 8056,
+    "views": 11693,
+    "nearby": 11,
+    "km": 1.4
+   }
+  },
+  "story:history:sh-event-battle-of-woosung": {
+   "no": 22,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 7,
+    "len": 5674,
+    "views": 2637,
+    "nearby": 1,
+    "km": 16.1
+   }
+  },
+  "story:history:sh-event-shanghai-ghetto": {
+   "no": 23,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 25,
+    "len": 51767,
+    "views": 37968,
+    "nearby": 1,
+    "km": 4.7
+   }
+  },
+  "story:name:sh-name-xujiahui": {
+   "no": 24,
+   "rarity": 4,
+   "importance": 4,
+   "xp": 120,
+   "stats": {
+    "langs": 17,
+    "len": 18073,
+    "views": 6718,
+    "nearby": 2,
+    "km": 5.5
+   }
+  },
+  "story:name:sh-name-jingan": {
+   "no": 25,
+   "rarity": 3,
+   "importance": 5,
+   "xp": 90,
+   "stats": {
+    "langs": 29,
+    "len": 14086,
+    "views": 7975,
+    "nearby": 4,
+    "km": 3
+   }
+  },
+  "story:name:sh-name-zhabei": {
+   "no": 26,
+   "rarity": 4,
+   "importance": 3,
+   "xp": 110,
+   "stats": {
+    "langs": 21,
+    "len": 5679,
+    "views": 6679,
+    "nearby": 1,
+    "km": 2.7
+   }
+  },
+  "story:name:sh-name-shanghai": {
+   "no": 27,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 211,
+    "len": 248389,
+    "views": 1160798,
+    "nearby": 10,
+    "km": 0.5
+   }
+  },
+  "story:name:sh-name-bund": {
+   "no": 28,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 36,
+    "len": 29069,
+    "views": 151908,
+    "nearby": 16,
+    "km": 1.4
+   }
+  },
+  "story:name:sh-name-wusong": {
+   "no": 29,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 7,
+    "len": 7629,
+    "views": 3303,
+    "nearby": 1,
+    "km": 16.1
+   }
+  },
+  "story:name:sh-name-lujiazui": {
+   "no": 30,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 19,
+    "len": 10467,
+    "views": 45870,
+    "nearby": 2,
+    "km": 3.1
+   }
+  },
+  "story:name:sh-name-huangpu": {
+   "no": 31,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 43,
+    "len": 9079,
+    "views": 23743,
+    "nearby": 0,
+    "km": 18.3
+   }
+  },
+  "story:hidden:sh-bibliotheca-zikawei": {
+   "no": 32,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 8,
+    "len": 7777,
+    "views": 2035,
+    "nearby": 2,
+    "km": 5.6
+   }
+  },
+  "story:hidden:sh-wukang-mansion": {
+   "no": 33,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 7591,
+    "views": 28271,
+    "nearby": 2,
+    "km": 4.5
+   }
+  },
+  "story:hidden:sh-jade-buddha-temple": {
+   "no": 34,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 19,
+    "len": 7741,
+    "views": 17213,
+    "nearby": 0,
+    "km": 3.4
+   }
+  },
+  "story:hidden:sh-hardoon-garden": {
+   "no": 35,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 11,
+    "len": 12401,
+    "views": 10812,
+    "nearby": 5,
+    "km": 2.5
+   }
+  },
+  "story:hidden:sh-ohel-rachel": {
+   "no": 36,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 5,
+    "len": 21100,
+    "views": 3534,
+    "nearby": 7,
+    "km": 2
+   }
+  },
+  "story:hidden:sh-concert-hall-moved": {
+   "no": 37,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 5,
+    "len": 1947,
+    "views": 1972,
+    "nearby": 11,
+    "km": 0.3
+   }
+  },
+  "story:hidden:sh-general-post-office": {
+   "no": 38,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 5,
+    "len": 4076,
+    "views": 1869,
+    "nearby": 12,
+    "km": 1.7
+   }
+  },
+  "story:hidden:sh-duolun-road": {
+   "no": 39,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 1,
+    "len": 5328,
+    "views": 1023,
+    "nearby": 0,
+    "km": 3.5
+   }
+  },
+  "story:hidden:sh-huangpu-park": {
+   "no": 40,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 7,
+    "len": 5679,
+    "views": 5140,
+    "nearby": 10,
+    "km": 1.8
+   }
+  },
+  "story:hidden:sh-gutzlaff-signal-tower": {
+   "no": 41,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 5,
+    "len": 6457,
+    "views": 1639,
+    "nearby": 14,
+    "km": 1.4
+   }
+  },
+  "story:collection:sh-natural-history-museum": {
+   "no": 42,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 9,
+    "len": 4917,
+    "views": 4991,
+    "nearby": 8,
+    "km": 1.6
+   }
+  },
+  "story:collection:sh-shanghai-history-museum": {
+   "no": 43,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 5,
+    "len": 5709,
+    "views": 6421,
+    "nearby": 11,
+    "km": 0.7
+   }
+  },
+  "story:collection:sh-shanghai-museum": {
+   "no": 44,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 35,
+    "len": 11206,
+    "views": 40672,
+    "nearby": 10,
+    "km": 0.4
+   }
+  },
+  "story:collection:sh-china-art-museum": {
+   "no": 45,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 16,
+    "len": 17525,
+    "views": 10539,
+    "nearby": 1,
+    "km": 5.3
+   }
+  },
+  "story:collection:sh-jewish-refugees-museum": {
+   "no": 46,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 10,
+    "len": 18228,
+    "views": 8189,
+    "nearby": 1,
+    "km": 4.2
+   }
+  }
+ }
+}

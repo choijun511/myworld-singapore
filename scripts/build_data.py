@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""Build an island-wide dataset of geotagged Wikipedia articles for Singapore.
+"""Build a city-wide dataset of geotagged Wikipedia articles (the optional "more" map layer).
 
-Usage:  python3 scripts/build_data.py en   -> data/sg-en.json
-        python3 scripts/build_data.py zh   -> data/sg-zh.json
+Usage:  python3 scripts/build_data.py <city> <lang>   -> data/<city>/more-<lang>.json
+        e.g. python3 scripts/build_data.py sh zh
 
 Requests are throttled (Wikipedia rate-limits bursts). Re-run any time to refresh.
 """
 import json, math, os, subprocess, sys, time, urllib.parse
 
-LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
+CITY = sys.argv[1] if len(sys.argv) > 1 else 'sg'
+LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
 API = f'https://{LANG}.wikipedia.org/w/api.php'
 UA = 'MyWorld-demo/0.1 (local data build script)'
-BBOX = (1.15, 103.59, 1.48, 104.10)  # lat0, lon0, lat1, lon1 (same as app SG_BOUNDS)
+# lat0, lon0, lat1, lon1: the same boxes as `bounds` in cities.js
+BBOXES = {
+    'sg': (1.15, 103.59, 1.48, 104.10),
+    'la': (33.70, -118.70, 34.35, -118.10),
+    'hz': (30.10, 119.90, 30.45, 120.40),
+    'sh': (30.95, 121.10, 31.45, 121.80),
+}
+BBOX = BBOXES[CITY]
 DELAY = 1.2
 KM_LAT = 110.574
-KM_LON = 111.320 * math.cos(math.radians(1.35))
+KM_LON = 111.320 * math.cos(math.radians((BBOX[0] + BBOX[2]) / 2))
 
 _last = 0.0
 
@@ -25,7 +33,7 @@ def call(params):
     if LANG == 'zh':
         params['variant'] = 'zh-cn'
     url = API + '?' + urllib.parse.urlencode(params)
-    for attempt in range(6):
+    for attempt in range(12):
         wait = _last + DELAY - time.time()
         if wait > 0:
             time.sleep(wait)
@@ -105,8 +113,8 @@ def main():
         if p.get('img'):
             row['img'] = p['img']
         out.append(row)
-    os.makedirs('data', exist_ok=True)
-    path = f'data/sg-{LANG}.json'
+    os.makedirs(f'data/{CITY}', exist_ok=True)
+    path = f'data/{CITY}/more-{LANG}.json'
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'lang': LANG, 'built': time.strftime('%Y-%m-%d'), 'pages': out}, f, ensure_ascii=False, separators=(',', ':'))
     print(f'[{LANG}] wrote {path} ({len(out)} pages, {os.path.getsize(path) // 1024} KB)', flush=True)

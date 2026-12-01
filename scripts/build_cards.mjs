@@ -1,26 +1,31 @@
 #!/usr/bin/env node
-// Builds data/cards.json: one collectible card per story, with a data-driven value system.
+// Builds data/<city>/cards.json: one collectible card per story, with a data-driven value system.
 //
 //   importance (1–5 stars): how much the world writes about it
 //       = 60% how many Wikipedia languages cover it + 40% how long the English article is
 //   rarity (1–5 tiers): how hard it is to come by
-//       = 50% obscurity (few page views) + 50% remoteness (far from the centre, few other stories nearby)
+//       = 50% obscurity (few page views) + 50% remoteness (far from the city centre, few other stories nearby)
+//   Both are ranked within the city, so every city has its own pyramid of tiers.
 //   xp: what a card is worth when unlocked = rarity base + 10 per importance star
 //
 // Every input is a public Wikipedia figure, saved beside the score so a card can say why it ranks.
-// Usage: node scripts/build_cards.mjs   (throttled; takes a few minutes)
+// Usage: node scripts/build_cards.mjs <city>   e.g. sh   (throttled; takes a few minutes)
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const UA = 'MyWorld-demo/0.1 (card build script)';
 const TYPES = ['landmark', 'history', 'name', 'hidden', 'collection'];
-const CENTRE = [1.2840, 103.8515]; // Raffles Place
+globalThis.window = {};
+eval(readFileSync('cities.js', 'utf8'));
+const CITY = process.argv[2] || 'sg';
+if (!window.CITIES[CITY]) throw new Error('unknown city: ' + CITY);
+const CENTRE = window.CITIES[CITY].centre;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Wikipedia rejects some non-browser clients; curl is accepted.
 async function get(url) {
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < 12; attempt++) {
     await sleep(1100);
     try {
       const out = execFileSync('curl', ['-s', '-m', '60', '-A', UA, '-w', '\n%{http_code}', url], { encoding: 'utf8', maxBuffer: 64 << 20 });
@@ -37,12 +42,9 @@ async function get(url) {
 
 function loadStories() {
   const out = [];
-  for (const f of ['landmark', 'name', 'hidden', 'collection']) {
-    for (const s of JSON.parse(readFileSync(`data/stories/${f}.json`, 'utf8'))) out.push(s);
+  for (const f of TYPES) {
+    try { out.push(...JSON.parse(readFileSync(`data/${CITY}/stories/${f}.json`, 'utf8'))); } catch (e) { console.log(`  no ${f}.json`); }
   }
-  globalThis.window = {};
-  eval(readFileSync('events.js', 'utf8'));
-  for (const e of window.SG_EVENTS) out.push({ id: 'event-' + e.title, type: 'history', lat: e.lat, lon: e.lon, wiki_en: e.title });
   return out.filter((s) => TYPES.includes(s.type)).map((s) => ({ ...s, key: `story:${s.type}:${s.id}` }));
 }
 
@@ -147,8 +149,8 @@ async function main() {
   });
 
   const dist = [1, 2, 3, 4, 5].map((k) => Object.values(cards).filter((c) => c.rarity === k).length);
-  writeFileSync('data/cards.json', JSON.stringify({ built: new Date().toISOString().slice(0, 10), total: rows.length, cards }, null, 1));
-  console.log(`wrote data/cards.json · rarity tiers 1–5: ${dist.join(' / ')}`);
+  writeFileSync(`data/${CITY}/cards.json`, JSON.stringify({ built: new Date().toISOString().slice(0, 10), total: rows.length, cards }, null, 1));
+  console.log(`wrote data/${CITY}/cards.json · rarity tiers 1–5: ${dist.join(' / ')}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

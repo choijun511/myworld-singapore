@@ -1,0 +1,260 @@
+[
+ {
+  "id": "hz-zhejiang-provincial-museum-gushan",
+  "type": "collection",
+  "title_zh": "浙江省博物馆（孤山馆区）",
+  "title_en": "Zhejiang Provincial Museum (Gushan)",
+  "lat": 30.25347,
+  "lon": 120.13861,
+  "hook_zh": "半幅《富春山居图》、玉琮王和雷峰塔地宫宝物都藏在这里",
+  "hook_en": "Home of half of 'Dwelling in the Fuchun Mountains', the King of Cong and Leifeng relics",
+  "story_zh": "浙江省博物馆源于1929年西湖博览会闭幕后，为保存展品在孤山南麓文澜阁等处设立的西湖博物馆，是中国最早的地方综合性博物馆之一。孤山馆区1993年落成，江南风格的单体建筑由长廊串连，形成“园中馆、馆中园”的格局；馆区包括文澜阁和浙江西湖美术馆，改造后规划以陶瓷、黄宾虹书画、雷峰塔文物、漆器等艺术类陈列为主。2023年之江馆区开放后，《浙江一万年》等历史陈列在之江馆区，看具体展品前最好先查好在哪个馆区。",
+  "story_en": "The museum grew out of the 1929 West Lake Exposition: to keep its exhibits, the province set up a West Lake Museum in the old buildings around Wenlan Pavilion on the south side of Gushan, making it one of China's earliest regional museums. The Gushan site, rebuilt in 1993 as garden-style pavilions linked by long corridors, includes Wenlan Pavilion and the West Lake Art Gallery and after renovation was planned to focus on art: ceramics, Huang Binhong's paintings, finds from Leifeng Pagoda and lacquerware. The main history galleries moved to the new Zhijiang branch, which opened in 2023, so check which site shows an object before you go.",
+  "wiki_en": "Zhejiang Provincial Museum",
+  "wiki_zh": "浙江省博物馆",
+  "source": "zh:浙江省博物馆 § 历史沿革, § 馆区; en:Zhejiang Provincial Museum",
+  "highlights": [
+   {
+    "name_zh": "《富春山居图·剩山图》",
+    "name_en": "The Remaining Mountain (Dwelling in the Fuchun Mountains)",
+    "why_zh": "元代黄公望1347至1350年间画成的长卷，被誉为“画中之兰亭”。1650年收藏者吴洪裕临终要拿它殉葬，投入火中，被侄子从火堆里抢出时已烧成一大一小两段。卷首这一小段长51.4厘米，称为《剩山图》，藏在浙江省博物馆；较长的《无用师卷》在台北故宫博物院。",
+    "why_en": "Huang Gongwang's great Yuan-dynasty handscroll was thrown into a fire in 1650 by a collector who wanted it buried with him; his nephew pulled it out, but it had burned into two pieces. The 51.4 cm opening section, The Remaining Mountain, belongs to this museum; the longer part is in the National Palace Museum in Taipei.",
+    "wiki_en": "Dwelling in the Fuchun Mountains",
+    "source": "en:Dwelling in the Fuchun Mountains; zh:富春山居图"
+   },
+   {
+    "name_zh": "玉琮王",
+    "name_en": "Royal Jade Cong (King of Cong)",
+    "why_zh": "1986年出土于余杭反山12号墓，是良渚文化玉琮之首，重约6.5千克。外方内圆、中有圆孔，四面刻着头戴羽冠的神人与兽面组合的“神徽”，这种纹样只在反山12号、22号墓出现过，两座墓通常被认为属于古城的统治者和他的妻子。",
+    "why_en": "Found in 1986 beside the head of the man in Tomb 12 at Fanshan, the richest Liangzhu cemetery, this 6.5 kg jade is the most impressive of all Liangzhu cong. Its sides carry a feathered-headdress human face merging with a beast — a design found only in Fanshan Tombs 12 and 22, usually read as the burials of a ruler and his wife.",
+    "wiki_en": "Royal Jade cong",
+    "source": "zh:玉琮王 (现藏浙江省博物馆); en:Royal Jade cong"
+   },
+   {
+    "name_zh": "雷峰塔地宫鎏金纯银阿育王塔",
+    "name_en": "Gilt silver Ashoka-style stupa from Leifeng Pagoda",
+    "why_zh": "2001年3月11日，考古人员打开雷峰塔塔心室下方的地宫，地宫正中是一只铁舍利函，同出的有这座鎏金纯银阿育王塔和玉观音、铜镜、银饰等，共51组文物。雷峰塔遗址和地宫的出土文物大部分收藏和展出在浙江省博物馆，孤山馆区改造后规划推出雷峰塔文物陈列。",
+    "why_en": "When archaeologists opened the crypt beneath Leifeng Pagoda's central chamber on 11 March 2001, they found an iron relic casket at its centre and 51 groups of objects, among them this gilded solid-silver stupa, a jade Guanyin and bronze mirrors. Most finds from the pagoda and its crypt are held and shown by this museum, and the renovated Gushan site was slated to give them a dedicated display.",
+    "source": "zh:雷峰塔 § 出土文物; zh:浙江省博物馆 § 孤山馆区"
+   },
+   {
+    "name_zh": "越王者旨於睗剑",
+    "name_en": "Bronze sword of King Zhuji Yushi of Yue",
+    "why_zh": "铸于春秋末年越王者旨於睗（勾践之子）在位时，剑身有铭文。吴越之剑以工艺精湛著称，带铭文的越王剑出土很少。1995年杭州钢铁集团出资100万港币把这把剑买下，捐给浙江省博物馆。",
+    "why_en": "Cast for King Zhuji Yushi of Yue, son of the famous Goujian, who reigned for six years in the 5th century BCE. Swords from the states of Wu and Yue were prized for their craftsmanship, and inscribed royal Yue swords are rare. In 1995 Hangzhou Iron and Steel paid HK$1 million to acquire this one and donated it to the museum.",
+    "source": "zh:越王者旨於睗剑; zh:浙江省博物馆 § 历史沿革; en:Zhejiang Provincial Museum § Notable collections"
+   },
+   {
+    "name_zh": "文澜阁",
+    "name_en": "Wenlan Pavilion",
+    "why_zh": "馆区西侧的文澜阁建于1782年，是乾隆为收藏《四库全书》所建七阁之一，也是江南三阁中唯一幸存的一座。阁前水池中立着一块名为“仙人峰”的奇石，池塘格局仿宁波天一阁。2013年修缮后重新开放，设有“文澜遗泽”展览，讲述文澜阁本《四库全书》散失又补全的故事。",
+    "why_en": "On the west side of the site, this library was built in 1782 as one of seven to house the Siku Quanshu, and is the only survivor of the three in the south. A rock called Immortal's Peak rises from the pond in front, laid out after the Tianyi Pavilion in Ningbo. Reopened in 2013, it tells how its copy of the Siku Quanshu was scattered and pieced back together.",
+    "wiki_en": "Wenlan Pavilion",
+    "source": "zh:文澜阁; zh:浙江省博物馆 § 文澜阁"
+   },
+   {
+    "name_zh": "黄宾虹书画",
+    "name_en": "Huang Binhong's paintings",
+    "why_zh": "山水画大师黄宾虹1948年应聘来杭州，在栖霞岭度过人生最后七年。他去世后，家属按遗愿把留存的五千余件作品和一万余件文物、手稿全部捐给浙江省博物馆，孤山馆区规划有黄宾虹书画陈列。",
+    "why_en": "The landscape painter Huang Binhong moved to Hangzhou in 1948 and spent his last seven years at Qixia Hill nearby. After his death his family, following his wishes, gave the museum more than 5,000 of his works and over 10,000 objects and manuscripts, and the Gushan site was planned to include a gallery of his work.",
+    "wiki_en": "Huang Binhong",
+    "source": "zh:浙江省博物馆 § 黄宾虹纪念室, § 孤山馆区"
+   }
+  ]
+ },
+ {
+  "id": "hz-liangzhu-museum",
+  "type": "collection",
+  "title_zh": "良渚博物院",
+  "title_en": "Liangzhu Museum",
+  "lat": 30.3794,
+  "lon": 120.0233,
+  "hook_zh": "建筑师说，这座博物馆是“一把玉锥散落地面”",
+  "hook_en": "Its architect designed it as 'a handful of jade awls scattered on the ground'",
+  "story_zh": "良渚博物院是专门展示良渚文化的博物馆，前身是1994年开馆的良渚文化博物馆，新馆由英国建筑师戴卫·奇普菲尔德设计，2008年开放，所在地原是一片受污染的工业用地。基本陈列的主题是“良渚文化实证中华五千年文明”，分“发现求真”“良渚古国”“良渚文明”三个展厅，展出良渚时期的玉器、陶器和漆器等文物1000余件。2018年根据良渚古城的最新考古成果改造后重新开放。",
+  "story_en": "This museum is devoted to the Neolithic Liangzhu culture, whose walled city lies a few kilometres away. It replaced a smaller museum of 1994; the new building by David Chipperfield Architects stands on a former contaminated industrial site, landscaped into a park, and opened in 2008. The permanent exhibition, \"Liangzhu Culture: Evidence of 5,000 Years of Chinese Civilisation\", runs through three galleries — Discovery, the Liangzhu State and Liangzhu Civilisation — with more than 1,000 jade, pottery and lacquer objects. It was redesigned in 2018 to reflect the latest finds from the ancient city.",
+  "wiki_en": "Liangzhu Museum",
+  "wiki_zh": "良渚博物院",
+  "source": "zh:良渚博物院; en:Liangzhu Museum",
+  "highlights": [
+   {
+    "name_zh": "建筑本身",
+    "name_en": "The building",
+    "why_zh": "戴卫·奇普菲尔德的设计理念是“一把玉锥散落地面”：四个不完全平行的长条形体块，外墙用黄洞石砌筑，中间穿插庭院采光。博物馆三面环水，要从一座桥上走进去，呼应良渚人的水利与灌溉系统。",
+    "why_en": "Chipperfield's idea was \"a handful of jade awls scattered on the ground\": four long, not-quite-parallel blocks clad in Iranian travertine, with courtyards bringing light into the galleries. The museum is surrounded by water on three sides and entered by a bridge, echoing the Liangzhu people's irrigation and water works.",
+    "source": "zh:良渚博物院 § 建筑设计; en:Liangzhu Museum § Museum Layout"
+   },
+   {
+    "name_zh": "良渚玉琮",
+    "name_en": "Liangzhu jade cong",
+    "why_zh": "外方内圆、中间贯通圆孔的玉琮是良渚文化最有代表性的玉器，按《周礼》是祭祀地神的礼器，内圆外方的形制可能体现了“天圆地方”的宇宙观。看展柜里的玉琮时，留意四角上那一对对圆眼和带横纹的“神面”纹样。最大的“玉琮王”藏在浙江省博物馆。",
+    "why_en": "The cong — a jade tube, round inside and square outside — is the signature object of Liangzhu culture; later texts describe it as a ritual vessel for worshipping the earth, and its shape may express the idea of a round heaven and square earth. Look for the paired circular eyes and banded faces on the corners. The largest, the \"King of Cong\", is in the Zhejiang Provincial Museum.",
+    "wiki_en": "Cong (vessel)",
+    "source": "zh:玉琮王; en:Royal Jade cong; en:Cong (vessel)"
+   },
+   {
+    "name_zh": "“发现求真”展厅",
+    "name_en": "The 'Discovery' gallery",
+    "why_zh": "从1936年良渚本地人施昕更在家乡第一次科学发掘黑陶遗址讲起：他没有考古经验，却凭着在家乡见过的石器陶片找到遗址，写成《良渚》一书，后来在抗战中病逝，年仅26岁。2006年良渚古城城墙的发现也在这条线索里。",
+    "why_en": "It starts with Shi Xingeng, a Liangzhu local with no archaeological training who in 1936 recognised black pottery and stone tools like those from his home town and carried out the first scientific digs there; his report, Liangzhu, came out in 1938, and he died of illness in 1939, aged 26. The story runs on to the discovery of the city walls in 2006.",
+    "wiki_en": "Shi Xingeng",
+    "source": "en:Shi Xingeng; en:Archaeological ruins of Liangzhu City; zh:良渚博物院"
+   },
+   {
+    "name_zh": "“良渚古国”展厅",
+    "name_en": "The 'Liangzhu State' gallery",
+    "why_zh": "讲的是距今约5300至4300年的良渚古城：宫殿区、内城、外城共约631公顷，城外有约30公里长的河道和沟渠网络，由八座水门控制，是世界上已知最早的水利系统。2019年良渚古城遗址列入世界遗产名录。",
+    "why_en": "It presents the city of c. 3300–2300 BCE: palace area, inner and outer city covering 631 hectares, linked by a 30 km network of moats and canals controlled by eight water gates — the earliest known hydraulic system in the world. The ruins were inscribed as a UNESCO World Heritage Site in 2019.",
+    "wiki_en": "Archaeological ruins of Liangzhu City",
+    "source": "en:Archaeological ruins of Liangzhu City § Layout; zh:良渚博物院 § 展览陈列"
+   }
+  ]
+ },
+ {
+  "id": "hz-southern-song-guan-kiln-museum",
+  "type": "collection",
+  "title_zh": "南宋官窑博物馆",
+  "title_en": "Southern Song Guan Kiln Museum",
+  "lat": 30.21194,
+  "lon": 120.15083,
+  "hook_zh": "中国第一座建在古窑址上的陶瓷博物馆，皇家御窑就在脚下",
+  "hook_en": "China's first ceramics museum built on top of an ancient kiln — an imperial one",
+  "story_zh": "南宋官窑博物馆在玉皇山南乌龟山西麓，以郊坛下南宋官窑遗址为基础建成，1992年开放，是中国第一座依托古窑址建立的陶瓷专题博物馆。南宋朝廷南迁后失去了北方的汝窑等御用窑场，于是在杭州设立官窑，专为宫廷烧瓷。博物馆经过2002、2007、2010年的改造扩建，2020年与西湖博物馆、杭州名人纪念馆整合为杭州西湖博物馆总馆。",
+  "story_en": "This museum on the west slope of Turtle Hill, below Yuhuang Mountain, was built over the Jiaotanxia kiln site and opened in 1992 as China's first ceramics museum founded on an ancient kiln. When the Song court fled south it lost access to northern imperial kilns such as those making Ru ware, so it set up its own \"official\" kilns in Hangzhou to make wares for the palace. The museum was expanded in 2002, 2007 and 2010, and since 2020 has been part of the West Lake Museum group.",
+  "wiki_en": "Guan ware",
+  "wiki_zh": "杭州西湖博物馆总馆南宋官窑馆区",
+  "source": "zh:杭州西湖博物馆总馆南宋官窑馆区; en:Guan ware; en:Tiger Cave Kiln (no en article for the museum)",
+  "highlights": [
+   {
+    "name_zh": "郊坛下窑址",
+    "name_en": "The Jiaotanxia kiln site",
+    "why_zh": "窑址在20世纪20年代被发现，1956年在遗址南部清理出一座龙窑；1985至1986年正式发掘，1988年冬又发现窑炉和作坊各一处。博物馆就建在遗址上做原址展示，2006年窑址与老虎洞窑址一起列为全国重点文物保护单位。",
+    "why_en": "Found in the 1920s, the site yielded a dragon kiln in 1956; formal excavations in 1985–86 and 1988 uncovered a kiln and a workshop. The museum displays them where they were found, and the site became a national protected monument in 2006.",
+    "source": "zh:郊坛下窑址"
+   },
+   {
+    "name_zh": "官窑开片青瓷",
+    "name_en": "Crackled Guan ware",
+    "why_zh": "官窑是宋代五大名窑之一，瓷器装饰几乎全靠釉面上随机的开片纹路。郊坛下窑的产品被认为比修内司窑稍逊，出土瓷片与附近的龙泉窑青瓷非常相似，官窑订单忙不过来时，龙泉窑可能帮过忙。",
+    "why_en": "Guan is one of the Five Famous Kilns of the Song, and its wares rely almost entirely on a glaze crazed by a random network of cracks. Contemporaries rated the Jiaotanxia wares a little below those of the first official kiln, and its sherds closely resemble Longquan celadon — Longquan may have helped fill orders.",
+    "wiki_en": "Guan ware",
+    "source": "en:Guan ware § Dating and kiln sites, § Characteristics"
+   },
+   {
+    "name_zh": "老虎洞窑址出土物",
+    "name_en": "Finds from the Tiger Cave Kiln",
+    "why_zh": "南宋另一处官窑——修内司窑——的位置几百年来不明，直到1996年在凤凰山北麓、皇城北墙外百米内的老虎洞被找到，1998至2001年的发掘证实了它的身份。老虎洞窑址和相关瓷窑遗址也归南宋官窑博物馆管理。",
+    "why_en": "The other Southern Song official kiln, run by the Palace Supply Department, was lost for centuries until it was found in 1996 at Tiger Cave, within 100 m of the palace's north wall; excavations in 1998–2001 confirmed it. The Tiger Cave site and related kiln sites are managed by this museum.",
+    "wiki_en": "Tiger Cave Kiln",
+    "source": "en:Tiger Cave Kiln; zh:老虎洞窑址"
+   },
+   {
+    "name_zh": "长沙窑大执壶“壶王”",
+    "name_en": "The disputed Changsha-ware 'King of Ewers'",
+    "why_zh": "馆藏的一件长沙窑大执壶被称为“壶王”，由收藏家丁仰振捐赠。2011年故宫博物院研究员杨静荣在电视上质疑它是20世纪90年代后的仿品，馆方回应这只是“一家之言”；当年为征集藏品鉴定时，四位专家中三位认定它是稀世珍品，一位没有签名。真假至今有争议。",
+    "why_en": "A huge Changsha-kiln ewer, donated by the collector Ding Yangzhen and nicknamed the \"King of Ewers\", became a public controversy in 2011 when a Palace Museum researcher said on television it was a modern copy. The museum called that one person's opinion: when it was acquired, three of four appraisers had judged it a rare treasure and the fourth declined to sign. The argument has never been settled.",
+    "source": "zh:杭州西湖博物馆总馆南宋官窑馆区 § 争议"
+   }
+  ]
+ },
+ {
+  "id": "hz-china-national-silk-museum",
+  "type": "collection",
+  "title_zh": "中国丝绸博物馆",
+  "title_en": "China National Silk Museum",
+  "lat": 30.225,
+  "lon": 120.14722,
+  "hook_zh": "世界上最大的丝绸博物馆，还是全国纺织文物的“医院”",
+  "hook_en": "The world's largest silk museum doubles as China's hospital for ancient textiles",
+  "story_zh": "中国丝绸博物馆在西湖南面的玉皇山路，1992年2月26日开放，是第一座全国性的丝绸专业博物馆，也是世界上最大的丝绸博物馆。2015至2016年闭馆改扩建，展陈面积扩大到一万平方米，G20杭州峰会期间先接待了多国领导人夫人，2016年9月23日新馆正式开放。它同时是国家级纺织品文物鉴定与保护的研究中心，各地出土的丝织品常送到这里清洗、修复。",
+  "story_en": "Near West Lake on Yuhuangshan Road, this is the largest silk museum in the world and was among China's first national-level museums when it opened on 26 February 1992. After a 2015–2016 rebuild it reopened on 23 September 2016 with 10,000 m² of exhibition space, having hosted leaders' spouses during the G20 summit a few weeks earlier. It is also a research museum: since 2010 it has housed the Chinese Center for Textile Identification and Conservation, which cleans, studies and restores ancient textiles excavated across the country.",
+  "wiki_en": "China National Silk Museum",
+  "wiki_zh": "中国丝绸博物馆",
+  "source": "zh:中国丝绸博物馆; en:China National Silk Museum",
+  "highlights": [
+   {
+    "name_zh": "“中国丝绸的故事”",
+    "name_en": "'The Story of Chinese Silk'",
+    "why_zh": "基本陈列分文物厅和服饰厅：文物厅讲丝绸的起源和发展，展出历代织染绣品；服饰厅展示从战国到民国流行的中国传统服饰，从祭祀礼服、锦衣绣服到家常日用，看丝绸在古代社会里怎么穿、怎么用。",
+    "why_en": "The core exhibition has two halls: one traces the origins and development of silk through woven, dyed and embroidered pieces from each period; the other shows Chinese dress from the Warring States to the Republic, from ritual robes to everyday clothes.",
+    "wiki_en": "History of silk",
+    "source": "zh:中国丝绸博物馆 § 中国丝绸的故事; en:China National Silk Museum"
+   },
+   {
+    "name_zh": "“天蚕灵机”蚕桑丝织非遗展",
+    "name_en": "Sericulture and Silk Craftsmanship gallery",
+    "why_zh": "从养蚕、缫丝、织造到印染、刺绣，完整展示中国蚕桑丝织技艺及相关习俗。这项技艺由中国丝绸博物馆牵头申报，2009年被联合国教科文组织列入人类非物质文化遗产代表作名录。",
+    "why_en": "It walks through the whole chain — raising silkworms, reeling, weaving, dyeing and embroidery — along with the customs around them. The museum led the bid that put Chinese sericulture and silk craftsmanship on UNESCO's intangible heritage list in 2009.",
+    "wiki_en": "Sericulture",
+    "source": "zh:中国丝绸博物馆 § 天蚕灵机; en:China National Silk Museum"
+   },
+   {
+    "name_zh": "纺织品文物修复展厅",
+    "name_en": "Textile Conservation Gallery",
+    "why_zh": "博物馆设有中国纺织品鉴定保护中心（2000年成立）和国家文物局纺织品文物保护重点科研基地，接收全国各地出土及传世纺织文物的鉴定、清洗、修复和复制。修复展厅让观众看到这些幕后工作。",
+    "why_en": "The museum is home to the national centre for identifying and conserving textiles, founded in 2000, which takes in excavated and inherited textiles from all over China for testing, cleaning, repair and replication. Its conservation gallery puts that normally hidden work on view.",
+    "source": "zh:中国丝绸博物馆 § 组织机构; en:China National Silk Museum"
+   },
+   {
+    "name_zh": "中国国丝汉服节",
+    "name_en": "The Hanfu Festival",
+    "why_zh": "博物馆自2018年起每年举办汉服节，每届以一个朝代为主题，2019年获中国博物馆协会创新奖项。若在节期前往，满园都是穿着各朝服饰的人。",
+    "why_en": "Since 2018 the museum has held an annual Chinese Costume (Hanfu) Festival, each year themed on a different dynasty; it won a Chinese Museums Association award for innovation in 2019. Visit during the festival and the grounds fill with people in historical dress.",
+    "wiki_en": "Hanfu",
+    "source": "en:China National Silk Museum"
+   }
+  ]
+ },
+ {
+  "id": "hz-hangzhou-arts-and-crafts-museum",
+  "type": "collection",
+  "title_zh": "杭州工艺美术博物馆",
+  "title_en": "Hangzhou Arts and Crafts Museum",
+  "lat": 30.32096,
+  "lon": 120.13332,
+  "hook_zh": "一座百年纱厂改成的四合一博物馆：刀剪剑、扇、伞和工艺美术",
+  "hook_en": "A century-old cotton mill turned into four museums: blades, fans, umbrellas and crafts",
+  "story_zh": "杭州工艺美术博物馆群落在拱宸桥西历史文化街区的运河边，一个机构挂四块牌子：杭州工艺美术博物馆、中国刀剪剑博物馆、中国扇博物馆和中国伞博物馆。后三馆2009年建成，工艺美术馆2011年建成，建筑都由杭一棉（通益公纱厂）、红蕾丝织厂和桥西土特产仓库等工业遗产改建而来。看完可以顺路走上拱宸桥。",
+  "story_en": "Beside the Grand Canal in the historic Qiaoxi district west of Gongchen Bridge, this is one institution with four names: the Hangzhou Arts and Crafts Museum and the China museums of knives, scissors and swords, of fans, and of umbrellas. The three specialist museums opened in 2009 and the crafts museum in 2011, all inside converted industrial buildings — chiefly the Tongyi Gong cotton mill of 1896, once one of the largest in Zhejiang, plus a silk mill and a warehouse. Gongchen Bridge is a short walk away.",
+  "wiki_en": "Hangzhou Arts and Crafts Museum",
+  "wiki_zh": "杭州工艺美术博物馆",
+  "source": "zh:杭州工艺美术博物馆; en:Hangzhou Arts and Crafts Museum",
+  "highlights": [
+   {
+    "name_zh": "通益公纱厂旧厂房",
+    "name_en": "The Tongyi Gong cotton mill buildings",
+    "why_zh": "工艺美术馆所在的厂房原是1896年创办的通益公纱厂，曾是浙江最大的棉纺厂之一，后来叫杭一棉。2009年市政府决定把它改造成博物馆，2011年开放。看展时留意厂房的结构，它本身就是运河边的工业遗产。",
+    "why_en": "The crafts museum occupies the Tongyi Gong yarn factory, founded in 1896 and once one of the largest cotton mills in Zhejiang. The city decided to convert it in 2009 and the museum opened in 2011; the mill halls are themselves part of the canal's industrial heritage.",
+    "source": "en:Hangzhou Arts and Crafts Museum § History; zh:杭州工艺美术博物馆"
+   },
+   {
+    "name_zh": "西湖绸伞",
+    "name_en": "West Lake silk umbrellas",
+    "why_zh": "伞博物馆和工艺美术馆展出杭州的西湖绸伞，也收藏有闽东南的油纸伞。绸伞是杭州最有代表性的传统工艺之一。",
+    "why_en": "The umbrella and crafts collections include Hangzhou's own West Lake silk umbrellas alongside oil-paper parasols from southeastern Fujian.",
+    "source": "en:Hangzhou Arts and Crafts Museum § Collections; zh:杭州工艺美术博物馆"
+   },
+   {
+    "name_zh": "中国刀剪剑博物馆",
+    "name_en": "China Knife, Scissors and Sword Museum",
+    "why_zh": "三座专题馆之一，2009年建成，展示中国的刀、剪、剑工艺。2018年3月博物馆办过“剪春风第一枝”剪刀文化展，部分展品来自沈明华的收藏。",
+    "why_en": "One of the three specialist museums, opened in 2009 and devoted to Chinese blades. In March 2018 the museum group staged an exhibition on the culture of Chinese scissors, partly drawn from the collection of Shen Minghua.",
+    "source": "zh:杭州工艺美术博物馆; en:Hangzhou Arts and Crafts Museum § Collections"
+   },
+   {
+    "name_zh": "朱炳仁铜屏风",
+    "name_en": "Zhu Bingren's copper screen",
+    "why_zh": "馆内藏有绍兴艺术家朱炳仁制作的铜装饰屏风，以及杭州艺术家陈水琴、青田艺术家吴松江的作品，还有富阳竹纸和青田石雕。",
+    "why_en": "The collection includes a decorative copper screen by the Shaoxing artist Zhu Bingren, works by Chen Shuiqin of Hangzhou and Wu Songjiang of Qingtian, Fuyang bamboo paper and Qingtian stone carvings.",
+    "source": "en:Hangzhou Arts and Crafts Museum § Collections"
+   },
+   {
+    "name_zh": "黄杨木雕",
+    "name_en": "Boxwood carving",
+    "why_zh": "黄杨木生长极慢，质地坚韧、色黄如象牙，与东阳木雕、青田石雕并称“浙江三雕”。2013年工艺美术家叶李嘉曾在馆内现场雕刻黄杨木作品。",
+    "why_en": "Boxwood grows so slowly that its dense, ivory-yellow wood is ideal for small carvings; with Dongyang woodcarving and Qingtian stone carving it is one of Zhejiang's \"three carvings\". In 2013 the carver Ye Lijia made boxwood sculptures at the museum.",
+    "source": "zh:黄杨木雕; en:Hangzhou Arts and Crafts Museum § History"
+   }
+  ]
+ }
+]

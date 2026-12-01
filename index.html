@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MyWorld 新加坡</title>
-  <meta name="description" content="在新加坡走一走，走近地标、历史现场、地名和馆藏，把它们收集成卡牌。" />
+  <title>MyWorld</title>
+  <meta name="description" content="在新加坡、上海、杭州和洛杉矶走一走，走近地标、历史现场、地名和馆藏，把它们收集成卡牌。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -26,7 +26,13 @@
         <span class="hud-xp" id="hud-xp"></span>
       </span>
     </button>
-    <button type="button" class="hud-count" id="hud-count" data-go="book"><span class="hud-count-num" id="count-num">0</span><span class="hud-count-of" id="count-of">/113</span></button>
+    <div class="hud-right">
+      <button type="button" class="hud-count" id="hud-count" data-go="book"><span class="hud-count-num" id="count-num">0</span><span class="hud-count-of" id="count-of"></span></button>
+      <button type="button" class="hud-city" id="city-btn" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span id="city-name"></span>
+      </button>
+    </div>
   </header>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -75,6 +81,15 @@
     <div class="chips" id="rarity-chips" role="group"></div>
     <div class="chips" id="type-chips" role="group"></div>
     <div class="book-grid" id="book-grid"></div>
+  </section>
+
+  <!-- city picker -->
+  <section class="sheet" id="cities" hidden aria-labelledby="cities-title">
+    <header class="sheet-head">
+      <h2 id="cities-title" data-i18n="cities_title"></h2>
+      <button type="button" class="close" data-close data-i18n-label="close">×</button>
+    </header>
+    <div class="sheet-body" id="city-list"></div>
   </section>
 
   <!-- profile -->
@@ -136,10 +151,10 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="firebase-config.js?v=8"></script>
-  <script src="auth.js?v=8"></script>
-  <script src="events.js?v=8"></script>
-  <script src="i18n.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="firebase-config.js?v=9"></script>
+  <script src="auth.js?v=9"></script>
+  <script src="cities.js?v=9"></script>
+  <script src="i18n.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

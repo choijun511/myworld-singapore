@@ -1,0 +1,277 @@
+[
+ {
+  "id": "la-getty-center",
+  "type": "collection",
+  "title_zh": "盖蒂中心",
+  "title_en": "Getty Center",
+  "lat": 34.0775,
+  "lon": -118.475,
+  "hook_zh": "梵高的《鸢尾花》在这里——它曾是世界上最贵的画",
+  "hook_en": "Home of Van Gogh's Irises, once the most expensive painting ever sold",
+  "story_zh": "这座耗资13亿美元的艺术园区1997年12月16日开放，由理查德·迈耶设计，坐落在布伦特伍德的山顶上，游客要从山脚停车场坐一列缆索牵引的气垫小火车上山。建筑用了约11万平方米的石灰华贴面。馆藏以20世纪以前的欧洲绘画、素描、手抄本、雕塑和装饰艺术为主，还有1830年代至今的摄影；园区中央是艺术家罗伯特·欧文设计的中央花园。盖蒂博物馆的另一处馆址是太平洋帕利塞兹的盖蒂别墅。",
+  "story_en": "Opened on 16 December 1997 at a cost of $1.3 billion, Richard Meier's hilltop campus in Brentwood is reached by the Getty Center Tram, a cable-pulled hovertrain from the parking garage below. Around 110,000 square metres of travertine clad the buildings. The museum here shows pre-20th-century European paintings, drawings, illuminated manuscripts, sculpture and decorative arts, plus photographs from the 1830s on, and the Central Garden at its heart was designed by artist Robert Irwin. The museum's other site is the Getty Villa in Pacific Palisades.",
+  "year": 1997,
+  "wiki_en": "Getty Center",
+  "wiki_zh": "盖蒂中心",
+  "source": "en:Getty Center",
+  "highlights": [
+   {
+    "name_zh": "梵高《鸢尾花》",
+    "name_en": "Irises — Vincent van Gogh",
+    "why_zh": "1889年5月梵高自愿住进圣雷米的精神病院，一个月内就在医院花园里对景画了这幅画。1987年它以5390万美元卖给澳大利亚商人艾伦·邦德，成为当时世界上最贵的画，纪录保持了两年半；可邦德付不起这笔钱。1990年起它成为盖蒂的永久藏品。",
+    "why_en": "Van Gogh painted it from life in the asylum garden at Saint-Rémy within a month of admitting himself in May 1889. In 1987 it sold for $53.9 million to Alan Bond, becoming the most expensive painting ever sold — a record that stood for two and a half years — but Bond could not pay. It has been in the Getty's collection since 1990.",
+    "wiki_en": "Irises (painting)",
+    "source": "en:Irises (painting)"
+   },
+   {
+    "name_zh": "蓬托尔莫《持戟士兵像》",
+    "name_en": "Portrait of a Halberdier — Pontormo",
+    "why_zh": "画中年轻士兵的身份至今有争议：一说是佛罗伦萨围城时的少年兵弗朗切斯科·瓜尔迪，一说是1537年蒙特穆尔洛战役后的年轻科西莫一世·美第奇。1989年5月拍卖成交价3250万美元，是当时古典大师画作的最高价。",
+    "why_en": "The sitter is debated: perhaps Francesco Guardi, a very young soldier during the Siege of Florence, or the young Cosimo I de' Medici after the 1537 Battle of Montemurlo. Sold at auction in May 1989 for $32.5 million, then the highest price ever paid for an Old Master painting.",
+    "wiki_en": "Portrait of a Halberdier",
+    "source": "en:Portrait of a Halberdier"
+   },
+   {
+    "name_zh": "恩索尔《1889年基督进入布鲁塞尔》",
+    "name_en": "Christ's Entry into Brussels in 1889 — James Ensor",
+    "why_zh": "比利时画家恩索尔1888年画的巨幅群像：基督淹没在狂欢游行的面具人群里，头顶红色横幅写着“社会主义万岁”。这幅画当年被前卫团体“二十人社”拒展，一直留在画家奥斯坦德的家中。盖蒂1987年收藏。",
+    "why_en": "Painted in 1888, it buries Christ in a carnival crowd of masked figures under a red banner reading \"Vive la sociale\". Rejected by the avant-garde group Les XX, it stayed in Ensor's house in Ostend; the Getty has owned it since 1987.",
+    "wiki_en": "Christ's Entry Into Brussels in 1889",
+    "source": "en:Christ's Entry Into Brussels in 1889"
+   },
+   {
+    "name_zh": "伦勃朗《大笑的伦勃朗》",
+    "name_en": "Rembrandt Laughing",
+    "why_zh": "约1628年画在铜板上的一幅小画，是伦勃朗40多幅自画像中可能最早的一幅精心之作。2007年它以“伦勃朗追随者”的名义出现在英格兰格洛斯特郡的一场拍卖上，估价只有1000–1500英镑，结果拍出220万英镑；经专家研究确认是真迹，2013年被盖蒂买下。",
+    "why_en": "A small oil on copper from about 1628, probably the earliest elaborate of Rembrandt's 40-plus self-portraits. In 2007 it surfaced at a Gloucestershire auction catalogued as \"a follower of Rembrandt\", estimated at £1,000–1,500, and sold for £2.2 million; after research confirmed it, the Getty bought it in 2013.",
+    "wiki_en": "Rembrandt Laughing",
+    "source": "en:Rembrandt Laughing"
+   },
+   {
+    "name_zh": "透纳《现代罗马——牛市广场》",
+    "name_en": "Modern Rome – Campo Vaccino — J. M. W. Turner",
+    "why_zh": "透纳1839年完成的最后一幅罗马风景，画的是尚未发掘、当时还被叫作“牛市”的古罗马广场，笼罩在一片朦胧光线里。2010年7月7日拍卖时以2970万英镑成交，刷新了透纳作品的拍卖纪录，由盖蒂买下。",
+    "why_en": "Turner's last painting of Rome (1839) shows the unexcavated Roman Forum, then still called the Campo Vaccino or \"cow pasture\", shimmering in haze. At auction on 7 July 2010 it sold for £29.7 million, an auction record for the artist, to the Getty.",
+    "wiki_en": "Modern Rome – Campo Vaccino",
+    "source": "en:Modern Rome – Campo Vaccino"
+   }
+  ]
+ },
+ {
+  "id": "la-lacma",
+  "type": "collection",
+  "title_zh": "洛杉矶郡艺术博物馆",
+  "title_en": "Los Angeles County Museum of Art",
+  "lat": 34.0633,
+  "lon": -118.3592,
+  "hook_zh": "202盏老路灯组成的《城市之光》，每天黄昏自动亮起",
+  "hook_en": "Urban Light: 202 vintage streetlamps that switch on at dusk",
+  "story_zh": "洛杉矶郡艺术博物馆（LACMA）1961年从洛杉矶历史、科学与艺术博物馆分出，1965年搬进威尔希尔大道上威廉·佩雷拉设计的建筑群，与拉布雷亚沥青坑为邻。它是美国西部最大的艺术博物馆，藏品超过15万件。2026年，瑞士建筑师彼得·卒姆托设计、横跨威尔希尔大道的新馆“大卫·格芬展厅”落成，5月4日对公众开放，可展出多达3000件藏品。北草坪的《悬浮巨石》不用买门票就能看。",
+  "story_en": "LACMA split from the Los Angeles Museum of History, Science and Art in 1961 and moved in 1965 to William Pereira's complex on Wilshire Boulevard, next to the La Brea Tar Pits. It is the largest art museum in the western US, with more than 150,000 works. In 2026 Peter Zumthor's David Geffen Galleries, stretching across Wilshire, opened to the public on 4 May, displaying up to 3,000 objects. Levitated Mass on the north lawn can be seen without museum admission.",
+  "year": 1961,
+  "wiki_en": "Los Angeles County Museum of Art",
+  "wiki_zh": "洛杉磯郡藝術博物館",
+  "source": "en:Los Angeles County Museum of Art § History",
+  "highlights": [
+   {
+    "name_zh": "《城市之光》",
+    "name_en": "Urban Light — Chris Burden",
+    "why_zh": "克里斯·伯登从2000年起花了七年收集老路灯，最后把202盏1920–30年代的街灯排成近乎方阵，2008年立在威尔希尔大道的博物馆入口。路灯大多来自好莱坞、格伦代尔、阿纳海姆等南加州街头，309个LED灯泡用太阳能供电，由天文计时器控制，黄昏亮起、黎明熄灭。",
+    "why_en": "Chris Burden spent seven years from 2000 collecting old streetlamps, then arranged 202 restored lamps from the 1920s–30s in a near grid at the Wilshire entrance in 2008. Most came from Southern California streets — Hollywood, Glendale, Anaheim. Its 309 LED bulbs are solar powered and switch on from dusk to dawn on an astronomical timer.",
+    "wiki_en": "Urban Light",
+    "source": "en:Urban Light"
+   },
+   {
+    "name_zh": "《悬浮巨石》",
+    "name_en": "Levitated Mass — Michael Heizer",
+    "why_zh": "一块340吨、6.55米高的花岗岩巨石架在一条139米长的混凝土沟槽上，沟槽中段比地面低4.5米，人可以从石头正下方走过。巨石2012年从河滨县的采石场出发，运了171公里才到这里，沿途引起轰动。艺术家早在1968年就有了这个构想，项目约1000万美元，全部来自私人捐款。",
+    "why_en": "A 340-ton, 6.55 m boulder sits over a 139 m concrete trench that dips 4.5 m below ground, so you can walk right under it. Its 171 km journey from a Riverside County quarry in 2012 was widely covered. Heizer first conceived the work in 1968; the roughly $10 million cost was paid entirely by private donations.",
+    "wiki_en": "Levitated Mass",
+    "source": "en:Levitated Mass"
+   },
+   {
+    "name_zh": "马格利特《形象的叛逆》",
+    "name_en": "The Treachery of Images — René Magritte",
+    "why_zh": "1929年的这幅画上只有一只烟斗，下面写着“这不是一只烟斗”（Ceci n'est pas une pipe）——画的确实不是烟斗本身，而是烟斗的图像。这句话成了超现实主义最有名的玩笑之一，原作就在洛杉矶郡艺术博物馆展出。",
+    "why_en": "Magritte's 1929 painting shows a pipe above the words \"Ceci n'est pas une pipe\" — this is not a pipe, only a picture of one. One of Surrealism's best-known jokes, it is on display at LACMA.",
+    "wiki_en": "The Treachery of Images",
+    "source": "en:The Treachery of Images"
+   },
+   {
+    "name_zh": "阿尔达比勒地毯（洛杉矶这块）",
+    "name_en": "Ardabil Carpet (the Los Angeles one)",
+    "why_zh": "这对波斯地毯约1539–40年织于萨法维王朝塔赫玛斯普一世时期，丝质底、羊毛绒头，每平方英寸300多个结。19世纪末商人用其中一块修补另一块，修好的那块卖给了伦敦的维多利亚与阿尔伯特博物馆；剩下这块较小、没有边框的“秘密地毯”几经转手，被石油大亨保罗·盖蒂买下，埃及法鲁克国王曾出价25万美元求购，盖蒂没有卖，后来把它捐给了洛杉矶郡。",
+    "why_en": "The pair of Persian carpets was woven around 1539–40 under Shah Tahmasp I, silk foundation and wool pile at 300–350 knots per square inch. A dealer used one to restore the other, and the restored carpet went to the V&A in London; the smaller, borderless \"secret\" one passed through several owners to J. Paul Getty, who was offered $250,000 on behalf of King Farouk but later donated it to Los Angeles County.",
+    "wiki_en": "Ardabil Carpet",
+    "source": "en:Ardabil Carpet"
+   }
+  ]
+ },
+ {
+  "id": "la-la-brea-tar-pits",
+  "type": "collection",
+  "title_zh": "拉布雷亚沥青坑",
+  "title_en": "La Brea Tar Pits",
+  "lat": 34.0628,
+  "lon": -118.356,
+  "hook_zh": "市中心的沥青池还在冒泡，困住过剑齿虎和猛犸象",
+  "hook_en": "Asphalt still bubbles up in the middle of the city — it trapped sabre-tooths and mammoths",
+  "story_zh": "西班牙语brea就是“沥青”。几万年来，原油沿着第六街断层从地下渗出，轻质成分挥发后变成沥青池，上面盖着水和落叶，动物一陷进去就出不来，来吃它们的猛兽也跟着被困，形成“捕食者陷阱”。最古老的材料距今约3.8万年，1769年波托拉探险队留下了最早的文字记录。公园旁的乔治·C·佩奇博物馆专门展出这里挖出的化石。注意：博物馆已于2026年7月7日起闭馆翻修，为期两年。",
+  "story_en": "Brea is Spanish for tar. For tens of thousands of years crude oil has seeped up along the 6th Street Fault and hardened into asphalt; covered by water and leaves, the pools trapped animals, and the predators that came to eat them got stuck too — a \"predator trap\". The oldest material dates back 38,000 years, and the Portolá expedition made the first written record of the pits in 1769. The George C. Page Museum beside them displays the finds. Note: the museum closed on 7 July 2026 for a two-year renovation.",
+  "wiki_en": "La Brea Tar Pits",
+  "wiki_zh": "拉布雷亞瀝青坑",
+  "source": "en:La Brea Tar Pits",
+  "highlights": [
+   {
+    "name_zh": "91号坑",
+    "name_en": "Pit 91",
+    "why_zh": "这里一百多个沥青坑里，只有91号坑还在被研究人员定期发掘，旁边设有观察站，可以看到挖掘现场。",
+    "why_en": "Of more than 100 pits, only Pit 91 is still regularly excavated by researchers, and it can be seen from the Pit 91 viewing station.",
+    "source": "en:La Brea Tar Pits § History"
+   },
+   {
+    "name_zh": "“23号项目”与猛犸象泽德",
+    "name_en": "Project 23 and Zed the mammoth",
+    "why_zh": "为修建停车场施工时挖出了大量化石层，被装箱运到91号坑后面继续清理，这就是“23号项目”。其中有一具几乎完整的哥伦比亚猛犸象骨架，昵称“泽德”，只缺一条后腿、一节椎骨和被施工机械削掉的头顶。",
+    "why_en": "Fossil deposits dug up while building a parking structure were boxed and moved behind Pit 91 to be worked on as \"Project 23\". Among them is a nearly complete Columbian mammoth nicknamed Zed, missing only a rear leg, a vertebra and the top of its skull, sheared off by construction equipment.",
+    "wiki_en": "Columbian mammoth",
+    "source": "en:La Brea Tar Pits"
+   },
+   {
+    "name_zh": "加州州化石：致命刃齿虎",
+    "name_en": "Smilodon fatalis, California's state fossil",
+    "why_zh": "这里出土的更新世动物有哥伦比亚猛犸象、恐狼、短面熊、美洲狮和地懒，而最有名的是刃齿虎——加州的州化石。",
+    "why_en": "The Pleistocene finds include Columbian mammoths, dire wolves, short-faced bears, American lions and ground sloths — and, most famously, the sabre-toothed cat Smilodon fatalis, the state fossil of California.",
+    "wiki_en": "Smilodon",
+    "source": "en:La Brea Tar Pits"
+   },
+   {
+    "name_zh": "拉布雷亚女人",
+    "name_en": "La Brea Woman",
+    "why_zh": "这是沥青坑里出土过的唯一一具人类遗骸，1914年在10号坑发现，是一名女子的部分骨骼，放射性碳测年约在10,220–10,250年前，她去世时大约17到25岁。",
+    "why_en": "The only human remains ever excavated from the tar pits: the partial skeleton of a woman found in Pit 10 in 1914, radiocarbon-dated to about 10,220–10,250 years ago. She was about 17–25 when she died.",
+    "wiki_en": "La Brea Woman",
+    "source": "en:La Brea Woman"
+   },
+   {
+    "name_zh": "会冒泡的沥青",
+    "name_en": "The bubbling asphalt",
+    "why_zh": "沥青表面不时冒出甲烷气泡，看起来像在沸腾。2007年加州大学河滨分校的研究者发现，气泡来自藏在天然沥青里的耐受细菌，它们“吃”石油后放出甲烷。",
+    "why_en": "Methane bubbles make the asphalt look as if it is boiling. In 2007 researchers from UC Riverside found the bubbles are produced by hardy bacteria living in the asphalt, which release methane after consuming petroleum.",
+    "source": "en:La Brea Tar Pits"
+   }
+  ]
+ },
+ {
+  "id": "la-natural-history-museum",
+  "type": "collection",
+  "title_zh": "洛杉矶郡自然历史博物馆",
+  "title_en": "Natural History Museum of Los Angeles County",
+  "lat": 34.01694,
+  "lon": -118.28778,
+  "hook_zh": "世界上最稀有的宝石，已知只有一颗，就在这里",
+  "hook_en": "The only known specimen of the world's rarest gem is on display here",
+  "story_zh": "博物馆在博览会公园里，1913年11月6日以“洛杉矶郡历史、科学与艺术博物馆”的名义开馆，后来艺术部分独立成了洛杉矶郡艺术博物馆。它是美国西部最大的自然与历史博物馆，藏品近3500万件，横跨45亿年；最强的两项是矿物学和更新世古生物，后者多半来自拉布雷亚沥青坑，那里的佩奇博物馆也归它管理。1913年的老楼2009年翻修重开，2011年增设恐龙厅，2013年增设“成为洛杉矶”展厅。",
+  "story_en": "Opened in Exposition Park on 6 November 1913 as the Los Angeles County Museum of History, Science and Art (its art side later became LACMA), this is the largest natural and historical museum in the western US, with nearly 35 million specimens spanning 4.5 billion years. Its strengths are mineralogy and Pleistocene palaeontology, largely from the La Brea Tar Pits, whose Page Museum it also runs. The 1913 Building reopened after renovation in 2009, adding the Dinosaur Hall in 2011 and Becoming Los Angeles in 2013.",
+  "year": 1913,
+  "wiki_en": "Natural History Museum of Los Angeles County",
+  "wiki_zh": "洛杉磯縣自然歷史博物館",
+  "source": "en:Natural History Museum of Los Angeles County",
+  "highlights": [
+   {
+    "name_zh": "缅甸宝石“觉都石”",
+    "name_en": "Kyawthuite",
+    "why_zh": "已知唯一的一颗：2010年缅甸宝石学家觉都在抹谷附近的市场上花几缅元买下这块水磨过的晶体，以为是白钨矿，后来证实是一种新矿物，并以他的名字命名。它被切成一颗1.61克拉的红橙色宝石，是唯一获批的铋锑氧化物矿物，这唯一的样本就在这里展出。",
+    "why_en": "The only known specimen: in 2010 Burmese gemmologist Kyaw Thu paid a few kyats for a water-worn crystal at a market near Mogok, thinking it was scheelite. It proved to be a new mineral, the only approved bismuth–antimony oxide, and was named after him. Cut into a 1.61-carat reddish-orange gem, it is on display here.",
+    "wiki_en": "Kyawthuite",
+    "source": "en:Kyawthuite"
+   },
+   {
+    "name_zh": "圆厅与《三缪斯》雕像",
+    "name_en": "The Rotunda and the Three Muses",
+    "why_zh": "1913年开馆时就有的圆厅，四周是大理石柱，顶上是彩色玻璃穹顶。正中那座朱莉娅·布拉肯·温特创作的布杂风格雕像《三缪斯》（又名《历史、科学与艺术》），是洛杉矶郡出资的第一件公共艺术品。",
+    "why_en": "Dedicated when the museum opened in 1913, the rotunda is ringed with marble columns under a stained-glass dome. Its Beaux-Arts statue by Julia Bracken Wendt, Three Muses (or History, Science and Art), was the first public art funded by Los Angeles County.",
+    "source": "en:Natural History Museum of Los Angeles County § Architecture"
+   },
+   {
+    "name_zh": "恐龙厅",
+    "name_en": "Dinosaur Hall",
+    "why_zh": "2011年在翻修后的1913年老楼里开放，《纽约时报》评论说它把重点放在古生物学家如何一步步认识史前世界上。",
+    "why_en": "Opened in 2011 in the renovated 1913 Building; The New York Times praised how it highlights the work of palaeontologists in understanding the prehistoric world.",
+    "source": "en:Natural History Museum of Los Angeles County § History"
+   },
+   {
+    "name_zh": "美洲狮P-22特展",
+    "name_en": "P-22 exhibit",
+    "why_zh": "P-22是一头独自穿越405号和101号高速公路、在格里菲斯公园生活了十年的美洲狮，常在好莱坞山一带被拍到。2022年它因车祸重伤被安乐死。他的形象还帮助筹款建起了安纳伯格野生动物天桥。博物馆自2017年起设有关于它的特展。",
+    "why_en": "P-22 was a mountain lion who crossed the 405 and 101 freeways and lived for ten years in Griffith Park, often spotted in the Hollywood Hills; he was euthanised in 2022 after being hit by a car. His image helped fund the Wallis Annenberg Wildlife Crossing. The museum has hosted an exhibit about him since 2017.",
+    "wiki_en": "P-22",
+    "source": "en:P-22; en:Natural History Museum of Los Angeles County § Special exhibits"
+   },
+   {
+    "name_zh": "蝴蝶馆与蜘蛛馆",
+    "name_en": "Butterfly and Spider Pavilions",
+    "why_zh": "每年春夏，博物馆外会搭起蝴蝶馆，秋天同一个地方换成蜘蛛馆。",
+    "why_en": "Every spring and summer a butterfly pavilion goes up outside the museum, replaced in autumn by a spider pavilion on the same site.",
+    "source": "en:Natural History Museum of Los Angeles County § Special exhibits"
+   }
+  ]
+ },
+ {
+  "id": "la-huntington",
+  "type": "collection",
+  "title_zh": "亨廷顿图书馆",
+  "title_en": "The Huntington Library",
+  "lat": 34.12722,
+  "lon": -118.11,
+  "hook_zh": "《蓝衣少年》1922年离开英国前，9万人赶去告别",
+  "hook_en": "Before The Blue Boy left Britain in 1922, 90,000 people came to say goodbye",
+  "story_zh": "亨廷顿由铁路大亨亨利·亨廷顿和妻子阿拉贝拉在圣马力诺创立，集图书馆、美术馆和植物园于一身。图书馆是世界上唯一同时拥有《哈姆雷特》前两个四开本的地方，还藏有富兰克林自传手稿和牛顿亲笔批注的《自然哲学的数学原理》。约49公顷的植物园分成十几个主题园，包括日本园、世界上最大也最老的户外仙人掌与多肉收藏之一沙漠园，以及中国园“流芳园”。",
+  "story_en": "Founded by railroad magnate Henry E. Huntington and his wife Arabella in San Marino, The Huntington combines a library, art museum and botanical gardens. It is the only library with the first two quartos of Hamlet, and holds Benjamin Franklin's manuscript autobiography and Isaac Newton's own annotated Principia. Its 120 acres of gardens are divided into more than a dozen themes, including the Japanese Garden, the Desert Garden — one of the world's largest and oldest outdoor collections of cacti and succulents — and the Chinese Garden, Liu Fang Yuan (流芳園), the Garden of Flowing Fragrance.",
+  "wiki_en": "Huntington Library",
+  "wiki_zh": "漢庭頓圖書館",
+  "source": "en:Huntington Library",
+  "highlights": [
+   {
+    "name_zh": "庚斯博罗《蓝衣少年》",
+    "name_en": "The Blue Boy — Thomas Gainsborough",
+    "why_zh": "约1770年的名作。1921年威斯敏斯特公爵把它卖给亨廷顿，1922年运往加州前在伦敦国家美术馆短暂展出，9万人前去告别。2022年1月25日，它在离开英国整整一百年后回国展出五个月，又回到了这里。",
+    "why_en": "Painted around 1770, it was sold by the Duke of Westminster to Henry Huntington in 1921. Before leaving for California in 1922 it was shown briefly at the National Gallery in London, where 90,000 people saw it. On 25 January 2022, a century to the day after it left, it returned to the National Gallery on loan for five months.",
+    "wiki_en": "The Blue Boy",
+    "source": "en:The Blue Boy"
+   },
+   {
+    "name_zh": "劳伦斯《粉衣少女》",
+    "name_en": "Pinkie — Thomas Lawrence",
+    "why_zh": "1794年的肖像，画的是11岁左右的萨拉·莫尔顿，她的祖母从牙买加写信请人为“我亲爱的小粉红”画像。画完第二年，1795年4月23日，萨拉就在格林尼治去世了，年仅12岁。",
+    "why_en": "Painted in 1794, it shows Sarah Moulton, about eleven, commissioned after her grandmother wrote from Jamaica asking for a portrait of \"my dear little Pinkey\". Sarah died at Greenwich on 23 April 1795, aged twelve.",
+    "wiki_en": "Pinkie (painting)",
+    "source": "en:Pinkie (painting)"
+   },
+   {
+    "name_zh": "古腾堡圣经（羊皮纸本）",
+    "name_en": "Gutenberg Bible (vellum copy)",
+    "why_zh": "古腾堡圣经估计印了160到185部，约四分之三印在纸上，其余印在更昂贵的羊皮纸上。亨廷顿收藏的是存世仅11部羊皮纸本之一。",
+    "why_en": "Somewhere between 160 and 185 copies were printed, about three-quarters on paper and the rest on costlier vellum. The Huntington's is one of eleven vellum copies known to exist.",
+    "wiki_en": "Gutenberg Bible",
+    "source": "en:Huntington Library; en:Gutenberg Bible"
+   },
+   {
+    "name_zh": "埃尔斯米尔版《坎特伯雷故事集》",
+    "name_en": "Ellesmere Chaucer",
+    "why_zh": "15世纪初的彩绘手抄本，约成书于1405年或更早，也就是乔叟1400年去世后不久，有学者认为它是为纪念乔叟而赶制的。书末一句写着“乔叟编纂的《坎特伯雷故事集》到此结束，愿耶稣基督怜悯他的灵魂”。亨廷顿1917年通过苏富比私下买下了它所属的整座藏书馆。",
+    "why_en": "An illuminated manuscript of the Canterbury Tales from about 1405 or earlier, soon after Chaucer's death in 1400 — perhaps made to commemorate him. Its last line asks Jesus Christ to have mercy on the soul of \"Geffrey Chaucer\". Huntington bought the Bridgewater library that held it privately through Sotheby's in 1917.",
+    "wiki_en": "Ellesmere Chaucer",
+    "source": "en:Ellesmere Chaucer"
+   },
+   {
+    "name_zh": "巨花魔芋（尸花）",
+    "name_en": "Corpse flower",
+    "why_zh": "这种开花时散发腐臭的巨花魔芋，自1999年以来已在亨廷顿开过21次花。",
+    "why_en": "Since 1999, twenty-one specimens of Amorphophallus titanum, the foul-smelling \"corpse flower\", have bloomed at The Huntington.",
+    "wiki_en": "Amorphophallus titanum",
+    "source": "en:Huntington Library § Botanical gardens"
+   }
+  ]
+ }
+]

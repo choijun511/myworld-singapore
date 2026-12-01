@@ -1,0 +1,630 @@
+{
+ "built": "2026-12-01",
+ "total": 48,
+ "cards": {
+  "story:landmark:hz-xixi-wetland": {
+   "no": 1,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 6,
+    "len": 4676,
+    "views": 10299,
+    "nearby": 0,
+    "km": 9.9
+   }
+  },
+  "story:landmark:hz-lingyin-temple": {
+   "no": 2,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 16,
+    "len": 24964,
+    "views": 30553,
+    "nearby": 1,
+    "km": 6.8
+   }
+  },
+  "story:landmark:hz-liuhe-pagoda": {
+   "no": 3,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 19,
+    "len": 4635,
+    "views": 8795,
+    "nearby": 5,
+    "km": 7.7
+   }
+  },
+  "story:landmark:hz-yue-fei-temple": {
+   "no": 4,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 10,
+    "len": 4433,
+    "views": 10246,
+    "nearby": 13,
+    "km": 3.4
+   }
+  },
+  "story:landmark:hz-su-causeway": {
+   "no": 5,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 57,
+    "len": 100262,
+    "views": 65170,
+    "nearby": 14,
+    "km": 3.4
+   }
+  },
+  "story:landmark:hz-xiling-seal-society": {
+   "no": 6,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 5,
+    "len": 2727,
+    "views": 443,
+    "nearby": 15,
+    "km": 2.9
+   }
+  },
+  "story:landmark:hz-three-pools-mirroring-the-moon": {
+   "no": 7,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 57,
+    "len": 100262,
+    "views": 65170,
+    "nearby": 7,
+    "km": 3.3
+   }
+  },
+  "story:landmark:hz-leifeng-pagoda": {
+   "no": 8,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 17,
+    "len": 30256,
+    "views": 21133,
+    "nearby": 6,
+    "km": 3.4
+   }
+  },
+  "story:landmark:hz-jingci-temple": {
+   "no": 9,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 8,
+    "len": 3892,
+    "views": 2962,
+    "nearby": 6,
+    "km": 3.6
+   }
+  },
+  "story:landmark:hz-temple-of-the-qian-kings": {
+   "no": 10,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 3,
+    "len": 6655,
+    "views": 1570,
+    "nearby": 5,
+    "km": 1.9
+   }
+  },
+  "story:landmark:hz-hu-qing-yu-tang": {
+   "no": 11,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 7,
+    "len": 3894,
+    "views": 2482,
+    "nearby": 4,
+    "km": 1.9
+   }
+  },
+  "story:landmark:hz-phoenix-mosque": {
+   "no": 12,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 9,
+    "len": 17805,
+    "views": 3965,
+    "nearby": 4,
+    "km": 1.2
+   }
+  },
+  "story:history:hz-event-liangzhu-city-walls": {
+   "no": 13,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 10,
+    "len": 26494,
+    "views": 11897,
+    "nearby": 0,
+    "km": 22.6
+   }
+  },
+  "story:history:hz-event-lingyin-saved": {
+   "no": 14,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 16,
+    "len": 24964,
+    "views": 30553,
+    "nearby": 1,
+    "km": 6.8
+   }
+  },
+  "story:history:hz-event-shanghai-communique-agreed": {
+   "no": 15,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 14,
+    "len": 17805,
+    "views": 18108,
+    "nearby": 4,
+    "km": 4.1
+   }
+  },
+  "story:history:hz-event-yue-fei-reburied": {
+   "no": 16,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 29,
+    "len": 73639,
+    "views": 161594,
+    "nearby": 13,
+    "km": 3.4
+   }
+  },
+  "story:history:hz-event-hong-yi-ordination": {
+   "no": 17,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 10,
+    "len": 19437,
+    "views": 9622,
+    "nearby": 2,
+    "km": 6.5
+   }
+  },
+  "story:history:hz-event-su-shi-dredges-west-lake": {
+   "no": 18,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 43,
+    "len": 38843,
+    "views": 70629,
+    "nearby": 14,
+    "km": 3.4
+   }
+  },
+  "story:history:hz-event-qiantang-bridge-demolished": {
+   "no": 19,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 6,
+    "len": 2911,
+    "views": 1487,
+    "nearby": 3,
+    "km": 7.7
+   }
+  },
+  "story:history:hz-event-1954-constitution-drafted": {
+   "no": 20,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 7,
+    "len": 21153,
+    "views": 5197,
+    "nearby": 15,
+    "km": 2.7
+   }
+  },
+  "story:history:hz-event-wenlan-siku-rescue": {
+   "no": 21,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 4,
+    "len": 2615,
+    "views": 618,
+    "nearby": 15,
+    "km": 2.7
+   }
+  },
+  "story:history:hz-event-leifeng-collapse": {
+   "no": 22,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 17,
+    "len": 30256,
+    "views": 21133,
+    "nearby": 6,
+    "km": 3.4
+   }
+  },
+  "story:history:hz-event-lin-an-becomes-capital": {
+   "no": 23,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 2,
+    "len": 2139,
+    "views": 11408,
+    "nearby": 4,
+    "km": 4.6
+   }
+  },
+  "story:history:hz-event-g20-summit": {
+   "no": 24,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 13,
+    "len": 22520,
+    "views": 12641,
+    "nearby": 0,
+    "km": 7.3
+   }
+  },
+  "story:name:hz-longjing": {
+   "no": 25,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 24,
+    "len": 22312,
+    "views": 70619,
+    "nearby": 0,
+    "km": 7.6
+   }
+  },
+  "story:name:hz-hupao-spring": {
+   "no": 26,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 8,
+    "len": 2966,
+    "views": 3330,
+    "nearby": 2,
+    "km": 6.5
+   }
+  },
+  "story:name:hz-qiantang": {
+   "no": 27,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 33,
+    "len": 31642,
+    "views": 23214,
+    "nearby": 3,
+    "km": 7.7
+   }
+  },
+  "story:name:hz-gongchen-bridge": {
+   "no": 28,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 4,
+    "len": 3462,
+    "views": 1758,
+    "nearby": 1,
+    "km": 7.4
+   }
+  },
+  "story:name:hz-gushan": {
+   "no": 29,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 57,
+    "len": 100262,
+    "views": 65170,
+    "nearby": 15,
+    "km": 2.7
+   }
+  },
+  "story:name:hz-baochu-pagoda": {
+   "no": 30,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 10,
+    "len": 2750,
+    "views": 2237,
+    "nearby": 11,
+    "km": 2.1
+   }
+  },
+  "story:name:hz-bai-causeway": {
+   "no": 31,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 57,
+    "len": 100262,
+    "views": 65170,
+    "nearby": 13,
+    "km": 2.1
+   }
+  },
+  "story:name:hz-broken-bridge": {
+   "no": 32,
+   "rarity": 1,
+   "importance": 1,
+   "xp": 20,
+   "stats": {
+    "langs": 4,
+    "len": 1811,
+    "views": 3442,
+    "nearby": 10,
+    "km": 1.7
+   }
+  },
+  "story:name:hz-wulin": {
+   "no": 33,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 3,
+    "len": 936,
+    "views": 778,
+    "nearby": 0,
+    "km": 1.7
+   }
+  },
+  "story:hidden:hz-hangchow-university": {
+   "no": 34,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 3,
+    "len": 29720,
+    "views": 1253,
+    "nearby": 3,
+    "km": 8.3
+   }
+  },
+  "story:hidden:hz-yu-qian-tomb": {
+   "no": 35,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 14,
+    "len": 4667,
+    "views": 9541,
+    "nearby": 1,
+    "km": 4.8
+   }
+  },
+  "story:hidden:hz-wu-song-tomb": {
+   "no": 36,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 12,
+    "len": 31827,
+    "views": 26089,
+    "nearby": 14,
+    "km": 3.1
+   }
+  },
+  "story:hidden:hz-su-xiaoxiao-tomb": {
+   "no": 37,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 6,
+    "len": 17764,
+    "views": 3782,
+    "nearby": 15,
+    "km": 3.1
+   }
+  },
+  "story:hidden:hz-qiu-jin-tomb": {
+   "no": 38,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 39,
+    "len": 32835,
+    "views": 31609,
+    "nearby": 15,
+    "km": 3
+   }
+  },
+  "story:hidden:hz-lin-bu-tomb": {
+   "no": 39,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 6,
+    "len": 9805,
+    "views": 2211,
+    "nearby": 15,
+    "km": 2.6
+   }
+  },
+  "story:hidden:hz-fuyi-granary": {
+   "no": 40,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 66,
+    "len": 70458,
+    "views": 161054,
+    "nearby": 0,
+    "km": 4.7
+   }
+  },
+  "story:hidden:hz-tiger-cave-kiln": {
+   "no": 41,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 2,
+    "len": 5627,
+    "views": 680,
+    "nearby": 6,
+    "km": 3.8
+   }
+  },
+  "story:hidden:hz-southern-song-ancestral-temple": {
+   "no": 42,
+   "rarity": 1,
+   "importance": 1,
+   "xp": 20,
+   "stats": {
+    "langs": 2,
+    "len": 2139,
+    "views": 11408,
+    "nearby": 4,
+    "km": 2.7
+   }
+  },
+  "story:hidden:hz-hu-xueyan-residence": {
+   "no": 43,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 4,
+    "len": 8739,
+    "views": 2821,
+    "nearby": 3,
+    "km": 2.2
+   }
+  },
+  "story:collection:hz-liangzhu-museum": {
+   "no": 44,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 5,
+    "len": 6253,
+    "views": 1801,
+    "nearby": 0,
+    "km": 19.1
+   }
+  },
+  "story:collection:hz-hangzhou-arts-and-crafts-museum": {
+   "no": 45,
+   "rarity": 5,
+   "importance": 2,
+   "xp": 180,
+   "stats": {
+    "langs": 3,
+    "len": 8632,
+    "views": 734,
+    "nearby": 1,
+    "km": 7.5
+   }
+  },
+  "story:collection:hz-zhejiang-provincial-museum-gushan": {
+   "no": 46,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 8,
+    "len": 6303,
+    "views": 2394,
+    "nearby": 15,
+    "km": 2.6
+   }
+  },
+  "story:collection:hz-china-national-silk-museum": {
+   "no": 47,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 5,
+    "len": 8184,
+    "views": 2378,
+    "nearby": 6,
+    "km": 4.1
+   }
+  },
+  "story:collection:hz-southern-song-guan-kiln-museum": {
+   "no": 48,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 3,
+    "len": 8340,
+    "views": 6975,
+    "nearby": 2,
+    "km": 5.4
+   }
+  }
+ }
+}

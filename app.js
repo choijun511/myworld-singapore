@@ -1,13 +1,13 @@
-// MyWorld · Singapore, a walk-to-collect card game.
+// MyWorld, a walk-to-collect card game for the cities in cities.js.
 // Every story is a card (data/cards.json: rarity 1–5, significance 1–5, xp). Cards wait on the map as
 // face-down card backs; walking (or placing yourself) within DISCOVER_RADIUS collects them through a reveal.
 // Progress lives in this browser and, once Firebase is configured (auth.js), in the player's account.
 
-const SG_BOUNDS = L.latLngBounds([1.15, 103.59], [1.48, 104.1]);
-const ISLAND_VIEW = L.latLngBounds([1.205, 103.6], [1.475, 104.045]);
-const DEFAULT_POS = L.latLng(1.2903, 103.8520); // the Padang
+const CITY_IDS = Object.keys(CITIES);
+const bounds = (id) => L.latLngBounds(CITIES[id].bounds);
+const cityAt = (ll) => CITY_IDS.find((id) => bounds(id).contains(ll));
 const DISCOVER_RADIUS = 200; // metres
-const STORY_FILES = ['landmark', 'name', 'hidden', 'collection'];
+const STORY_FILES = ['landmark', 'history', 'name', 'hidden', 'collection'];
 const TYPES = ['landmark', 'history', 'name', 'hidden', 'collection'];
 const MARKER_W = { 1: 18, 2: 21, 3: 24, 4: 28, 5: 32 }; // card-back marker width by significance
 const NEARBY_ROWS = 30;
@@ -32,11 +32,18 @@ function applyI18n() {
 }
 
 // ---------- state ----------
+let city = 'sg';
+try { city = localStorage.getItem('myworld.city') || city; } catch (e) { /* storage blocked */ }
+const askedCity = new URLSearchParams(location.search).get('city');
+if (CITIES[askedCity]) city = askedCity;
+if (!CITIES[city]) city = 'sg';
+const cityName = (id = city) => (lang === 'zh' ? CITIES[id].zh : CITIES[id].en);
 let me = null;
 let view = 'map';
 let showMore = false;
 let stories = [];
-let cards = {};
+let cards = {}; // every city's cards, by key
+const cityCards = {}; // city id -> keys of its cards
 let total = 0;
 let watchId = null;
 let filter = { rarity: 0, type: 'all' };
@@ -73,11 +80,12 @@ function toast(msg, ms = 2800) {
 // ---------- level ----------
 const xpFor = (level) => Math.round(60 * Math.pow(level - 1, 1.5)); // total xp needed to reach a level
 function levelOf(xp) { let L = 1; while (xpFor(L + 1) <= xp) L++; return L; }
-const totalXP = () => stories.filter(isFound).reduce((n, s) => n + cardOf(s).xp, 0);
+// XP and level count every city; the counters on screen count the current one.
+const totalXP = () => Object.keys(found).reduce((n, k) => n + (cards[k]?.xp || 0), 0);
 
 // ---------- map ----------
-const map = L.map('map', { zoomControl: false, minZoom: 10, maxZoom: 19, maxBounds: SG_BOUNDS.pad(0.25) });
-map.fitBounds(ISLAND_VIEW);
+const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 19, maxBounds: bounds(city).pad(0.25) });
+map.fitBounds(CITIES[city].view);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 const base = L.maplibreGL({
   style: MAP_STYLE,
@@ -120,8 +128,8 @@ function themeMap() {
 document.body.classList.add('map-raw');
 gl.on('load', () => { themeMap(); document.body.classList.remove('map-raw'); });
 
-const meMarker = L.marker(DEFAULT_POS, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [22, 22] }), zIndexOffset: 3000, keyboard: false });
-const ring = L.circle(DEFAULT_POS, { radius: DISCOVER_RADIUS, color: 'currentColor', weight: 2, dashArray: '6 8', fillColor: 'currentColor', fillOpacity: 0.08, className: 'ring', interactive: false });
+const meMarker = L.marker(CITIES[city].start, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [22, 22] }), zIndexOffset: 3000, keyboard: false });
+const ring = L.circle(CITIES[city].start, { radius: DISCOVER_RADIUS, color: 'currentColor', weight: 2, dashArray: '6 8', fillColor: 'currentColor', fillOpacity: 0.08, className: 'ring', interactive: false });
 
 // A cluster takes the colour of the rarest face-down card inside it, so rare finds pull you in.
 const storyCluster = L.markerClusterGroup({
@@ -150,24 +158,29 @@ async function api(params, l = lang) {
 }
 
 // ---------- stories and cards ----------
+// Every city's card values load up front: they are small, and the level counts cards from all cities.
+const cardsReady = Promise.all(CITY_IDS.map((id) =>
+  fetch(`data/${id}/cards.json`).then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} }))
+    .then((d) => { Object.assign(cards, d.cards || {}); cityCards[id] = Object.keys(d.cards || {}); })));
+
+let loadToken = 0;
 async function loadStories() {
-  const [files, cardData] = await Promise.all([
-    Promise.allSettled(STORY_FILES.map((f) => fetch(`data/stories/${f}.json`).then((r) => (r.ok ? r.json() : [])))),
-    fetch('data/cards.json').then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} })),
+  const token = ++loadToken;
+  const id = city;
+  const [files] = await Promise.all([
+    Promise.allSettled(STORY_FILES.map((f) => fetch(`data/${id}/stories/${f}.json`).then((r) => (r.ok ? r.json() : [])))),
+    cardsReady,
   ]);
-  cards = cardData.cards || {};
+  if (token !== loadToken) return;
   const curated = files.flatMap((r) => (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : []));
-  const events = SG_EVENTS.map((e) => ({
-    id: 'event-' + e.title, type: 'history', lat: e.lat, lon: e.lon, year: e.year,
-    title_zh: e.titleZh, title_en: e.title, hook_zh: e.zh, hook_en: e.en,
-    where_zh: e.where, where_en: e.whereEn, wiki_en: e.title,
-  }));
-  stories = [...curated, ...events]
+  stories = curated
     .filter((s) => TYPES.includes(s.type) && Number.isFinite(s.lat) && Number.isFinite(s.lon))
     .map((s) => ({ ...s, key: `story:${s.type}:${s.id}`, ll: L.latLng(s.lat, s.lon) }))
     .sort((a, b) => cardOf(a).no - cardOf(b).no);
   total = stories.length;
-  loadStoryMeta().then(renderAll);
+  if (me) discover();
+  renderAll();
+  loadStoryMeta().then(() => { if (token === loadToken) renderAll(); });
 }
 
 // Card art and zh article titles, 50 English titles per request.
@@ -409,21 +422,24 @@ async function onAuth(u) {
 const SKIP = ['mrt station', 'lrt station', 'bus interchange', 'constituenc', 'planning area', 'subzone', 'schools in', '地铁站', '轻轨站', '选区'];
 const datasets = {};
 async function loadDataset(l) {
-  if (datasets[l]) return datasets[l];
-  const res = await fetch(`data/sg-${l}.json`);
-  if (!res.ok) throw new Error(`data/sg-${l}.json ${res.status}`);
+  const id = `${city}-${l}`;
+  if (datasets[id]) return datasets[id];
+  const res = await fetch(`data/${city}/more-${l}.json`);
+  if (!res.ok) throw new Error(`data/${city}/more-${l}.json ${res.status}`);
   const { pages } = await res.json();
-  datasets[l] = pages
+  datasets[id] = pages
     .filter((p) => !SKIP.some((k) => ((p.c || []).join(' | ') + ' | ' + (p.d || '') + ' | ' + p.t).toLowerCase().includes(k)))
     .map((p) => ({ key: `${l}:${p.id}`, more: true, wikiLang: l, title: p.t, hook: p.d, ll: L.latLng(p.lat, p.lon) }));
-  return datasets[l];
+  return datasets[id];
 }
 
 async function renderMore() {
   moreCluster.clearLayers();
   if (!showMore) { moreCluster.remove(); return; }
   try {
+    const want = city;
     const pages = await loadDataset(lang);
+    if (want !== city || !showMore) return;
     const taken = new Set(stories.flatMap((s) => [s.wiki_en, s.wiki_zh]).filter(Boolean));
     moreCluster.addLayers(pages.filter((p) => !taken.has(p.title)).map((p) =>
       L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="mk-more"></div>', iconSize: [12, 12] }) })
@@ -442,6 +458,40 @@ function renderAll() {
   if (view === 'nearby') renderNearby();
   if (view === 'book') renderBook();
   if (view === 'me') renderMe();
+  if (view === 'cities') renderCities();
+}
+
+// ---------- cities ----------
+function renderCities() {
+  $('#city-list').innerHTML = CITY_IDS.map((id) => {
+    const keys = cityCards[id] || [];
+    const got = keys.filter((k) => k in found).length;
+    return `<button type="button" class="city-row" data-city="${id}" aria-pressed="${id === city}">
+      <span class="city-row-name">${esc(cityName(id))}</span>
+      <span class="city-row-count">${keys.length ? esc(t('book_progress', { f: got, n: keys.length })) : ''}</span>
+      <span class="nrow-bar"><span style="transform: scaleX(${keys.length ? (got / keys.length).toFixed(3) : 0})"></span></span>
+    </button>`;
+  }).join('');
+}
+
+function switchCity(id, { keepView = false, keepWatch = false } = {}) {
+  if (!CITIES[id]) return;
+  if (id !== city) {
+    city = id;
+    try { localStorage.setItem('myworld.city', id); } catch (e) { /* storage blocked */ }
+    if (!keepWatch && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; $('#locate').classList.remove('is-tracking'); }
+    me = null;
+    meMarker.remove();
+    ring.remove();
+    stories = [];
+    total = 0;
+    storyCluster.clearLayers();
+    map.setMaxBounds(bounds(id).pad(0.25));
+    if (!keepView) map.fitBounds(CITIES[id].view, { animate: false });
+    loadStories();
+    renderMore();
+  }
+  if (view === 'cities') go('map');
 }
 
 function renderHud() {
@@ -454,6 +504,7 @@ function renderHud() {
   $('#xp-fill').style.transform = `scaleX(${Math.min(1, (xp - from) / (to - from))})`;
   $('#count-num').textContent = stories.filter(isFound).length;
   $('#count-of').textContent = `/${total}`;
+  $('#city-name').textContent = cityName();
 }
 
 function renderMarkers() {
@@ -520,9 +571,10 @@ function renderMe() {
   $('#me-lv').textContent = L;
   $('#me-name').textContent = window.Cloud?.user?.displayName || t('explorer');
   $('#me-xp').textContent = t('xp_of', { xp: fmtNum(xp), next: fmtNum(xpFor(L + 1)) });
+  const keys = Object.keys(cards);
   $('#rarity-tally').innerHTML = [1, 2, 3, 4, 5].map((r) => {
-    const all = stories.filter((s) => cardOf(s).rarity === r);
-    return `<li class="r${r}"><b>${all.filter(isFound).length}/${all.length}</b>${esc(tierName(r))}</li>`;
+    const all = keys.filter((k) => cards[k].rarity === r);
+    return `<li class="r${r}"><b>${all.filter((k) => k in found).length}/${all.length}</b>${esc(tierName(r))}</li>`;
   }).join('');
   syncNote();
   renderAccount();
@@ -532,7 +584,7 @@ function renderMe() {
 // ---------- views ----------
 function go(name) {
   view = name;
-  ['nearby', 'book', 'me'].forEach((v) => { $('#' + v).hidden = v !== name; });
+  ['nearby', 'book', 'me', 'cities'].forEach((v) => { $('#' + v).hidden = v !== name; });
   document.querySelectorAll('.tabbar [data-go]').forEach((b) => {
     if (b.dataset.go === name || (name === 'me' && b.dataset.go === 'map')) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -540,6 +592,7 @@ function go(name) {
   if (name === 'nearby') renderNearby();
   if (name === 'book') renderBook();
   if (name === 'me') renderMe();
+  if (name === 'cities') renderCities();
 }
 
 document.addEventListener('click', (e) => {
@@ -612,7 +665,7 @@ function valueBlock(c) {
     <ul class="statlist">
       <li>${esc(t('stat_langs', { n: st.langs }))}</li>
       <li>${esc(t('stat_views', { n: fmtNum(st.views) }))}</li>
-      <li>${esc(t('stat_km', { n: st.km }))}</li>
+      <li>${esc(t('stat_km', { n: st.km, c: lang === 'zh' ? CITIES[city].centreZh : CITIES[city].centreEn }))}</li>
       <li>${esc(t('stat_nearby', { n: st.nearby }))}</li>
     </ul><p>${esc(t('value_note'))}</p></section>`;
 }
@@ -747,12 +800,17 @@ $('#locate').addEventListener('click', () => {
     (p) => {
       btn.removeAttribute('aria-busy');
       const ll = L.latLng(p.coords.latitude, p.coords.longitude);
-      if (!SG_BOUNDS.contains(ll)) {
+      const here = cityAt(ll);
+      if (!here) {
         navigator.geolocation.clearWatch(watchId); watchId = null;
         btn.classList.remove('is-tracking');
-        setMe(DEFAULT_POS, { fly: true });
-        toast(t('not_in_sg'), 4200);
+        setMe(L.latLng(CITIES[city].start), { fly: true });
+        toast(t('not_in_city', { c: cityName(), p: lang === 'zh' ? CITIES[city].startZh : CITIES[city].startEn }), 4200);
         return;
+      }
+      if (here !== city) {
+        switchCity(here, { keepView: true, keepWatch: true });
+        toast(t('in_city', { c: cityName() }));
       }
       btn.classList.add('is-tracking');
       setMe(ll, { fly: first });
@@ -765,7 +823,7 @@ $('#locate').addEventListener('click', () => {
 });
 
 map.on('click', (e) => {
-  if (!SG_BOUNDS.contains(e.latlng)) return toast(t('only_sg'));
+  if (!bounds(city).contains(e.latlng)) return toast(t('only_city', { c: cityName() }));
   if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; $('#locate').classList.remove('is-tracking'); }
   setMe(e.latlng);
 });
@@ -826,7 +884,13 @@ $('#coach-ok').addEventListener('click', () => {
   try { localStorage.setItem('myworld.coach', '1'); } catch (e) { /* storage blocked */ }
 });
 
+$('#city-btn').addEventListener('click', () => go('cities'));
+$('#cities').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-city]');
+  if (b) switchCity(b.dataset.city);
+});
+
 applyI18n();
 renderHud();
-loadStories().then(renderAll);
+loadStories();
 if (window.Cloud?.enabled) Cloud.ready.then((ok) => { if (ok) Cloud.onChange(onAuth); else renderAccount(); });
