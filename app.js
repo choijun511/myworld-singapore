@@ -411,8 +411,19 @@ async function runReveal() {
   revealing = false;
   const after = levelOf(totalXP());
   if (queue.levelFrom != null && after > queue.levelFrom) toast(t('level_up', { n: after }), 3600);
+  else nudgeSignIn();
   queue.levelFrom = null;
   renderAll();
+}
+
+// Once, after the third card, suggest signing in so the cards are not tied to this phone.
+function nudgeSignIn() {
+  if (!window.Cloud?.enabled || Cloud.user || Object.keys(found).length < 3) return;
+  try {
+    if (localStorage.getItem('myworld.nudged')) return;
+    localStorage.setItem('myworld.nudged', '1');
+  } catch (e) { return; }
+  toast(t('nudge_sign_in'), 5200);
 }
 
 function stageFx(stage, cls) {
@@ -442,44 +453,87 @@ function burst(box, n) {
 
 // ---------- persistence ----------
 let saveTimer = null;
-function persist() {
+// replace: overwrite the cloud copy instead of merging into it (start over).
+function persist({ replace = false } = {}) {
   saveLocal();
   if (!window.Cloud?.user) return;
   clearTimeout(saveTimer);
+  setSync('syncing');
   saveTimer = setTimeout(() => {
-    Cloud.save(found).then(syncNote).catch((e) => { $('#sync-note').textContent = t('sync_failed', { e: e.message }); });
-  }, 800);
+    Cloud.save(found, { replace }).then(() => setSync('synced')).catch((e) => setSync('failed', e));
+  }, replace ? 0 : 800);
+}
+
+// Sync state shown on the account card: idle | syncing | synced | failed.
+let sync = { state: 'idle', e: null };
+function setSync(state, e = null) {
+  sync = { state, e };
+  syncNote();
 }
 
 function syncNote() {
+  const el = $('#sync-note');
+  if (!el) return;
   const u = window.Cloud?.user;
-  $('#sync-note').textContent = u ? t('synced', { name: u.displayName || u.email || '' }) : t(window.Cloud?.enabled ? 'local_only' : 'local_device');
+  let text;
+  if (!window.Cloud?.enabled) text = t('local_device');
+  else if (!u) text = t(Cloud.inAppBrowser ? 'in_app_browser' : 'local_only');
+  else if (sync.state === 'syncing') text = t('syncing');
+  else if (sync.state === 'failed') text = t('sync_failed', { e: sync.e?.code || sync.e?.message || '' });
+  else text = t('synced_n', { n: Object.keys(found).length });
+  el.textContent = text;
+  el.dataset.state = u ? sync.state : 'local';
 }
 
+const GOOGLE_G = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+
 function renderAccount() {
-  const btn = $('#account');
-  if (!window.Cloud?.enabled) { btn.hidden = true; return; }
-  btn.hidden = false;
-  btn.textContent = Cloud.user ? t('sign_out') : t('sign_in');
-  btn.className = Cloud.user ? 'btn btn--ghost' : 'btn';
+  const box = $('#account-box');
+  if (!window.Cloud?.enabled) { box.hidden = true; return; }
+  box.hidden = false;
+  const u = Cloud.user;
+  if (u) {
+    const initial = esc((u.displayName || u.email || '?').trim().charAt(0).toUpperCase());
+    const avatar = u.photoURL
+      ? `<img class="acct-avatar" src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+      : `<span class="acct-avatar acct-avatar--letter">${initial}</span>`;
+    box.innerHTML = `<div class="acct-user">${avatar}
+        <div class="acct-who"><p class="acct-name">${esc(u.displayName || t('explorer'))}</p><p class="acct-mail">${esc(u.email || '')}</p></div>
+      </div>
+      <p class="acct-sync" id="sync-note"></p>
+      <button type="button" class="btn btn--ghost btn--small" id="account" data-act="out">${esc(t('sign_out'))}</button>`;
+  } else {
+    box.innerHTML = `<p class="acct-pitch">${esc(t('sign_in_pitch'))}</p>
+      <button type="button" class="btn-google" id="account" data-act="in">${GOOGLE_G}<span>${esc(t('sign_in'))}</span></button>
+      <p class="acct-sync" id="sync-note"></p>`;
+  }
+  syncNote();
 }
 
 async function onAuth(u) {
   renderAccount();
   renderHud();
-  if (!u) { syncNote(); return; }
-  $('#sync-note').textContent = t('syncing');
+  if (!u) { setSync('idle'); return; }
+  setSync('syncing');
   try {
     const remote = await Cloud.load();
+    const before = Object.keys(found).length;
+    const localOnly = Object.keys(found).filter((k) => !(k in remote)).length;
     for (const [k, v] of Object.entries(remote)) found[k] = found[k] ? Math.min(found[k], v) : v;
     saveLocal();
     await Cloud.save(found);
-    syncNote();
+    setSync('synced');
     renderAll();
+    const added = Object.keys(found).length - before;
+    if (justSignedIn) {
+      justSignedIn = false;
+      toast(t('signed_in', { name: u.displayName || u.email || '' }) + (localOnly ? t('merged_local', { n: localOnly }) : '') + (added ? t('merged_cloud', { n: added }) : ''), 4200);
+    }
   } catch (e) {
-    $('#sync-note').textContent = t('sync_failed', { e: e.message });
+    setSync('failed', e);
   }
 }
+let justSignedIn = false;
 
 // ---------- "more" layer ----------
 const SKIP = ['mrt station', 'lrt station', 'bus interchange', 'constituenc', 'planning area', 'subzone', 'schools in', '地铁站', '轻轨站', '选区'];
@@ -958,22 +1012,33 @@ function renderReset(asking) {
   $('#reset-no').addEventListener('click', () => renderReset(false));
   $('#reset-yes').addEventListener('click', () => {
     found = {};
-    persist();
+    persist({ replace: true });
     renderAll();
     renderReset(false);
   });
   $('#reset-no').focus();
 }
 
-$('#account').addEventListener('click', async () => {
-  const btn = $('#account');
+$('#account-box').addEventListener('click', async (e) => {
+  const btn = e.target.closest('#account');
+  if (!btn) return;
   btn.disabled = true;
   try {
-    if (Cloud.user) await Cloud.signOut(); else await Cloud.signIn();
-  } catch (e) {
-    toast(t('sign_in_failed', { e: e.code || e.message }), 4200);
+    if (btn.dataset.act === 'out') {
+      await Cloud.signOut();
+      toast(t('signed_out'));
+    } else {
+      justSignedIn = true;
+      await Cloud.signIn();
+    }
+  } catch (err) {
+    justSignedIn = false;
+    const code = (err.code || '').replace(/^auth\//, '');
+    if (code === 'popup-closed-by-user' || code === 'cancelled-popup-request') return;
+    const known = { 'in-app-browser': 'in_app_browser', unreachable: 'auth_unreachable', 'network-request-failed': 'auth_unreachable', 'unauthorized-domain': 'auth_domain' };
+    toast(known[code] ? t(known[code]) : t('sign_in_failed', { e: code || err.message }), 5200);
   } finally {
-    btn.disabled = false;
+    if (btn.isConnected) btn.disabled = false;
   }
 });
 
