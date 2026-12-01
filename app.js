@@ -46,7 +46,7 @@ let cards = {}; // every city's cards, by key
 const cityCards = {}; // city id -> keys of its cards
 let total = 0;
 let watchId = null;
-let filter = { rarity: 0, type: 'all' };
+let filter = { rarity: 0, type: 'all', own: 'all' };
 let found = readLocal(); // { cardKey: ms collected }
 
 function readLocal() {
@@ -637,10 +637,17 @@ function renderBook() {
   const tc = $('#type-chips');
   tc.innerHTML = ['all', ...TYPES].map((ty) =>
     `<button type="button" data-type="${ty}" aria-pressed="${filter.type === ty}">${esc(ty === 'all' ? t('t_all') : typeName(ty))}</button>`).join('');
-  const shown = stories.filter((s) => (!filter.rarity || cardOf(s).rarity === filter.rarity) && (filter.type === 'all' || s.type === filter.type));
+  const got = stories.filter(isFound).length;
+  $('#own-seg').innerHTML = [['all', 'own_all', total], ['got', 'own_got', got], ['left', 'own_left', total - got]]
+    .map(([k, key, n]) => `<button type="button" data-own="${k}" aria-pressed="${filter.own === k}">${esc(t(key))} ${n}</button>`).join('');
+  // Collected cards come first; each group keeps card-number order.
+  const shown = stories
+    .filter((s) => (!filter.rarity || cardOf(s).rarity === filter.rarity) && (filter.type === 'all' || s.type === filter.type)
+      && (filter.own === 'all' || (filter.own === 'got') === isFound(s)))
+    .sort((a, b) => isFound(b) - isFound(a) || cardOf(a).no - cardOf(b).no);
   $('#book-grid').innerHTML = shown.length
     ? shown.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-label="${esc(isFound(s) ? L10N(s).title : t('unknown'))}">${cardHTML(s, { mini: true })}</button>`).join('')
-    : `<p class="empty">${esc(t('book_empty'))}</p>`;
+    : `<p class="empty">${esc(t(filter.own === 'got' && !got ? 'book_empty_got' : 'book_empty'))}</p>`;
 }
 
 function renderMe() {
@@ -679,6 +686,8 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close]')) { go('map'); return; }
   const chipR = e.target.closest('[data-rarity]');
   if (chipR) { filter.rarity = +chipR.dataset.rarity; renderBook(); return; }
+  const own = e.target.closest('[data-own]');
+  if (own) { filter.own = own.dataset.own; renderBook(); $('#book-grid').scrollTop = 0; return; }
   const chipT = e.target.closest('[data-type]');
   if (chipT) { filter.type = chipT.dataset.type; renderBook(); return; }
   const keyed = e.target.closest('[data-key]');

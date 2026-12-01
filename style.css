@@ -190,6 +190,8 @@ img { max-width: 100%; display: block; }
 .book { position: fixed; inset: 0; z-index: 600; display: flex; flex-direction: column; padding-top: var(--safe-t); background: var(--c-paper); animation: fade-up 320ms var(--ease); }
 @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
 .book-progress { font-weight: 800; color: var(--c-ink-2); }
+.book-own { padding: 0 20px 12px; }
+.book-own .seg button { font-variant-numeric: tabular-nums; }
 .chips { display: flex; gap: 8px; padding: 0 20px 10px; overflow-x: auto; scrollbar-width: none; }
 .chips button { flex-shrink: 0; min-height: 38px; padding: 0 14px; border: 2px solid var(--c-line); border-radius: 999px; background: var(--c-white); font-weight: 800; font-size: 14px; color: var(--c-ink-2); white-space: nowrap; }
 .chips button[aria-pressed="true"] { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-white); }
@@ -363,7 +365,7 @@ img { max-width: 100%; display: block; }
 /* ---------- larger screens ---------- */
 @media (min-width: 900px) {
   .sheet { left: 16px; right: auto; top: calc(88px + var(--safe-t)); bottom: calc(var(--tabbar-h) + 28px); width: 420px; max-height: none; border-radius: 28px; padding-bottom: 0; box-shadow: 0 6px 0 var(--c-shadow), 0 16px 40px var(--c-shadow); animation: fade-up 300ms var(--ease); }
-  .book-head, .chips, .book-grid { width: 100%; max-width: 1120px; margin-inline: auto; }
+  .book-head, .book-own, .chips, .book-grid { width: 100%; max-width: 1120px; margin-inline: auto; }
   .book-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
   .viewer-scroll { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 560px); justify-content: center; align-items: start; gap: 40px; padding-top: 72px; }
   .viewer-card { position: sticky; top: 72px; width: 100%; margin: 0; }
