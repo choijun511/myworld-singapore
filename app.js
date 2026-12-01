@@ -280,6 +280,7 @@ async function runReveal() {
   const box = $('#reveal');
   const stage = $('#reveal-stage');
   const btn = $('#reveal-btn');
+  const more = $('#reveal-more');
   const totalCount = queue.length;
   let index = 0;
   box.hidden = false;
@@ -293,6 +294,8 @@ async function runReveal() {
     stage.innerHTML = cardHTML(s, { back: true, rarity: 1 });
     $('#reveal-title').textContent = t('new_card');
     $('#reveal-sub').textContent = '';
+    $('#reveal-hook').textContent = '';
+    more.hidden = true;
     btn.hidden = true;
     void box.offsetWidth;
     box.classList.add('is-in');
@@ -325,13 +328,18 @@ async function runReveal() {
     burst(box, 10 + c.rarity * 6);
     $('#reveal-title').textContent = c.rarity >= 3 ? t('new_rare', { r: tierName(c.rarity) }) : L10N(s).title;
     $('#reveal-sub').textContent = t('xp_gain', { xp: c.xp });
+    $('#reveal-hook').textContent = L10N(s).story || '';
     tiltable(stage);
     await sleep(400);
+    more.textContent = t('read_story');
+    more.hidden = false;
+    more.onclick = () => openCard(s, { fromReveal: true });
     btn.textContent = queue.length ? t('next_card', { i: index + 1, n: totalCount }) : t('collect');
     await new Promise((resolve) => btn.addEventListener('click', resolve, { once: true }));
   }
   box.hidden = true;
   box.classList.remove('is-in', 'is-open');
+  more.onclick = null;
   revealing = false;
   const after = levelOf(totalXP());
   if (queue.levelFrom != null && after > queue.levelFrom) toast(t('level_up', { n: after }), 3600);
@@ -609,8 +617,9 @@ function valueBlock(c) {
     </ul><p>${esc(t('value_note'))}</p></section>`;
 }
 
-function showViewer(cardMarkup, storyMarkup, flipIn) {
+function showViewer(cardMarkup, storyMarkup, flipIn, onTop = false) {
   const v = $('#viewer');
+  v.classList.toggle('viewer--top', onTop);
   $('#viewer-card').innerHTML = cardMarkup;
   $('#viewer-story').innerHTML = storyMarkup;
   v.hidden = false;
@@ -624,16 +633,21 @@ function showViewer(cardMarkup, storyMarkup, flipIn) {
   $('#viewer-close').focus({ preventScroll: true });
 }
 
-function openCard(s) {
+const mapBtn = (s) => `<button type="button" class="btn btn--ghost btn--small" data-fly="${esc(s.key)}">${esc(t('show_on_map'))}</button>`;
+
+function openCard(s, { fromReveal = false } = {}) {
   const c = cardOf(s);
   if (!isFound(s)) {
     ++detailToken;
     const d = me ? me.distanceTo(s.ll) : null;
+    const clue = L10N(s).hook;
     showViewer(cardHTML(s, { back: true }), `
       <div class="vs-meta r${c.rarity}"><span class="pill">${esc(tierName(c.rarity))}</span><span class="pill">${esc(typeName(s.type))}</span></div>
       <h2>${esc(t('unknown'))}</h2>
+      ${clue ? `<section class="vs-why"><h3>${esc(t('clue'))}</h3><p>${esc(clue)}</p></section>` : ''}
       ${d != null ? `<p class="locked-big r${c.rarity}">${esc(fmtDist(d))}</p>` : ''}
-      <p>${esc(t('locked_hint'))}${d != null ? '，' + esc(t('locked_dist', { d: fmtDist(d) })) : ''}</p>
+      <p>${esc(t('locked_hint'))}</p>
+      <div>${mapBtn(s)}</div>
       ${valueBlock(c)}`, false);
     return;
   }
@@ -650,10 +664,11 @@ function openCard(s) {
     <h2>${esc(title)}</h2>
     ${hook ? `<section class="vs-why"><h3>${esc(t('why'))}</h3><p>${esc(story || hook)}</p></section>` : ''}
     ${where ? `<p>${esc(t('where', { w: where }))}</p>` : ''}
+    ${fromReveal ? '' : `<div>${mapBtn(s)}</div>`}
     ${highlights ? `<section class="vs-block"><h3>${esc(t('highlights'))}</h3><ol class="hl">${highlights}</ol></section>` : ''}
-    ${valueBlock(c)}
     <section class="vs-block wiki"><h3>${esc(t('further'))}</h3><div class="skel"></div><div class="skel"></div></section>
-    <p class="vs-foot">${esc(t('found_on', { d: when }))}${s.source ? '<br>' + esc(t('source', { s: s.source })) : ''}</p>`, true);
+    ${valueBlock(c)}
+    <p class="vs-foot">${esc(t('found_on', { d: when }))}${s.source ? '<br>' + esc(t('source', { s: s.source })) : ''}</p>`, true, fromReveal);
   const wiki = lang === 'zh' && s.wiki_zh ? { l: 'zh', title: s.wiki_zh } : s.wiki_en ? { l: 'en', title: s.wiki_en } : null;
   loadWiki(wiki, 2);
 }
@@ -694,7 +709,16 @@ async function loadWiki(wiki, introParas) {
 }
 
 $('#viewer-close').addEventListener('click', () => { $('#viewer').hidden = true; });
-$('#viewer').addEventListener('click', (e) => { if (e.target.classList.contains('viewer-scroll')) $('#viewer').hidden = true; });
+$('#viewer').addEventListener('click', (e) => {
+  if (e.target.classList.contains('viewer-scroll')) { $('#viewer').hidden = true; return; }
+  const fly = e.target.closest('[data-fly]');
+  if (fly) {
+    const s = byKey(fly.dataset.fly);
+    $('#viewer').hidden = true;
+    go('map');
+    if (s) map.flyTo(s.ll, 17);
+  }
+});
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!$('#viewer').hidden) $('#viewer').hidden = true;
