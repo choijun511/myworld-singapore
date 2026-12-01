@@ -178,6 +178,8 @@ async function loadStories() {
     .map((s) => ({ ...s, key: `story:${s.type}:${s.id}`, ll: L.latLng(s.lat, s.lon) }))
     .sort((a, b) => cardOf(a).no - cardOf(b).no);
   total = stories.length;
+  pickPreviews();
+  announcePreviews();
   if (me) discover();
   renderAll();
   loadStoryMeta().then(() => { if (token === loadToken) renderAll(); });
@@ -216,15 +218,46 @@ const glyph = (s) => (s.type === 'history' ? String(s.year) : ({ landmark: '★'
 const starRow = (n, cls = 'tc-stars') => `<span class="${cls}" role="img" aria-label="${esc(t('importance'))} ${n}/5">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
 const gems = (r) => `<span class="tc-gems" aria-hidden="true">${'◆'.repeat(r)}<span class="off">${'◆'.repeat(5 - r)}</span></span>`;
 
+// ---------- today's previews ----------
+// Each day every city turns a few uncollected cards face up, so you can see what you would be walking to.
+// A preview is not a collected card: it earns no XP and stays face down in the card book.
+const PEEK_COUNT = 3;
+function seeded(str) {
+  let h = 2166136261;
+  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+}
+const today = () => new Date().toISOString().slice(0, 10);
+let peekSet = new Set();
+function pickPreviews() {
+  const rand = seeded(`${today()}:${city}`);
+  const pool = stories.filter((s) => !isFound(s)).map((s) => ({ s, k: rand() })).sort((a, b) => a.k - b.k).map((x) => x.s);
+  // One of them is epic or legendary when the city still has one waiting: that is the lure.
+  const rare = pool.find((s) => cardOf(s).rarity >= 4);
+  const picks = rare ? [rare, ...pool.filter((s) => s !== rare)] : pool;
+  peekSet = new Set(picks.slice(0, PEEK_COUNT).map((s) => s.key));
+}
+const isPeek = (s) => !isFound(s) && peekSet.has(s.key);
+function announcePreviews() {
+  const mark = `${today()}:${city}`;
+  let seen = '';
+  try { seen = localStorage.getItem('myworld.peek') || ''; } catch (e) { /* storage blocked */ }
+  if (!peekSet.size || seen === mark) return;
+  try { localStorage.setItem('myworld.peek', mark); } catch (e) { /* storage blocked */ }
+  setTimeout(() => toast(t('peek_toast', { n: peekSet.size }), 4200), 1200);
+}
+
 // A trading card: a front and a back in one flipping element. `back` shows it face down.
 function cardHTML(s, { mini = false, back = !isFound(s), rarity } = {}) {
   const c = cardOf(s);
   const r = rarity || c.rarity;
   const { title, hook } = L10N(s);
   const art = s.thumb ? `<img src="${esc(s.thumb)}" alt="" loading="lazy" width="400" height="300">` : `<span class="tc-glyph" aria-hidden="true">${esc(glyph(s))}</span>`;
-  return `<div class="tcard r${r}${mini ? ' tcard--mini' : ''}${back ? ' is-back' : ''}">
+  const peek = !back && isPeek(s);
+  return `<div class="tcard r${r}${mini ? ' tcard--mini' : ''}${back ? ' is-back' : ''}${peek ? ' is-peek' : ''}">
     <div class="tcard-inner">
       <div class="tcard-face tcard-front">
+        ${peek ? `<span class="tc-peek">${esc(t('peek_badge'))}</span>` : ''}
         <div class="tc-top"><span class="tc-type">${esc(typeName(s.type))}</span>${starRow(c.importance)}</div>
         <div class="tc-art">${art}</div>
         <div class="tc-name">${esc(title)}</div>
@@ -261,6 +294,7 @@ function tiltable(el) {
   el.addEventListener('pointermove', move);
   el.addEventListener('pointerleave', leave);
   el.addEventListener('pointerup', leave);
+  el.addEventListener('pointercancel', leave); // a swipe that turns into a scroll
 }
 
 // ---------- discovery and the reveal ----------
@@ -301,32 +335,52 @@ async function runReveal() {
     const s = queue.shift();
     index++;
     const c = cardOf(s);
-    // 1. a plain card back drops in
+    // 1. a plain card back drops in above a row of five rarity gems
     setRevealRarity(1);
-    box.classList.remove('is-open', 'is-in');
+    box.classList.remove('is-open', 'is-in', 'is-lock', 'is-shake');
+    box.scrollTop = 0;
     stage.innerHTML = cardHTML(s, { back: true, rarity: 1 });
     $('#reveal-title').textContent = t('new_card');
-    $('#reveal-sub').textContent = '';
+    const sub = $('#reveal-sub');
+    sub.innerHTML = `<span class="ladder" aria-hidden="true">${[1, 2, 3, 4, 5].map((r) => `<i class="gem r${r}"></i>`).join('')}</span><span class="ladder-label"></span>`;
+    const gemEls = sub.querySelectorAll('.gem');
+    const label = sub.querySelector('.ladder-label');
     $('#reveal-hook').textContent = '';
     more.hidden = true;
     btn.hidden = true;
     void box.offsetWidth;
     box.classList.add('is-in');
-    await sleep(700);
-    // 2. the back climbs tier by tier up to its real rarity
+    await sleep(650);
+    // 2. the gems light one by one, quicker each step, and the back takes each tier's colour
     const card = stage.querySelector('.tcard');
-    for (let r = 2; r <= c.rarity; r++) {
-      box.classList.remove('is-charge');
-      void box.offsetWidth;
+    const STEP = [0, 460, 400, 340, 300];
+    for (let r = 1; r <= c.rarity; r++) {
       setRevealRarity(r);
-      box.classList.add('is-charge');
       card.className = `tcard r${r} is-back`;
       card.querySelector('.tc-tier').textContent = tierName(r);
-      $('#reveal-title').textContent = r >= 3 ? t('new_rare', { r: tierName(r) }) : t('new_card');
-      await sleep(r >= 4 ? 620 : 480);
+      gemEls[r - 1].classList.add('on');
+      label.textContent = tierName(r);
+      label.className = 'ladder-label';
+      void label.offsetWidth;
+      label.classList.add('is-step');
+      if (r > 1) {
+        stageFx(stage, 'pulse');
+        stageFx(stage, 'stage-flash');
+        box.classList.remove('is-charge');
+        void box.offsetWidth;
+        box.classList.add('is-charge');
+      }
+      await sleep(r === c.rarity ? 260 : STEP[r]);
     }
-    // 3. wait for a tap to flip
-    $('#reveal-sub').textContent = t('tap_flip');
+    // 3. lock in on the real tier: a bigger pulse, and a shake for epic and legendary
+    box.classList.remove('is-charge');
+    box.classList.add('is-lock');
+    if (c.rarity >= 4) box.classList.add('is-shake');
+    stageFx(stage, 'pulse pulse--big');
+    label.className = 'ladder-label is-final';
+    $('#reveal-title').textContent = c.rarity >= 3 ? t('new_rare', { r: tierName(c.rarity) }) : t('new_card');
+    await sleep(c.rarity >= 4 ? 700 : 420);
+    // 4. wait for a tap to flip
     btn.hidden = false;
     btn.textContent = t('tap_flip');
     await new Promise((resolve) => {
@@ -335,13 +389,14 @@ async function runReveal() {
       btn.addEventListener('click', go);
       btn.focus({ preventScroll: true });
     });
-    // 4. flip, flash and burst
+    // 5. flip, flash and burst
     card.classList.remove('is-back');
     box.classList.add('is-open');
     burst(box, 10 + c.rarity * 6);
     $('#reveal-title').textContent = c.rarity >= 3 ? t('new_rare', { r: tierName(c.rarity) }) : L10N(s).title;
     $('#reveal-sub').textContent = t('xp_gain', { xp: c.xp });
     $('#reveal-hook').textContent = L10N(s).story || '';
+    stageFx(stage, 'pulse pulse--big');
     tiltable(stage);
     await sleep(400);
     more.textContent = t('read_story');
@@ -358,6 +413,14 @@ async function runReveal() {
   if (queue.levelFrom != null && after > queue.levelFrom) toast(t('level_up', { n: after }), 3600);
   queue.levelFrom = null;
   renderAll();
+}
+
+function stageFx(stage, cls) {
+  if (reduceMotion.matches) return;
+  const el = document.createElement('div');
+  el.className = cls;
+  stage.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
 }
 
 function burst(box, n) {
@@ -516,30 +579,45 @@ function renderMarkers() {
     if (f) {
       size = [32, 32];
       html = `<div class="mk r${c.rarity}"><div class="mk-found">${s.thumb ? `<img src="${esc(s.thumb)}" alt="">` : esc(glyph(s)).slice(0, 2)}</div></div>`;
+    } else if (isPeek(s)) {
+      size = [40, 54];
+      html = `<div class="mk mk--peek r${c.rarity}"><div class="mk-peek">${s.thumb ? `<img src="${esc(s.thumb)}" alt="">` : `<b>${esc(glyph(s)).slice(0, 4)}</b>`}<span>${esc(t('peek_badge'))}</span></div></div>`;
     } else {
       const w = MARKER_W[c.importance];
       size = [w, Math.round(w * 1.36)];
       html = `<div class="mk r${c.rarity}"><div class="mk-back">?</div></div>`;
     }
-    const tip = f ? esc(L10N(s).title) : `${esc(tierName(c.rarity))} ${'★'.repeat(c.importance)}`;
-    return L.marker(s.ll, { icon: L.divIcon({ className: '', html, iconSize: size }), found: f, rarity: c.rarity, zIndexOffset: f ? 0 : c.rarity * 100 })
+    const peek = isPeek(s);
+    const tip = f || peek ? esc(L10N(s).title) : `${esc(tierName(c.rarity))} ${'★'.repeat(c.importance)}`;
+    return L.marker(s.ll, { icon: L.divIcon({ className: '', html, iconSize: size }), found: f, rarity: c.rarity, zIndexOffset: f ? 0 : peek ? 1000 : c.rarity * 100 })
       .bindTooltip(tip, { className: 'tip', direction: 'top', offset: [0, -size[1] / 2] })
       .on('click', () => openCard(s));
   }));
 }
 
+function peekSection() {
+  const peeks = stories.filter(isPeek);
+  if (!peeks.length) return '';
+  return `<section class="peek-block">
+    <h3>${esc(t('peek_title'))}</h3>
+    <p>${esc(t('peek_note'))}</p>
+    <div class="peek-row">${peeks.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-label="${esc(L10N(s).title)}">${cardHTML(s, { mini: true, back: false })}${me ? `<span class="peek-dist">${esc(fmtDist(me.distanceTo(s.ll)))}</span>` : ''}</button>`).join('')}</div>
+  </section>`;
+}
+
 function renderNearby() {
   const list = $('#nearby-list');
-  if (!me) { list.innerHTML = `<p class="empty">${esc(t('need_pos'))}</p>`; return; }
+  const head = peekSection();
+  if (!me) { list.innerHTML = `${head}<p class="empty">${esc(t('need_pos'))}</p>`; return; }
   const locked = stories.filter((s) => !isFound(s)).map((s) => ({ s, d: me.distanceTo(s.ll) })).sort((a, b) => a.d - b.d);
   if (!locked.length) { list.innerHTML = `<p class="empty">${esc(t('nearby_empty'))}</p>`; return; }
-  list.innerHTML = locked.slice(0, NEARBY_ROWS).map(({ s, d }) => {
+  list.innerHTML = head + locked.slice(0, NEARBY_ROWS).map(({ s, d }) => {
     const c = cardOf(s);
     const near = Math.max(0.04, Math.min(1, DISCOVER_RADIUS / d));
     return `<button type="button" class="nrow r${c.rarity}" data-key="${esc(s.key)}">
-      ${cardHTML(s, { mini: true, back: true })}
+      ${cardHTML(s, { mini: true, back: !isPeek(s) })}
       <span>
-        <span class="nrow-title">${esc(t('nearby_row', { r: tierName(c.rarity), c: typeName(s.type) }))}</span>
+        <span class="nrow-title">${esc(isPeek(s) ? L10N(s).title : t('nearby_row', { r: tierName(c.rarity), c: typeName(s.type) }))}</span>
         <span class="nrow-sub">${starRow(c.importance, 'stars')} ${esc(t('meters_left', { d: fmtDist(Math.max(0, d - DISCOVER_RADIUS)) }))}</span>
         <span class="nrow-bar"><span style="transform: scaleX(${near.toFixed(3)})"></span></span>
       </span>
@@ -690,6 +768,20 @@ const mapBtn = (s) => `<button type="button" class="btn btn--ghost btn--small" d
 
 function openCard(s, { fromReveal = false } = {}) {
   const c = cardOf(s);
+  if (isPeek(s)) {
+    const d = me ? me.distanceTo(s.ll) : null;
+    const { title, hook, story, where } = L10N(s);
+    showViewer(cardHTML(s, { back: false }), `
+      <div class="peek-banner r${c.rarity}"><b>${esc(t('peek_title'))}</b><p>${esc(t('peek_note'))}</p>${d != null ? `<p class="peek-banner-dist">${esc(t('locked_dist', { d: fmtDist(d) }))}</p>` : ''}</div>
+      <div class="vs-meta r${c.rarity}"><span class="pill">${esc(tierName(c.rarity))}</span><span class="pill">${esc(typeName(s.type))}${s.year ? ' ' + s.year : ''}</span><span class="pill">+${c.xp} XP</span></div>
+      <h2>${esc(title)}</h2>
+      ${hook || story ? `<section class="vs-why"><h3>${esc(t('why'))}</h3><p>${esc(story || hook)}</p></section>` : ''}
+      ${where ? `<p>${esc(t('where', { w: where }))}</p>` : ''}
+      <div>${mapBtn(s)}</div>
+      ${valueBlock(c)}`, true);
+    ++detailToken;
+    return;
+  }
   if (!isFound(s)) {
     ++detailToken;
     const d = me ? me.distanceTo(s.ll) : null;
@@ -789,10 +881,15 @@ function setMe(ll, { fly = false } = {}) {
   renderAll();
 }
 
-$('#locate').addEventListener('click', () => {
+// Cards are collected only where you really are. Placing yourself by tapping the map works on a
+// local development server, for testing, and nowhere else.
+const DEV = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const cityList = () => CITY_IDS.map((id) => cityName(id)).join(lang === 'zh' ? '、' : ', ');
+
+function startLocate({ quiet = false } = {}) {
   const btn = $('#locate');
-  if (!navigator.geolocation) return toast(t('no_geo'));
-  toast(t('locating'));
+  if (!navigator.geolocation) return toast(t('no_geo'), 4200);
+  if (!quiet) toast(t('locating'));
   btn.setAttribute('aria-busy', 'true');
   if (watchId != null) navigator.geolocation.clearWatch(watchId);
   let first = true;
@@ -804,8 +901,7 @@ $('#locate').addEventListener('click', () => {
       if (!here) {
         navigator.geolocation.clearWatch(watchId); watchId = null;
         btn.classList.remove('is-tracking');
-        setMe(L.latLng(CITIES[city].start), { fly: true });
-        toast(t('not_in_city', { c: cityName(), p: lang === 'zh' ? CITIES[city].startZh : CITIES[city].startEn }), 4200);
+        toast(t('not_in_city', { list: cityList() }), 6000);
         return;
       }
       if (here !== city) {
@@ -817,12 +913,19 @@ $('#locate').addEventListener('click', () => {
       if (first) toast(t('tracking'));
       first = false;
     },
-    () => { btn.removeAttribute('aria-busy'); toast(t('geo_failed'), 4200); },
+    (err) => {
+      btn.removeAttribute('aria-busy');
+      if (!quiet || err.code !== err.PERMISSION_DENIED) toast(t(err.code === err.PERMISSION_DENIED ? 'geo_denied' : 'geo_failed'), 5000);
+    },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 },
   );
-});
+}
+$('#locate').addEventListener('click', () => startLocate());
+// If location was allowed before, start following right away.
+navigator.permissions?.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') startLocate({ quiet: true }); }).catch(() => {});
 
 map.on('click', (e) => {
+  if (!DEV) return;
   if (!bounds(city).contains(e.latlng)) return toast(t('only_city', { c: cityName() }));
   if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; $('#locate').classList.remove('is-tracking'); }
   setMe(e.latlng);

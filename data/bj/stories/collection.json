@@ -1,0 +1,265 @@
+[
+ {
+  "id": "bj-palace-museum",
+  "type": "collection",
+  "title_zh": "故宫博物院",
+  "title_en": "Palace Museum",
+  "year": 1925,
+  "lat": 39.91694444,
+  "lon": 116.39083333,
+  "hook_zh": "1925年开馆，因为末代皇帝前一年才被赶出宫",
+  "hook_en": "It opened in 1925 because the last emperor had been thrown out only the year before",
+  "story_zh": "故宫博物院设在1406至1420年建成的紫禁城里，现存建筑980座。溥仪1912年退位后仍住在内廷，1924年被逐出宫，博物院于1925年10月10日成立。1933年起为躲避日军，精品装成13491箱南迁，其中2972箱后来运往台湾，成了台北故宫的核心；8000多箱回到北京，还有2221箱至今存放在南京博物院。现有藏品约186万件，以清宫旧藏为主，包括34万件陶瓷、近5万幅绘画、约3万件玉器和1000多件钟表。2015年起每天限流8万人。",
+  "story_en": "The Palace Museum occupies the Forbidden City, built 1406–20, with 980 surviving buildings. Puyi kept living in the inner court after abdicating in 1912; he was evicted in 1924 and the museum opened on 10 October 1925. From 1933 the best pieces were packed into 13,491 crates and moved south ahead of the Japanese; 2,972 crates later went to Taiwan, forming the core of the Taipei museum, more than 8,000 came back, and 2,221 are still stored at the Nanjing Museum. Today's 1.86 million objects, mostly from the Qing imperial collection, include 340,000 ceramics, nearly 50,000 paintings, 30,000 jades and over 1,000 clocks. Visitors are capped at 80,000 a day.",
+  "wiki_en": "Palace Museum",
+  "wiki_zh": "故宫博物院",
+  "source": "en:Palace Museum",
+  "highlights": [
+   {
+    "name_zh": "清明上河图",
+    "name_en": "Along the River During the Qingming Festival",
+    "why_zh": "北宋张择端的长卷，描绘都城汴京从郊野到城内的市井生活，被称为“中国的蒙娜丽莎”。溥仪1924年出宫时把它带走，1945年寻回后藏于故宫。因画作脆弱，只间歇、短期展出，能否看到要碰运气。",
+    "why_en": "Zhang Zeduan's Song-dynasty handscroll of daily life in the capital, Bianjing, often called China's Mona Lisa. Puyi took it with him when he left the palace in 1924; it was recovered in 1945. Because it is fragile it is shown only intermittently and briefly, so seeing it takes luck.",
+    "wiki_en": "Along the River During the Qingming Festival",
+    "wiki_zh": "清明上河圖"
+   },
+   {
+    "name_zh": "石鼓",
+    "name_en": "Stone Drums of Qin",
+    "why_zh": "十块鼓形花岗岩，每块约400公斤，刻着中国已知最古老的石刻文字，内容是秦国君主的渔猎诗。原有约700字，宋代剩501字，今天只能看到272字——其中一块曾被改成石臼，毁掉了三分之一。",
+    "why_en": "Ten drum-shaped granite boulders of about 400 kg each, bearing China's oldest known stone inscriptions – rhymed verses on a Qin ruler's hunting and fishing. About 700 characters became 501 by the Song and just 272 visible today; one drum was even turned into a mortar.",
+    "wiki_en": "Stone Drums of Qin",
+    "wiki_zh": "石鼓 (先秦)"
+   },
+   {
+    "name_zh": "五牛图",
+    "name_en": "Five Oxen",
+    "why_zh": "唐代韩滉所画，是现存最古老、有作者可考的纸本名画之一。乾隆帝1752年生日时收到此卷，卷上有14位名家的印章和题跋。",
+    "why_en": "Painted on paper by the Tang official Han Huang (723–787), it is one of the oldest surviving paper paintings by a known artist. The Qianlong Emperor received it for his birthday in 1752; it carries seals and colophons of 14 famous owners.",
+    "wiki_en": "Five Oxen",
+    "wiki_zh": "五牛圖"
+   },
+   {
+    "name_zh": "韩熙载夜宴图（宋摹本）",
+    "name_en": "The Night Revels of Han Xizai (Song copy)",
+    "why_zh": "传为南唐画家顾闳中奉后主李煜之命，到大臣韩熙载家的夜宴上暗中观察后所画。全卷分五段、四十多人，却没有一个人在笑。故宫藏的是宋代摹本，另一件明代摹本在重庆。",
+    "why_en": "Gu Hongzhong is said to have been sent by the Southern Tang ruler Li Yu to spy on minister Han Xizai's parties and paint what he saw. More than forty people appear across five scenes, and not one is smiling. The museum's version is a Song copy; a Ming copy is in Chongqing.",
+    "wiki_en": "The Night Revels of Han Xizai",
+    "wiki_zh": "韩熙载夜宴图"
+   },
+   {
+    "name_zh": "写字人钟",
+    "name_en": "The writing-automaton clock",
+    "why_zh": "故宫藏有1000多件18、19世纪的机械钟表，来自宫廷造办处、广州、苏州以及英、法、瑞士等国，英国的最多。最有名的一件带写字机器人，能握小毛笔在纸上写出一副工整的汉字吉祥对联。",
+    "why_en": "The museum holds over 1,000 mechanical clocks of the 18th and 19th centuries from palace workshops, Guangzhou, Suzhou, Britain, France, Switzerland and elsewhere, most of them British. The star is a clock whose automaton writes an auspicious couplet in neat Chinese calligraphy with a tiny brush.",
+    "source": "en:Palace Museum § Timepiece"
+   }
+  ]
+ },
+ {
+  "id": "bj-national-museum",
+  "type": "collection",
+  "title_zh": "中国国家博物馆",
+  "title_en": "National Museum of China",
+  "year": 1959,
+  "lat": 39.9036,
+  "lon": 116.395,
+  "hook_zh": "后母戊鼎重832.84公斤，是古代世界留存下来最重的青铜器",
+  "hook_en": "Its Houmuwu ding, at 832.84 kg, is the heaviest bronze to survive from the ancient world",
+  "story_zh": "国家博物馆在天安门广场东侧，大楼1959年建成，是国庆十周年“十大建筑”之一，与对面的人民大会堂同时建造。2003年由中国革命博物馆和中国历史博物馆合并而成，藏品140多万件，建筑面积约20万平方米，号称世界上单体建筑面积最大的博物馆。地下一层的基本陈列“古代中国”展出两千多件文物，从170万年前的元谋人讲到清末，开放日有定时免费讲解。",
+  "story_en": "On the east side of Tiananmen Square, the building was finished in 1959 as one of the Ten Great Buildings for the PRC's tenth anniversary, facing the Great Hall of the People. The museum itself dates from a 2003 merger of the Museum of the Chinese Revolution and the National Museum of Chinese History, and holds over 1.4 million items in about 200,000 m² – billed as the world's largest museum building. The basement 'Ancient China' gallery shows more than 2,000 objects, from Yuanmou Man 1.7 million years ago to the end of the Qing, with free guided tours on open days.",
+  "wiki_en": "National Museum of China",
+  "wiki_zh": "中国国家博物馆",
+  "source": "en:National Museum of China; zh:中国国家博物馆 § 古代中国",
+  "highlights": [
+   {
+    "name_zh": "后母戊鼎",
+    "name_en": "Houmuwu ding",
+    "why_zh": "商代长方形青铜鼎，高133厘米，重832.84公斤，1939年出土于河南安阳殷墟附近。内壁铭文“后母戊”是商王武丁王后妇妌的庙号，鼎可能是她儿子祖庚所铸。过去读作“司母戊”，2011年起改称“后母戊鼎”。",
+    "why_en": "A Shang rectangular ding 133 cm tall and 832.84 kg, unearthed in 1939 near Yinxu in Anyang. Its three-character inscription names 'Queen Mother Wu', the temple name of King Wu Ding's queen Fu Jing; her son probably had it cast. Long read as 'Simuwu', it was relabelled 'Houmuwu' in 2011.",
+    "wiki_en": "Houmuwu ding",
+    "wiki_zh": "后母戊鼎"
+   },
+   {
+    "name_zh": "四羊方尊",
+    "name_en": "Four-ram square zun",
+    "why_zh": "商代青铜酒器，四角各伸出一只羊头，造型独特，分铸工艺复杂，可能是受商文化影响的南方部族的作品，被定为一级甲等文物。",
+    "why_en": "A Shang bronze wine vessel with a ram's head projecting from each corner, cast in several complex stages; it may be the work of a southern people influenced by Shang culture, and is graded a top-tier national treasure.",
+    "source": "zh:中国国家博物馆 § 古代中国"
+   },
+   {
+    "name_zh": "利簋",
+    "name_en": "Li gui",
+    "why_zh": "迄今所见最早的西周青铜器，铭文准确记下了周武王伐纣的牧野之战的日期，能与《尚书》等史籍相印证，被列为禁止出境展览文物。",
+    "why_en": "The earliest known Western Zhou bronze, whose inscription records the exact day of the Battle of Muye, when Zhou overthrew Shang – matching accounts in the classics. It is on the list of relics barred from travelling abroad.",
+    "source": "zh:中国国家博物馆 § 古代中国"
+   },
+   {
+    "name_zh": "虢季子白盘",
+    "name_en": "Guo Ji Zi Bai basin",
+    "why_zh": "迄今所见商周时期最大的盛水器，铭文通篇押韵，内容可与《诗经》对照，是研究西周战争史和文学史的重要实物，同样禁止出境展览。",
+    "why_en": "The largest water vessel known from the Shang and Zhou, with an inscription in rhymed verse that echoes the Classic of Poetry – a key source on Western Zhou warfare and literature, also barred from travelling abroad.",
+    "source": "zh:中国国家博物馆 § 古代中国"
+   },
+   {
+    "name_zh": "金缕玉衣",
+    "name_en": "Jade burial suit sewn with gold",
+    "why_zh": "西汉中山怀王刘修的殓服，用1203片玉片和2567克金丝缀成。",
+    "why_en": "The burial suit of Liu Xiu, a Western Han prince of Zhongshan, made of 1,203 jade plaques joined with 2,567 g of gold wire.",
+    "wiki_en": "Jade burial suit",
+    "wiki_zh": "玉衣"
+   },
+   {
+    "name_zh": "击鼓说唱俑",
+    "name_en": "Drumming storyteller figurine",
+    "why_zh": "东汉陶俑，一位说唱艺人夹着鼓、挥着槌、眉飞色舞，是中国雕塑史上的杰作，被定为一级甲等文物。",
+    "why_en": "An Eastern Han pottery figure of an entertainer drumming and telling a story, counted among the masterpieces of Chinese sculpture and graded a top-tier treasure.",
+    "source": "zh:中国国家博物馆 § 古代中国"
+   }
+  ]
+ },
+ {
+  "id": "bj-ancient-observatory",
+  "type": "collection",
+  "title_zh": "北京古观象台",
+  "title_en": "Beijing Ancient Observatory",
+  "year": 1442,
+  "lat": 39.9061,
+  "lon": 116.4281,
+  "hook_zh": "1967年修地铁，特意为它绕了道",
+  "hook_en": "In 1967 the subway was rerouted so as not to dig under it",
+  "story_zh": "古观象台建于1442年明正统年间，台址是元大都东南角楼旧址，是明清两代和民国初年的国家天文台。观测台是一座14米高的灰砖城堡式高台，台顶陈列着8件清代大型铜制天文仪器。1669年起，在天文测验中胜出的比利时耶稣会士南怀仁主持重制仪器，改用欧洲的360度刻度。1900年仪器被法、德两国抢走，1902年和1921年才先后归还；1932年明代仪器转移到南京紫金山。1967年修地铁时，周恩来批示线路绕开观象台。",
+  "story_en": "Built in 1442 on the site of a corner tower of Kublai Khan's Dadu, this was China's national observatory under the Ming, the Qing and the early Republic. The observing platform is a 14 m grey-brick tower – a surviving piece of the city wall – topped by eight great Qing bronze instruments. After the Flemish Jesuit Ferdinand Verbiest won an astronomy contest at the Kangxi court, he re-equipped it from 1669 with instruments graduated in European 360 degrees. In 1900 the French and Germans carried them off; France returned its share in 1902, Germany only in 1921 under the Treaty of Versailles. In 1967 Zhou Enlai had the subway rerouted around it.",
+  "wiki_en": "Beijing Ancient Observatory",
+  "wiki_zh": "北京古观象台",
+  "source": "en:Beijing Ancient Observatory; zh:北京古观象台; en:Ferdinand Verbiest",
+  "highlights": [
+   {
+    "name_zh": "天体仪",
+    "name_en": "Celestial globe",
+    "why_zh": "南怀仁主持、1674年制成的六件新仪器之一，用来演示星空和天体运行。1900年被德军掠往波茨坦，1921年才运回。",
+    "why_en": "One of six instruments Verbiest completed in 1674, used to model the stars and their motions. German troops took it to Potsdam in 1900; it came back in 1921.",
+    "wiki_en": "Ferdinand Verbiest"
+   },
+   {
+    "name_zh": "赤道经纬仪与黄道经纬仪",
+    "name_en": "Equatorial and ecliptic armillas",
+    "why_zh": "同为南怀仁1674年所制，分别按赤道坐标和黄道坐标测定天体位置。1900年被法军搬进法国使馆，1902年归还。",
+    "why_en": "Also Verbiest instruments of 1674, measuring star positions in equatorial and ecliptic coordinates respectively. French troops removed them to their legation in 1900; they were returned in 1902.",
+    "wiki_en": "Ferdinand Verbiest"
+   },
+   {
+    "name_zh": "纪限仪",
+    "name_en": "Sextant",
+    "why_zh": "南怀仁1674年六仪之一，用来测量两颗天体之间的角距离；1900年被掠到德国，1921年依《凡尔赛条约》归还。",
+    "why_en": "Another of Verbiest's six, for measuring the angle between two celestial bodies; taken to Germany in 1900 and returned in 1921 under the Treaty of Versailles.",
+    "wiki_en": "Ferdinand Verbiest"
+   },
+   {
+    "name_zh": "地平经纬仪",
+    "name_en": "Altazimuth",
+    "why_zh": "1715年由耶稣会士纪理安监制，把地平仪和象限仪的功能合二为一；为了摆放它，观象台东侧北半部向东扩建。",
+    "why_en": "Made in 1715 under the Jesuit Kilian Stumpf, combining the functions of the azimuth instrument and the quadrant; the platform was extended east to make room for it.",
+    "source": "zh:北京古观象台"
+   },
+   {
+    "name_zh": "玑衡抚辰仪",
+    "name_en": "Armillary sphere of 1754",
+    "why_zh": "乾隆帝看中明代浑仪的本土特色，命钦天监和德国耶稣会士戴进贤设计，1754年铸成，是台上最晚的一件；为安放它，观象台又向东扩建了5米。",
+    "why_en": "The Qianlong Emperor admired the native style of the old Ming armillary sphere and had the Jesuit Ignaz Kögler and court astronomers design a new one, cast in 1754 – the last instrument added. The platform was widened 5 m to fit it.",
+    "source": "zh:北京古观象台"
+   }
+  ]
+ },
+ {
+  "id": "bj-military-museum",
+  "type": "collection",
+  "title_zh": "中国人民革命军事博物馆",
+  "title_en": "Military Museum of the Chinese People's Revolution",
+  "year": 1960,
+  "lat": 39.90766944,
+  "lon": 116.31772222,
+  "hook_zh": "解放军的第一辆坦克，是一辆缴获的日本坦克",
+  "hook_en": "The PLA's very first tank was a captured Japanese one – and it is on show here",
+  "story_zh": "军事博物馆在复兴路上，是国庆十周年“十大建筑”之一，1960年8月1日建军节开馆，馆名由毛泽东题写。2012至2017年全面改造，展览面积从6万平方米扩大到15.9万平方米，新的中央大厅陈列飞机和导弹。四层楼共十个展厅，最大的兵器馆从冷兵器、枪炮、坦克一直展到战斗机、导弹、卫星和双人返回舱，其中有抗战缴获的日本武器、内战和朝鲜战争中缴获的美制装备。其余展厅讲述从古代到抗美援朝的历代战争。",
+  "story_en": "On Fuxing Road, the museum was one of the Ten Great Buildings for the PRC's tenth anniversary; it opened on Army Day, 1 August 1960, under a name plaque in Mao Zedong's hand. A 2012–17 rebuild expanded the exhibition space from 60,000 to 159,000 m², with a new central hall of aircraft and missiles. The largest of its ten halls, the Hall of Weapons, runs from swords and artillery to tanks, jets, cruise missiles, satellites and a two-seat return capsule, including Japanese arms captured in 1937–45 and American equipment taken in the civil war and the Korean War. Other halls cover China's wars from ancient times to Korea.",
+  "wiki_en": "Military Museum of the Chinese People's Revolution",
+  "wiki_zh": "中国人民革命军事博物馆",
+  "source": "en:Military Museum of the Chinese People's Revolution",
+  "highlights": [
+   {
+    "name_zh": "功臣号坦克",
+    "name_en": "The Gongchen tank",
+    "why_zh": "日本九七式中战车的改进型，1945年在沈阳的日军兵工厂被找到，编号102，成为解放军第一辆坦克。1948年锦州战役中它带头突破，因此得名“功臣号”，1949年开国大典阅兵时走在坦克方队最前面，1959年退役入藏军博。",
+    "why_en": "A Japanese Type 97 Chi-Ha found at a Japanese arsenal in Shenyang in 1945, numbered 102 and made the PLA's first tank. It led the breakthrough at Jinzhou in 1948 – earning the name Gongchen, 'meritorious' – headed the tanks in the 1 October 1949 parade, and retired to the museum in 1959.",
+    "wiki_en": "Gongchen tank"
+   },
+   {
+    "name_zh": "545号T-62坦克",
+    "name_en": "T-62 tank No. 545",
+    "why_zh": "1969年中苏边界冲突中被缴获的苏联坦克。3月15日清晨，解放军用56式火箭筒击穿它的左侧车体，驾驶员阵亡。中国随后研究这辆坦克，所得资料用于研制69式主战坦克。",
+    "why_en": "A Soviet tank captured in the 1969 Sino-Soviet border conflict: on the morning of 15 March a PLA rocket-propelled grenade pierced its left hull, killing the driver. Studies of it fed into China's Type 69 tank.",
+    "wiki_en": "T-62"
+   },
+   {
+    "name_zh": "东风一号导弹",
+    "name_en": "Dongfeng 1 missile",
+    "why_zh": "中国第一种弹道导弹，是苏联R-2导弹的特许仿制品，而R-2又源自德国V-2火箭。1960年11月，中国用一枚装模拟弹头的东风一号完成了首次弹道导弹发射。",
+    "why_en": "China's first ballistic missile, a licensed copy of the Soviet R-2, itself derived from the German V-2. In November 1960 a DF-1 with a dummy warhead made China's first ballistic missile launch.",
+    "wiki_en": "Dongfeng (missile)"
+   },
+   {
+    "name_zh": "横城战役中缴获的M46“巴顿”坦克",
+    "name_en": "M46 Patton captured at Hoengsong",
+    "why_zh": "朝鲜战争横城战役中缴获的美军M46“巴顿”坦克，陈列在兵器馆里一排排缴获装备当中。",
+    "why_en": "An American M46 Patton captured during the Battle of Hoengsong in the Korean War, one of many captured vehicles in the Hall of Weapons.",
+    "wiki_en": "Battle of Hoengsong"
+   }
+  ]
+ },
+ {
+  "id": "bj-china-aviation-museum",
+  "type": "collection",
+  "title_zh": "中国航空博物馆",
+  "title_en": "China Aviation Museum",
+  "year": 1989,
+  "lat": 40.18316667,
+  "lon": 116.35675,
+  "hook_zh": "一半展品停在山洞里——那原是空军基地的地下机库",
+  "hook_en": "Half the collection is parked inside a mountain – a former air-base bunker",
+  "story_zh": "中国航空博物馆在昌平大汤山下，1989年11月11日为纪念人民空军成立40周年开馆，隶属解放军空军，是国家一级博物馆。部分展区就在大汤山的山洞里：这里原是沙河机场地下坑道和掩体的一部分，洞长586米、高11米、宽40米。馆内展出两百多架飞机，以朝鲜战争和冷战时期为重点，从米格、歼击机到直升机和运输机都有，还有一架1903年莱特飞机的复制品。",
+  "story_en": "At the foot of Datangshan in Changping, the museum opened on 11 November 1989 for the 40th anniversary of the PLA Air Force, which runs it. Part of it is inside the mountain: a cavern that was once part of the tunnels and bunkers of Shahezhen air base, 586 m long, 11 m high and 40 m wide. More than 200 aircraft are on show, with an emphasis on the Korean War and the Cold War – MiGs and Chinese-built fighters, helicopters, transports and bombers – plus a replica of the Wright brothers' 1903 Flyer.",
+  "wiki_en": "China Aviation Museum",
+  "source": "en:China Aviation Museum",
+  "highlights": [
+   {
+    "name_zh": "洛克希德D-21无人侦察机残骸",
+    "name_en": "Wreck of a Lockheed D-21 drone",
+    "why_zh": "美国冷战时期的3倍音速无人侦察机。1971年3月20日最后一次“资深碗”任务中，它在返航途中坠落于云南，残骸被当地发现，在博物馆的废品场里放了多年，2010年才搬进展区。",
+    "why_en": "A Mach 3 American spy drone. On the last 'Senior Bowl' mission, on 20 March 1971, it came down in Yunnan on the return leg; local authorities found the wreck, which lay in the museum's junkyard for years before going on display in 2010.",
+    "wiki_en": "Lockheed D-21"
+   },
+   {
+    "name_zh": "毛泽东的伊尔-18专机",
+    "name_en": "Mao Zedong's Ilyushin Il-18",
+    "why_zh": "一架四发涡轮螺旋桨运输机，曾是毛泽东的专机。",
+    "why_en": "A four-engine turboprop transport that served as Mao Zedong's personal VIP aircraft.",
+    "wiki_en": "Ilyushin Il-18"
+   },
+   {
+    "name_zh": "奥比斯眼科飞行医院DC-8",
+    "name_en": "ORBIS 'flying eye hospital' DC-8",
+    "why_zh": "这架道格拉斯DC-8-21（注册号N220RB）1982至1994年由国际奥比斯组织改装成飞行眼科医院，在世界各地做眼科手术。",
+    "why_en": "This Douglas DC-8-21, registration N220RB, flew from 1982 to 1994 as ORBIS International's flying eye hospital, performing eye surgery around the world.",
+    "wiki_en": "Douglas DC-8"
+   },
+   {
+    "name_zh": "莱特飞机复制品",
+    "name_en": "Wright Flyer replica",
+    "why_zh": "1903年莱特兄弟首次动力飞行所用飞机的复制品，是两百多架展品的起点。",
+    "why_en": "A replica of the 1903 Wright Flyer, the first powered aeroplane – the starting point of a collection of more than 200 aircraft.",
+    "wiki_en": "Wright Flyer"
+   }
+  ]
+ }
+]

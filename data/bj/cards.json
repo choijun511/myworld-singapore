@@ -1,0 +1,617 @@
+{
+ "built": "2026-12-01",
+ "total": 47,
+ "cards": {
+  "story:landmark:bj-marco-polo-bridge": {
+   "no": 1,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 28,
+    "len": 9164,
+    "views": 31893,
+    "nearby": 1,
+    "km": 16.9
+   }
+  },
+  "story:landmark:bj-ming-tombs": {
+   "no": 2,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 46,
+    "len": 13915,
+    "views": 37733,
+    "nearby": 0,
+    "km": 46.4
+   }
+  },
+  "story:landmark:bj-summer-palace": {
+   "no": 3,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 59,
+    "len": 26283,
+    "views": 135644,
+    "nearby": 0,
+    "km": 15
+   }
+  },
+  "story:landmark:bj-big-bell-temple": {
+   "no": 4,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 12,
+    "len": 3829,
+    "views": 2112,
+    "nearby": 1,
+    "km": 8.9
+   }
+  },
+  "story:landmark:bj-prince-gong-mansion": {
+   "no": 5,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 15,
+    "len": 7465,
+    "views": 16273,
+    "nearby": 4,
+    "km": 3.8
+   }
+  },
+  "story:landmark:bj-beihai-park": {
+   "no": 6,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 31,
+    "len": 13659,
+    "views": 16379,
+    "nearby": 7,
+    "km": 2.4
+   }
+  },
+  "story:landmark:bj-drum-and-bell-towers": {
+   "no": 7,
+   "rarity": 1,
+   "importance": 2,
+   "xp": 30,
+   "stats": {
+    "langs": 17,
+    "len": 5235,
+    "views": 16137,
+    "nearby": 3,
+    "km": 3.9
+   }
+  },
+  "story:landmark:bj-zhengyangmen": {
+   "no": 8,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 22,
+    "len": 10757,
+    "views": 15848,
+    "nearby": 6,
+    "km": 0.9
+   }
+  },
+  "story:landmark:bj-temple-of-heaven": {
+   "no": 9,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 70,
+    "len": 18110,
+    "views": 203377,
+    "nearby": 0,
+    "km": 2.7
+   }
+  },
+  "story:landmark:bj-temple-of-confucius": {
+   "no": 10,
+   "rarity": 3,
+   "importance": 3,
+   "xp": 70,
+   "stats": {
+    "langs": 18,
+    "len": 4530,
+    "views": 5860,
+    "nearby": 1,
+    "km": 4.5
+   }
+  },
+  "story:landmark:bj-yonghe-temple": {
+   "no": 11,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 25,
+    "len": 19261,
+    "views": 34269,
+    "nearby": 1,
+    "km": 4.8
+   }
+  },
+  "story:landmark:bj-mutianyu": {
+   "no": 12,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 14,
+    "len": 6188,
+    "views": 30713,
+    "nearby": 0,
+    "km": 60.8
+   }
+  },
+  "story:history:bj-event-peking-man": {
+   "no": 13,
+   "rarity": 3,
+   "importance": 5,
+   "xp": 90,
+   "stats": {
+    "langs": 44,
+    "len": 42694,
+    "views": 16612,
+    "nearby": 0,
+    "km": 47.1
+   }
+  },
+  "story:history:bj-event-zhan-tianyou-railway": {
+   "no": 14,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 5,
+    "len": 3125,
+    "views": 955,
+    "nearby": 0,
+    "km": 59
+   }
+  },
+  "story:history:bj-event-marco-polo-bridge-incident": {
+   "no": 15,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 50,
+    "len": 49686,
+    "views": 151227,
+    "nearby": 1,
+    "km": 16.2
+   }
+  },
+  "story:history:bj-event-old-summer-palace-burned": {
+   "no": 16,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 32,
+    "len": 41939,
+    "views": 118693,
+    "nearby": 0,
+    "km": 14.4
+   }
+  },
+  "story:history:bj-event-dadu-founded": {
+   "no": 17,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 31,
+    "len": 18545,
+    "views": 36560,
+    "nearby": 1,
+    "km": 7.9
+   }
+  },
+  "story:history:bj-event-six-gentlemen": {
+   "no": 18,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 5,
+    "len": 6389,
+    "views": 8125,
+    "nearby": 2,
+    "km": 2.7
+   }
+  },
+  "story:history:bj-event-qing-abdication": {
+   "no": 19,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 13,
+    "len": 17526,
+    "views": 37211,
+    "nearby": 6,
+    "km": 1.6
+   }
+  },
+  "story:history:bj-event-chongzhen-jingshan": {
+   "no": 20,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 30,
+    "len": 8944,
+    "views": 21328,
+    "nearby": 5,
+    "km": 2.1
+   }
+  },
+  "story:history:bj-event-2008-olympics": {
+   "no": 21,
+   "rarity": 2,
+   "importance": 5,
+   "xp": 70,
+   "stats": {
+    "langs": 62,
+    "len": 51932,
+    "views": 107888,
+    "nearby": 0,
+    "km": 9.6
+   }
+  },
+  "story:history:bj-event-founding-of-prc": {
+   "no": 22,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 16,
+    "len": 19595,
+    "views": 128867,
+    "nearby": 9,
+    "km": 0.6
+   }
+  },
+  "story:history:bj-event-may-fourth": {
+   "no": 23,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 44,
+    "len": 46305,
+    "views": 139755,
+    "nearby": 5,
+    "km": 2
+   }
+  },
+  "story:history:bj-event-legation-siege": {
+   "no": 24,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 11,
+    "len": 48104,
+    "views": 78467,
+    "nearby": 6,
+    "km": 0.4
+   }
+  },
+  "story:name:bj-name-gongzhufen": {
+   "no": 25,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 3,
+    "len": 1686,
+    "views": 1380,
+    "nearby": 1,
+    "km": 8
+   }
+  },
+  "story:name:bj-name-zhongguancun": {
+   "no": 26,
+   "rarity": 3,
+   "importance": 4,
+   "xp": 80,
+   "stats": {
+    "langs": 21,
+    "len": 13376,
+    "views": 13108,
+    "nearby": 0,
+    "km": 11.3
+   }
+  },
+  "story:name:bj-name-xizhimen": {
+   "no": 27,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 8,
+    "len": 3701,
+    "views": 2397,
+    "nearby": 0,
+    "km": 5.3
+   }
+  },
+  "story:name:bj-name-hutong": {
+   "no": 28,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 31,
+    "len": 13159,
+    "views": 40513,
+    "nearby": 1,
+    "km": 3
+   }
+  },
+  "story:name:bj-name-liulichang": {
+   "no": 29,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 8,
+    "len": 3563,
+    "views": 2378,
+    "nearby": 5,
+    "km": 1.5
+   }
+  },
+  "story:name:bj-name-shichahai": {
+   "no": 30,
+   "rarity": 2,
+   "importance": 1,
+   "xp": 30,
+   "stats": {
+    "langs": 14,
+    "len": 3508,
+    "views": 8799,
+    "nearby": 3,
+    "km": 3.7
+   }
+  },
+  "story:name:bj-name-dashilar": {
+   "no": 31,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 4,
+    "len": 16402,
+    "views": 2903,
+    "nearby": 5,
+    "km": 1.3
+   }
+  },
+  "story:name:bj-name-wangfujing": {
+   "no": 32,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 23,
+    "len": 4968,
+    "views": 20471,
+    "nearby": 6,
+    "km": 0.9
+   }
+  },
+  "story:hidden:bj-cloud-platform-juyongguan": {
+   "no": 33,
+   "rarity": 5,
+   "importance": 3,
+   "xp": 190,
+   "stats": {
+    "langs": 9,
+    "len": 20839,
+    "views": 3912,
+    "nearby": 0,
+    "km": 51
+   }
+  },
+  "story:hidden:bj-fahai-temple": {
+   "no": 34,
+   "rarity": 5,
+   "importance": 1,
+   "xp": 170,
+   "stats": {
+    "langs": 8,
+    "len": 2833,
+    "views": 1272,
+    "nearby": 0,
+    "km": 21.2
+   }
+  },
+  "story:hidden:bj-five-pagoda-temple": {
+   "no": 35,
+   "rarity": 4,
+   "importance": 2,
+   "xp": 100,
+   "stats": {
+    "langs": 10,
+    "len": 8933,
+    "views": 2842,
+    "nearby": 0,
+    "km": 7.2
+   }
+  },
+  "story:hidden:bj-tianning-temple-pagoda": {
+   "no": 36,
+   "rarity": 3,
+   "importance": 1,
+   "xp": 50,
+   "stats": {
+    "langs": 12,
+    "len": 3852,
+    "views": 3250,
+    "nearby": 0,
+    "km": 5.1
+   }
+  },
+  "story:hidden:bj-zhalan-cemetery": {
+   "no": 37,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 9,
+    "len": 12146,
+    "views": 5191,
+    "nearby": 0,
+    "km": 5.2
+   }
+  },
+  "story:hidden:bj-niujie-mosque": {
+   "no": 38,
+   "rarity": 2,
+   "importance": 4,
+   "xp": 60,
+   "stats": {
+    "langs": 33,
+    "len": 12906,
+    "views": 12803,
+    "nearby": 1,
+    "km": 4.1
+   }
+  },
+  "story:hidden:bj-wanning-bridge": {
+   "no": 39,
+   "rarity": 2,
+   "importance": 2,
+   "xp": 40,
+   "stats": {
+    "langs": 17,
+    "len": 3598,
+    "views": 10497,
+    "nearby": 5,
+    "km": 3.3
+   }
+  },
+  "story:hidden:bj-imperial-ancestral-temple": {
+   "no": 40,
+   "rarity": 1,
+   "importance": 3,
+   "xp": 40,
+   "stats": {
+    "langs": 21,
+    "len": 7448,
+    "views": 7255,
+    "nearby": 7,
+    "km": 0.6
+   }
+  },
+  "story:hidden:bj-zhihua-temple": {
+   "no": 41,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 10,
+    "len": 11199,
+    "views": 3428,
+    "nearby": 1,
+    "km": 2.7
+   }
+  },
+  "story:hidden:bj-ming-city-wall-park": {
+   "no": 42,
+   "rarity": 3,
+   "importance": 2,
+   "xp": 60,
+   "stats": {
+    "langs": 6,
+    "len": 15705,
+    "views": 4072,
+    "nearby": 1,
+    "km": 3.2
+   }
+  },
+  "story:collection:bj-military-museum": {
+   "no": 43,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 16,
+    "len": 10360,
+    "views": 14781,
+    "nearby": 1,
+    "km": 6.8
+   }
+  },
+  "story:collection:bj-china-aviation-museum": {
+   "no": 44,
+   "rarity": 4,
+   "importance": 1,
+   "xp": 90,
+   "stats": {
+    "langs": 9,
+    "len": 5937,
+    "views": 5698,
+    "nearby": 0,
+    "km": 31.1
+   }
+  },
+  "story:collection:bj-palace-museum": {
+   "no": 45,
+   "rarity": 1,
+   "importance": 4,
+   "xp": 50,
+   "stats": {
+    "langs": 22,
+    "len": 29449,
+    "views": 42649,
+    "nearby": 7,
+    "km": 1.4
+   }
+  },
+  "story:collection:bj-national-museum": {
+   "no": 46,
+   "rarity": 1,
+   "importance": 5,
+   "xp": 60,
+   "stats": {
+    "langs": 43,
+    "len": 19643,
+    "views": 37362,
+    "nearby": 7,
+    "km": 0.3
+   }
+  },
+  "story:collection:bj-ancient-observatory": {
+   "no": 47,
+   "rarity": 2,
+   "importance": 3,
+   "xp": 50,
+   "stats": {
+    "langs": 18,
+    "len": 7210,
+    "views": 6445,
+    "nearby": 2,
+    "km": 2.6
+   }
+  }
+ }
+}

@@ -19,6 +19,13 @@ window.CITIES = {
     start: [31.2400, 121.4903], startZh: '外滩', startEn: 'the Bund',
     centre: [31.2317, 121.4740], centreZh: '人民广场', centreEn: "People's Square",
   },
+  bj: {
+    zh: '北京', en: 'Beijing',
+    bounds: [[39.60, 115.90], [40.50, 116.80]],
+    view: [[39.84, 116.27], [40.01, 116.50]],
+    start: [39.9055, 116.3976], startZh: '天安门广场', startEn: 'Tiananmen Square',
+    centre: [39.9055, 116.3976], centreZh: '天安门广场', centreEn: 'Tiananmen Square',
+  },
   hz: {
     zh: '杭州', en: 'Hangzhou',
     bounds: [[30.10, 119.90], [30.45, 120.40]],
